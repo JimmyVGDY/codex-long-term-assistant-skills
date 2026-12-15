@@ -12,7 +12,7 @@
 | `cp-review-state-concurrency.toml` | `cp_review_state_concurrency` | 状态、并发与交互边界 |
 | `cp-review-test-delivery.toml` | `cp_review_test_delivery` | 测试证据与交付边界 |
 
-Reviewer TOML **有意不配置** `model` 和 `model_reasoning_effort`。主协调者每次显式指定组合，并遵循根任务固定的[模型与成本策略](../docs/MODEL_ROUTING_AND_COST_POLICY.md)：旧 V3 保留冻结评分，显式 V4 先核验场景资格，再比较思考强度或型号切换收益，最后核验预算。职责名称不直接决定型号；登记 Reviewer 上限为 Astra High，自动派发禁止 xhigh/max/ultra。Worker/Explorer 仍使用原四档，上限 Terra High。
+V8 匹配的 Desktop 增强安装对未指定策略的新任务使用 `desktop-catalog-v3`，信息不足时首选 GPT-6.2 Sol/medium。主 Agent 保持用户选择。Reviewer、Worker、Explorer 按根任务绑定的目录、宿主能力和共享预算派发，自动强度仅限 low/medium/high。旧任务和显式项目选择保持原策略。
 
 所有 Reviewer：
 

@@ -12,7 +12,7 @@ This directory contains seven narrowly scoped Reviewers installed into `${CODEX_
 | `cp-review-state-concurrency.toml` | `cp_review_state_concurrency` | State, concurrency, and interaction boundaries |
 | `cp-review-test-delivery.toml` | `cp_review_test_delivery` | Test evidence and delivery boundaries |
 
-Reviewer TOML deliberately does **not** set `model` or `model_reasoning_effort`. The coordinator specifies each tuple under the root's fixed [model and cost policy](../docs/MODEL_ROUTING_AND_COST_POLICY.md): V3 retains frozen scoring; explicit V4 checks scenario qualification, compares effort/model gains, then admits resources. Role names do not predetermine a model. Registered Reviewers stop at Astra High, with no automatic xhigh/max/ultra. Worker/Explorer assignments retain the original four tiers and Terra High ceiling.
+A matching V8 Desktop enhancement uses `desktop-catalog-v3` for new tasks without an explicit project policy. Unknown work prefers GPT-6.2 Sol/medium. Keep the user's main agent selection. Reviewers, Workers and Explorers share the root budget and use only low/medium/high allowed by the bound catalog and host. Existing tasks and explicit project choices keep their policy.
 
 Every Reviewer:
 

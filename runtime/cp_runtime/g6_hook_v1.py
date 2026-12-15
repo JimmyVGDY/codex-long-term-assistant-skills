@@ -120,7 +120,7 @@ def _trusted_inputs(root, session, turn, facts, state, agent_type, bound=None, *
     choice = user_intent.selected(intent, catalog)
     if intent:
         facts["source_refs"] = sorted(set([*facts["source_refs"], intent["source_ref"]]))
-        if intent["kind"]:
+        if intent["kind"] in catalog.defaults:
             facts.update(task_kind=intent["kind"], task_kind_source="user_direct")
             facts["missing_evidence"] = [k for k in facts["missing_evidence"] if k != "task_classification"]
     if facts["task_kind_source"] == "unknown" and bound and state and bound["work_id"] in state.get("review_work", {}):
@@ -196,7 +196,7 @@ def preview(*, session_id: str, cwd: Path, agent_type: str, task_name: str,
     adjustment = ({"requested_profile": requested_profile, "source": "model_semantic",
                    "reason": "", "source_ref": None}
                   if choice is None and requested_profile is not None
-                  and requested_profile != "g6-sol-medium" else None)
+                  and requested_profile != catalogs.default_profile(digest) else None)
     if state is not None:
         return budget.decision_for_work(state, facts=item,
             funding_id=budget._select_funding(state, item["work_item_id"], 0),
@@ -284,7 +284,7 @@ def _pretool(path: Path, data: Mapping[str, Any], args: Mapping[str, Any],
                          next_action="retry_with_user_selected_tuple")
         adjustment = ({"requested_profile": requested, "source": "model_semantic",
                        "reason": "", "source_ref": None}
-                      if user_choice is None and requested != "g6-sol-medium" else None)
+                      if user_choice is None and requested != catalogs.default_profile(digest) else None)
         prepared = budget.prepare(path, facts=collected,
                                   capability=capability,
                                   gates=[], agent_type=args.get("agent_type"),

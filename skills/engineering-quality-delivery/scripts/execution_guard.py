@@ -26,6 +26,9 @@ from cp_runtime.common import (  # noqa: E402
 )
 from cp_runtime.finalization import build_finalization_report  # noqa: E402
 from cp_runtime.project import validate_binding  # noqa: E402
+from cp_runtime import g6_catalog
+from cp_runtime.g6_route_settings import selected_digest
+from cp_runtime.g6_flexible_policy import profiles_for
 from cp_runtime.dispatch_policy import CURRENT_POLICY_ID, LEGACY_POLICY_ID, POLICY_FILES, policy, policy_digest  # noqa: E402
 from cp_runtime.g6_flexible_policy import (  # noqa: E402
     POLICY_ID as G6_POLICY_ID, POLICY_SHA256 as G6_POLICY_SHA256,
@@ -40,7 +43,7 @@ COMPLEXITIES = {"L0", "L1", "L2", "L3", "L4"}
 PROJECT_STAGES = {"UNPROFILED", "ONBOARDING", "ACTIVE", "PAUSED", "ARCHIVED"}
 REVIEWER_BUDGETS = {"economy", "balanced", "deep"}
 LEGACY_MODEL_PROFILES = {"luna-low", "luna-medium", "terra-medium", "terra-high"}
-MODEL_PROFILES = LEGACY_MODEL_PROFILES | set(G6_PROFILES)
+MODEL_PROFILES = LEGACY_MODEL_PROFILES | set(g6_catalog.reader_profiles(G6_PROFILES))
 DELEGATION_BUDGET_CLASSES = {"LIGHT", "STANDARD", "STRICT"}
 DELEGATION_BUDGET_LIMITS = {
     "LIGHT": {"max_units": 4, "max_dispatches": 2, "max_parallel": 1, "max_depth": 1, "max_terra_high": 0},
@@ -197,6 +200,17 @@ def validate_project_context(state: Dict[str, Any]) -> None:
         raise RuntimeContractError("Project Profile 已变化，必须重新绑定任务信封")
 
 
+def _bound_policy(ledger: str, repo: Path, task: str) -> str:
+    from cp_runtime.g6_budget_v1 import read_budget
+    from cp_runtime.event_v2 import project_identity_for
+    root = read_budget(Path(ledger))["root"]
+    fingerprint, project = project_identity_for(str(repo))
+    if (Path(root["repo_path"]).resolve() != repo or root["task_id"] != task or
+            root["identity"] != {"project_id": project, "repo_fingerprint": fingerprint}):
+        die("G6_ENVELOPE_LEDGER_BINDING")
+    return g6_catalog.policy_id(root["policy_digest"])
+
+
 def command_init(args: argparse.Namespace) -> None:
     repo = Path(args.repo_path).expanduser().resolve()
     directory = Path(args.state_dir).expanduser().resolve()
@@ -234,12 +248,18 @@ def command_init(args: argparse.Namespace) -> None:
     selected_policy=args.reviewer_policy
     activation_source=None
     restoration_ref=None
+    if args.delegation_ledger and Path(args.delegation_ledger).is_file() and selected_policy not in POLICY_FILES:
+        _check_ledger = _bound_policy(args.delegation_ledger, repo, args.task_id)
+        if selected_policy not in {None, _check_ledger}:
+            die("G6_ENVELOPE_LEDGER_POLICY_CONFLICT")
+        selected_policy = _check_ledger
     if selected_policy is None:
-        selected_policy=G6_POLICY_ID
-    new_policy = selected_policy == G6_POLICY_ID
-    model_profile = args.model_profile or ("g6-sol-medium" if new_policy else "luna-low")
+        selected_policy = g6_catalog.policy_id(selected_digest(repo))
+    new_policy = selected_policy in g6_catalog.reader_ids()
+    digest = g6_catalog.digest_for(selected_policy) if new_policy else policy_digest(selected_policy)
+    model_profile = args.model_profile or (g6_catalog.default_profile(digest) if new_policy else "luna-low")
     budget_profile = args.default_model_profile or model_profile
-    allowed = set(G6_PROFILES) if new_policy else LEGACY_MODEL_PROFILES
+    allowed = set(profiles_for(digest)) if new_policy else LEGACY_MODEL_PROFILES
     if model_profile not in allowed or budget_profile not in allowed:
         die("模型档位与显式策略不一致 / Model profile does not match the selected policy")
     if new_policy:
@@ -268,8 +288,8 @@ def command_init(args: argparse.Namespace) -> None:
             "execution_profile": args.profile,
             "reviewer_budget": args.reviewer_budget,
             "reviewer_policy": {"policy_id": selected_policy,
-                                "policy_digest": "sha256:" + G6_POLICY_SHA256 if new_policy else policy_digest(selected_policy),
-                                "selection_mode": ("script-first-flexible-v1" if new_policy else
+                                "policy_digest": digest,
+                                "selection_mode": (g6_catalog.algorithm(digest) if new_policy else
                                                    "quality-gain-routing-v1" if selected_policy == "reviewer-matrix-v4" else
                                                    "luna-first-evidence-score" if selected_policy != LEGACY_POLICY_ID else "legacy-four-tier")},
             "model_profile": model_profile,
@@ -340,9 +360,16 @@ def command_transition(args: argparse.Namespace) -> None:
 def command_set_envelope(args: argparse.Namespace) -> None:
     directory = Path(args.state_dir).resolve()
     state = load_state(directory)
+    binding = state["routing"]["reviewer_policy"]
+    new_policy = binding["policy_id"] in g6_catalog.reader_ids()
+    digest = binding["policy_digest"]
+    if new_policy and digest != g6_catalog.digest_for(binding["policy_id"]):
+        die("G6_ENVELOPE_POLICY_CONFLICT")
+    if new_policy and args.delegation_ledger and Path(args.delegation_ledger).is_file():
+        if _bound_policy(args.delegation_ledger, Path(state["repo_path"]), state["task_id"]) != binding["policy_id"]:
+            die("G6_ENVELOPE_LEDGER_POLICY_CONFLICT")
     if args.model_profile:
-        new_policy = state["routing"].get("reviewer_policy", {}).get("policy_id") == G6_POLICY_ID
-        if args.model_profile not in (set(G6_PROFILES) if new_policy else LEGACY_MODEL_PROFILES):
+        if args.model_profile not in (set(profiles_for(digest)) if new_policy else LEGACY_MODEL_PROFILES):
             die("模型档位与策略不一致 / Model profile does not match policy")
     if args.primary_skill:
         state["skills"]["primary"] = args.primary_skill
@@ -368,9 +395,8 @@ def command_set_envelope(args: argparse.Namespace) -> None:
     if args.delegation_budget or args.default_model_profile or args.delegation_ledger is not None:
         current = state["routing"].setdefault("delegation_budget", {})
         budget_class = args.delegation_budget or current.get("budget_class") or state.get("profile", "STANDARD")
-        new_policy = state["routing"].get("reviewer_policy", {}).get("policy_id") == G6_POLICY_ID
-        selected = args.default_model_profile or current.get("default_model_profile") or state["routing"].get("model_profile", "g6-sol-medium" if new_policy else "terra-medium")
-        if selected not in (set(G6_PROFILES) if new_policy else LEGACY_MODEL_PROFILES):
+        selected = args.default_model_profile or current.get("default_model_profile") or state["routing"].get("model_profile", g6_catalog.default_profile(digest) if new_policy else "terra-medium")
+        if selected not in (set(profiles_for(digest)) if new_policy else LEGACY_MODEL_PROFILES):
             die("模型档位与策略不一致 / Model profile does not match policy")
         if new_policy:
             rule = g6_policy()
@@ -579,7 +605,7 @@ def main() -> None:
     init.add_argument("--project-stage", choices=sorted(PROJECT_STAGES), default="UNPROFILED")
     init.add_argument("--reviewer-budget", choices=sorted(REVIEWER_BUDGETS), default="balanced")
     init.add_argument("--model-profile", choices=sorted(MODEL_PROFILES), default=None)
-    init.add_argument("--reviewer-policy", choices=[*POLICY_FILES, G6_POLICY_ID], default=None)
+    init.add_argument("--reviewer-policy", choices=[*POLICY_FILES, *g6_catalog.reader_ids()], default=None)
     init.add_argument("--delegation-budget", choices=sorted(DELEGATION_BUDGET_CLASSES), default="STANDARD")
     init.add_argument("--default-model-profile", choices=sorted(MODEL_PROFILES), default=None)
     init.add_argument("--delegation-ledger", default="")

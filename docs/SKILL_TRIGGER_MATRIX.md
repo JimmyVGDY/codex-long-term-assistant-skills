@@ -105,10 +105,10 @@ MAX_ACTIVE_SKILLS_WITHOUT_JUSTIFICATION = 4
 
 - 低风险：0～1 个 Reviewer，默认 `economy` / Luna；
 - 中风险：1～2 个 Reviewer，默认 `balanced`；
-- 高风险：2～3 个 Reviewer，默认 `deep`，仅关键维度可 Terra High；
+- 高风险按实际影响面和根预算安排定向复审。
 - 不为凑数量启动职责重复的 Reviewer；
 - 第一轮未全部返回前不边审边改；
-- 默认并行 3、累计 6、post 2 轮、修复 2 轮、Terra High 1 个；模型、人数、上下文和轮次同时受预算约束。
+- V8 匹配的 Desktop 增强安装对未指定策略的新任务使用 `desktop-catalog-v3`，信息不足时首选 GPT-6.2 Sol/medium。主 Agent 保持用户选择。Reviewer、Worker、Explorer 按根任务绑定的目录、宿主能力和共享预算派发，自动强度仅限 low/medium/high。旧任务和显式项目选择保持原策略。
 
 ## 五、长期任务记忆触发测试
 

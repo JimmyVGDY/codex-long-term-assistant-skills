@@ -2,22 +2,27 @@
 from __future__ import annotations
 import json, re, sys, tomllib
 from pathlib import Path
-from codex_compatibility import load_registry
+from codex_compatibility import load_registry, canonical_digest
 from documentation import audit as audit_documentation
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'runtime'))
 from cp_runtime.capability_registry import load_registry as load_capability_registry
 errors=[]
 manifest=json.loads((ROOT/'manifest.json').read_text(encoding='utf-8'))
-if manifest.get('version')!='7.18.1': errors.append('manifest 版本不是 7.18.1')
+if manifest.get('version')!='8.0.0': errors.append('manifest 版本不是 8.0.0')
 if manifest.get('user_skills_target')!='$HOME/.agents/skills': errors.append('账户 Skill 目标不是 $HOME/.agents/skills')
 plugin=json.loads((ROOT/'.codex-plugin'/'plugin.json').read_text(encoding='utf-8'))
-if plugin.get('version')!='7.18.1': errors.append('Plugin 版本不一致')
+if plugin.get('version')!='8.0.0': errors.append('Plugin 版本不一致')
 if manifest.get('default_locale')!='zh-CN' or manifest.get('supported_locales')!=['zh-CN','en']:
     errors.append('双语发行声明无效')
-for previous in ('6.1.0','6.2.0','6.3.0','6.4.0','6.5.0','6.6.0','7.0.0','7.1.0','7.2.0','7.3.0','7.4.0','7.4.1','7.4.2','7.4.3','7.4.4','7.4.5','7.4.6','7.5.0','7.5.1','7.6.0','7.6.1','7.6.2','7.7.0','7.7.1','7.9.2','7.10.0','7.13.0','7.14.5','7.14.6','7.15.2','7.16.0','7.16.1','7.16.2','7.17.0','7.17.3','7.18.0'):
-    if previous not in manifest.get('upgrade_from',[]): errors.append('缺少 %s -> V7.18.1 升级声明' % previous)
-registry=load_registry(ROOT/'config'/'codex-compatibility-v1.json','7.18.1')
+for previous in ('6.1.0','6.2.0','6.3.0','6.4.0','6.5.0','6.6.0','7.0.0','7.1.0','7.2.0','7.3.0','7.4.0','7.4.1','7.4.2','7.4.3','7.4.4','7.4.5','7.4.6','7.5.0','7.5.1','7.6.0','7.6.1','7.6.2','7.7.0','7.7.1','7.9.2','7.10.0','7.13.0','7.14.5','7.14.6','7.15.2','7.16.0','7.16.1','7.16.2','7.17.0','7.17.3','7.18.0','7.18.1'):
+    if previous not in manifest.get('upgrade_from',[]): errors.append('缺少 %s -> V8.0.0 升级声明' % previous)
+registry=load_registry(ROOT/'config'/'codex-compatibility-v1.json','8.0.0')
+for verifier in ("release-attestation.py", "verify-release.py"):
+    source = (ROOT / "scripts" / verifier).read_text(encoding="utf-8")
+    pin = re.search(r'^COMPATIBILITY_REGISTRY_DIGEST = "([a-f0-9]{64})"$', source, re.MULTILINE)
+    if not pin or pin[1] != canonical_digest(registry):
+        errors.append("Release registry pin mismatch in " + verifier)
 registered=[item['version'] for item in registry['versions']]
 if manifest.get('codex_compatibility',{}).get('verified_versions')!=registered:
     errors.append('Manifest Codex 兼容窗口与注册表不一致')
@@ -56,7 +61,7 @@ for name in legacy:
 if not (ROOT/'skills'/'controlled-evolution-governance'/'SKILL.md').is_file(): errors.append('缺少受控演进治理 Skill')
 global_text=(ROOT/'global'/'AGENTS.md').read_text(encoding='utf-8')
 for phrase in ('project_id + repo_fingerprint','execution_authorization=NONE',
-               'GPT-6 Luna、Sol、Astra','Sol/medium','TaskOutcomeEvent V3'):
+               'desktop-catalog-v3','Sol/medium','TaskOutcomeEvent V3'):
     if phrase not in global_text: errors.append('全局规则缺少: '+phrase)
 manager=(ROOT/'scripts'/'package_manager.py').read_text(encoding='utf-8')
 for phrase in ('user_skills_home','plugin_marketplace_root','reject_link_ancestors','--scope','standalone','recover','transaction'):
@@ -64,7 +69,7 @@ for phrase in ('user_skills_home','plugin_marketplace_root','reject_link_ancesto
 for release_script in ('build-release.py','lifecycle-acceptance.py','dispatch-policy-acceptance.py','privacy-boundary-lint.py','seal-worker.py','event-archive.py','release-attestation.py','verify-release.py','payload-integrity.py','validate-v74.py','delegation-budget.py','delegation-calibration.py'):
     if not (ROOT/'scripts'/release_script).is_file(): errors.append('缺少 V7.4 发布证明脚本: '+release_script)
 payload=json.loads((ROOT/'PLUGIN_PAYLOAD_MANIFEST.json').read_text(encoding='utf-8'))
-if payload.get('version')!='7.18.1' or payload.get('file_count',0)<1: errors.append('Plugin payload manifest 无效')
+if payload.get('version')!='8.0.0' or payload.get('file_count',0)<1: errors.append('Plugin payload manifest 无效')
 english_reviewers=ROOT/'locales'/'en'/'custom-agents'
 for reviewer in manifest.get('custom_agents',[]):
     candidate=english_reviewers/Path(reviewer['file']).name
@@ -77,9 +82,9 @@ for primary in ('README.md','CHANGELOG.md','global/AGENTS.md','docs/USER_GUIDE_V
                 'docs/INSTALLATION_RECOVERY.md','docs/CODEX_CONFIG_GUIDE.md',
                 ):
     if not (ROOT/'locales'/'en'/primary).is_file(): errors.append('英文主界面缺失: '+primary)
-for primary in ('docs/releases/v7.18.1/RELEASE_NOTES',
-                'docs/releases/v7.18.1/VALIDATION_REPORT',
-                'docs/releases/v7.18.1/AUDIT_REPORT'):
+for primary in ('docs/releases/v8.0.0/RELEASE_NOTES',
+                'docs/releases/v8.0.0/VALIDATION_REPORT',
+                'docs/releases/v8.0.0/AUDIT_REPORT'):
     if not (ROOT/(primary + '.en.md')).is_file(): errors.append('英文发行记录缺失: %s' % primary)
 text_extensions={'.md','.json','.toml','.yaml','.py','.ps1','.sh','.cmd'}
 banned_natural_language={
@@ -99,7 +104,7 @@ for path in ROOT.rglob('*'):
     if not path.is_file() or path.suffix not in text_extensions:
         continue
     relative=path.relative_to(ROOT)
-    if relative.parts and relative.parts[0] in {'project-context','.git'}:
+    if relative.parts and relative.parts[0] in {'project-context','.git','sessions'}:
         continue
     text=path.read_text(encoding='utf-8')
     if excluded_brand in path.as_posix().lower() or excluded_brand in text.lower():
@@ -114,9 +119,32 @@ for path in ROOT.rglob('*'):
                 continue
             if phrase in neutral_text:
                 errors.append('中性语言门禁命中 %s: %s' % (phrase.encode('unicode_escape').decode('ascii'),relative))
+from cp_runtime import g6_catalog
+reader = manifest["desktop_catalog_reader"]
+current = g6_catalog.for_digest(g6_catalog.digest_for(reader["default_policy"]))
+if (current.policy_id != g6_catalog.CURRENT_ID or current.algorithm != reader["algorithm"] or
+        set(reader["supported_algorithms"]) != g6_catalog.ALGORITHMS):
+    errors.append("Default routing policy does not match the reader registry")
+for entry in g6_catalog.entries():
+    g6_catalog.digest_for(entry["policy_id"])
+ordinary = current.profiles[current.defaults["unknown"]]
+if current.defaults["ordinary"] != ordinary["profile_id"]:
+    errors.append("Unverified and ordinary task defaults differ")
+for locale in (ROOT, ROOT / "locales/en"):
+    for file in ("global/AGENTS.md", "docs/MODEL_ROUTING_AND_COST_POLICY.md",
+                 "docs/SUBAGENT_INDEPENDENT_CONTEXT.md", "skills/multi-agent-independent-review/references/script-first-routing.md"):
+        page = (locale / file).read_text(encoding="utf-8")
+        label = ordinary["model"].replace("gpt-", "GPT-").replace("-sol", " Sol") + "/" + ordinary["effort"]
+        if (current.policy_id not in page or label not in page or
+                any(phrase in page for phrase in ("never use Sol", "terra-medium -> terra-high", "\u4e0d\u5f97\u4f7f\u7528 Sol"))):
+            errors.append("Active routing description conflicts with catalog: " + file)
+    for role in manifest["custom_agents"]:
+        cfg = tomllib.loads((locale / role["file"]).read_text(encoding="utf-8"))
+        if {"model", "model_reasoning_effort"} & cfg.keys():
+            errors.append("Reviewer overrides the bound profile: " + role["name"])
 documentation = audit_documentation(ROOT)
 errors.extend('Documentation drift: ' + str(item) for item in documentation['findings'])
 if errors:
     for e in errors: print('[FAIL]',e)
     raise SystemExit(1)
-print('[OK] V7.18.1 语义校验通过：Desktop 范围、AUTO 注册、onboarding/1、Operation v2 与历史解释器边界一致')
+print('[OK] V8.0.0 语义校验通过：Desktop 范围、AUTO 注册、onboarding/1、Operation v2 与历史解释器边界一致')

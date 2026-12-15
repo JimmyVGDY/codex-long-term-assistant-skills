@@ -165,6 +165,8 @@ def create_knowledge_candidate(
     applicability: Iterable[str],
     limitations: Iterable[str],
     summary: str,
+    *,
+    card: dict[str, str] | None = None,
 ) -> Dict[str, Any]:
     profile = load_profile(profile_path)
     repo_path = Path(profile["identity"]["repo_path"]).expanduser().resolve()
@@ -193,6 +195,19 @@ def create_knowledge_candidate(
             "requires_sensitive_data_review": True,
         },
     }
+    values = [record["summary"], record["primary_type"], *record["applicability"], *record["limitations"]]
+    if card is not None:
+        keys = {"symptom", "cause", "guard", "counterexample", "verification", "expires_when"}
+        if (not isinstance(card, dict) or set(card) != keys or not record["applicability"] or
+                not record["limitations"] or not record["summary"] or not record["evidence"] or
+                any(not isinstance(v, str) or not v.strip() or len(v) > 1500 for v in card.values()) or
+                record["primary_type"] not in {"pattern", "decision", "incident", "regression", "static-check"}):
+            raise RuntimeContractError("KNOWLEDGE_CARD_INCOMPLETE")
+        values.extend(card.values())
+        record["card"] = dict(card)
+        record["execution_authorization"] = "NONE"
+    if scan_sensitive_text(values):
+        raise RuntimeContractError("KNOWLEDGE_SENSITIVE_CONTENT")
     sealed = atomic_write_json(output, record, seal=True)
     append_jsonl(profile_path.parent / "knowledge-candidates.jsonl", {
         "knowledge_id": sealed["knowledge_id"],

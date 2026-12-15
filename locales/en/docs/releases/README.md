@@ -4,7 +4,7 @@ This archive preserves version-specific build-time records. See [GitHub Releases
 
 Use the [documentation hub](../README.md) for current operating guidance. Older release pages are historical material and are excluded from default site search.
 
-Chinese: [Chinese documentation](https://jimmyvgdy.github.io/codex-long-term-assistant-skills/zh-CN/docs/releases/README/)
+Chinese: [Chinese documentation](https://jimmyvgdy.github.io/codex-long-term-assistant-skills/zh-CN/docs/releases/)
 
 Release evidence is grouped by semantic version. Each directory contains only the notes, build metadata, audit, and validation material that actually exists for that release; absent evidence is not replaced with empty placeholders.
 
@@ -12,6 +12,11 @@ See [Release automation and artifact provenance](RELEASE_AUTOMATION.md) for vers
 
 | Version | Release notes | Audit | Validation | Real observation | Build metadata | Package validation |
 | --- | --- | --- | --- | --- | --- | --- |
+| 8.0.0 | [Notes](v8.0.0/RELEASE_NOTES.md) | [Audit](v8.0.0/AUDIT_REPORT.md) | [Validation](v8.0.0/VALIDATION_REPORT.md) | Version-specific evidence | — | — |
+| 7.18.1 | [Notes](v7.18.1/RELEASE_NOTES.md) | [Audit](v7.18.1/AUDIT_REPORT.md) | [Validation](v7.18.1/VALIDATION_REPORT.md) | Version-specific evidence | — | — |
+| 7.18.0 | [Notes](v7.18.0/RELEASE_NOTES.md) | [Audit](v7.18.0/AUDIT_REPORT.md) | [Validation](v7.18.0/VALIDATION_REPORT.md) | Version-specific evidence | — | — |
+| 7.17.3 | [Notes](v7.17.3/RELEASE_NOTES.md) | [Audit](v7.17.3/AUDIT_REPORT.md) | [Validation](v7.17.3/VALIDATION_REPORT.md) | Version-specific evidence | — | — |
+| 7.17.2 | [Notes](v7.17.2/RELEASE_NOTES.md) | [Audit](v7.17.2/AUDIT_REPORT.md) | [Validation](v7.17.2/VALIDATION_REPORT.md) | Version-specific evidence | — | — |
 | 7.17.1 | [Notes](v7.17.1/RELEASE_NOTES.md) | [Audit](v7.17.1/AUDIT_REPORT.md) | [Validation](v7.17.1/VALIDATION_REPORT.md) | Codex Desktop 0.163.0 internal-component compatibility; preserves V7.17.0 quality workflows | Not generated | Not generated |
 | 7.15.3 | [Notes](v7.15.3/RELEASE_NOTES.md) | [Audit](v7.15.3/AUDIT_REPORT.md) | [Validation](v7.15.3/VALIDATION_REPORT.md) | Codex Desktop 0.162.1 internal component compatibility; preserves V7.15.2 GPT-6 defaults | [JSON](v7.15.3/BUILD_INFO.json) | [JSON](v7.15.3/PACKAGE_VALIDATION.json) |
 | 7.15.2 | [Notes](v7.15.2/RELEASE_NOTES.md) | [Audit](v7.15.2/AUDIT_REPORT.md) | [Validation](v7.15.2/VALIDATION_REPORT.md) | GPT-6 script-first defaults with bounded flexibility; publicly released | Not generated | Not generated |

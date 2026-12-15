@@ -29,15 +29,9 @@
 
 ## 派发档位
 
-```text
-luna-low -> luna-medium -> terra-medium -> terra-high
-```
+V8 匹配的 Desktop 增强安装对未指定策略的新任务使用 `desktop-catalog-v3`，信息不足时首选 GPT-6.2 Sol/medium。主 Agent 保持用户选择。Reviewer、Worker、Explorer 按根任务绑定的目录、宿主能力和共享预算派发，自动强度仅限 low/medium/high。旧任务和显式项目选择保持原策略。
 
-- Luna：读取密集、明确、重复、结构化的子任务；
-- Terra Medium：业务语义、多文件逻辑和普通专业判断；
-- Terra High：事务、并发、安全、不可逆迁移、核心状态机和阻塞冲突；
-- 自动流程不得超过 Terra High，也不得使用 Sol、`xhigh`、`max` 或 `ultra`。
-- 精确模型请求只在宿主适配器派发前短暂校验；Agent 不读取、推断或报告宿主实际模型身份。
+[模型选择与预算](MODEL_ROUTING_AND_COST_POLICY.md)
 
 ## Harness 原则
 

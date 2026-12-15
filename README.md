@@ -2,7 +2,7 @@
   <strong>简体中文</strong> · <a href="https://jimmyvgdy.github.io/codex-long-term-assistant-skills/en/">English</a>
 </p>
 
-面向 Codex Desktop，修复实际门禁、GPT-6 控制器和原生回执恢复；旧根保持原路由与账目语义。内部脚本仅用于管理与验证，不构成独立 CLI 产品支持轨道。
+面向 Codex Desktop 的工程助手，支持日常开发、独立复审与长任务恢复。V8 增加版本化模型目录、项目体检和缺陷对照验证。[查看工程使用指南](docs/V8_ENGINEERING.md)。
 
 <!-- cp-fact:release.status.zh -->正式版 [V7.18.1](https://github.com/JimmyVGDY/codex-long-term-assistant-skills/releases/tag/v7.18.1) 已于 2026-11-20（UTC）公开发布。<!-- /cp-fact -->
 
@@ -181,7 +181,7 @@ codex plugin list --json
 
 ## 派发策略与模型身份隐私边界
 
-新任务采用`desktop-g6-deterministic-v1`：脚本从GPT-6 Luna、Sol、Astra的low/medium/high九档为Reviewer、Worker、Explorer选择组合。一般任务或信息不足使用Sol/medium；模型保留语义判断和有界调整建议，实际调用采用脚本批准的精确参数。
+V8 匹配的 Desktop 增强安装对未指定策略的新任务使用 `desktop-catalog-v3`，信息不足时首选 GPT-6.2 Sol/medium。主 Agent 保持用户选择。Reviewer、Worker、Explorer 按根任务绑定的目录、宿主能力和共享预算派发，自动强度仅限 low/medium/high。旧任务和显式项目选择保持原策略。
 
 缺少理由、资格卡、收益证明、历史样本或可选材料时，门禁保持开启并返回默认或降级路径。权限、完整性和真实预算限制仍针对相应动作生效；允许继续不等于验证通过。规划单位不是实际费用或模型能力排名。详见[模型选择与预算](docs/MODEL_ROUTING_AND_COST_POLICY.md)。
 

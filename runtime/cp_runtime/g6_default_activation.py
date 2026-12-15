@@ -23,7 +23,7 @@ def resolve(*, session_id: str, cwd: Path) -> dict[str, Any]:
     if binding is not None:
         digest = g6_budget_v1.read_budget(Path(binding["new_ledger_path"]))["root"]["policy_digest"]
         return {"policy_id": g6_catalog.policy_id(digest), "policy_digest": digest,
-                "selection_mode": "script-first-flexible-v1" if digest == g6_catalog.LEGACY else "role-cost-v2", "status": "NEW_ROOT_BOUND",
+                "selection_mode": g6_catalog.algorithm(digest), "status": "NEW_ROOT_BOUND",
                 "session_ref": ref(session_id), "root_path": binding["new_ledger_path"]}
     if research_campaign._head(session_id).exists():
         return {"policy_id": None, "policy_digest": None,
@@ -38,5 +38,5 @@ def resolve(*, session_id: str, cwd: Path) -> dict[str, Any]:
                 "session_ref": ref(session_id), "root_path": None}
     digest = selected_digest(cwd)
     return {"policy_id": g6_catalog.policy_id(digest), "policy_digest": digest,
-            "selection_mode": "script-first-flexible-v1" if digest == g6_catalog.LEGACY else "role-cost-v2", "status": "NEW_TASK_DEFAULT",
+            "selection_mode": g6_catalog.algorithm(digest), "status": "NEW_TASK_DEFAULT",
             "session_ref": ref(session_id), "root_path": None}

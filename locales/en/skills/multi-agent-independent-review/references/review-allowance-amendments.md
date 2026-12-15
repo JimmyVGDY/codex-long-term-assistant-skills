@@ -1,6 +1,6 @@
 # Scoped review allowances and recovery
 
-This protocol targets the enhanced Codex Desktop Plugin and `desktop-g6-deterministic-v1`. Planning units are Plugin allocations, not actual credits, tokens or prices. Allocation records do not expand agent permissions.
+This protocol targets the enhanced Codex Desktop Plugin and `desktop-g6-deterministic-v1` / `desktop-catalog-v2` / `desktop-catalog-v3`. Planning units are Plugin allocations, not actual credits, tokens or prices. Allocation records do not expand agent permissions.
 
 ## Verify support before requesting approval
 

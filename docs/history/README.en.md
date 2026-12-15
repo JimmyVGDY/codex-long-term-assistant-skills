@@ -2,7 +2,7 @@
 
 # Public reconstruction material
 
-Chinese: [Chinese documentation](https://jimmyvgdy.github.io/codex-long-term-assistant-skills/zh-CN/docs/history/README/)
+Chinese: [Chinese documentation](https://jimmyvgdy.github.io/codex-long-term-assistant-skills/zh-CN/docs/history/)
 
 The V1.0.0 through V6.6.0 Git history was reconstructed from retained official ZIP archives after approved sanitization. It does not claim to reproduce the original development-commit sequence.
 

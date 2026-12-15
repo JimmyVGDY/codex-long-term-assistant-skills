@@ -6,6 +6,12 @@ Chinese full history: [`CHANGELOG.md`](https://jimmyvgdy.github.io/codex-long-te
 
 ## In development
 
+## V8.0.0
+
+- Bind new tasks on matching enhanced Desktop installations to a versioned catalog. Add GPT-6.3 Astra, GPT-6.2 Sol and Astra, and preserve older journals and explicit selections.
+- Add bounded project inspections, decision guidelines, paired JUnit reports, Git change summaries and optional reviewed lesson cards.
+- Track first response time and repeated work separately. Keep unknown measurements explicit and exclude local session records from package checks.
+
 ## V7.18.1
 
 The stable release was published at 2026-11-20 10:51:37 UTC. The tag commit, signed provenance for both locales, and all six public assets were verified.

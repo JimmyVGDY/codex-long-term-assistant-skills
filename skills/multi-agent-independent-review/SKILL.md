@@ -17,7 +17,7 @@ description: >-
 
 1. 先读取 `references/multi-agent-independent-review-workflow.md`，只加载当前阶段需要的分片。
 2. 分别选择执行流程、统一 DelegationBudget、Reviewer 工作强度和模型档位；Reviewer 只管理轮次与 Finding，不重复扣减总预算。
-3. 先读取根任务策略。新默认按[脚本决策与弹性规则](references/script-first-routing.md)选择 GPT-6 九档，信息不足使用 Sol/medium，不要求先取得统计资格；所有角色执行脚本批准的参数。模型保留语义判断，可申请范围内调整。旧 V3/V4 仅按原冻结合同回放或显式兼容，不重算旧账。
+3. 先读取根任务策略。新默认按[脚本决策与弹性规则](references/script-first-routing.md)选择绑定目录中的组合，V8 新目录信息不足时首选 GPT-6.2 Sol/medium，不要求先取得统计资格；所有角色执行脚本批准的参数。模型保留语义判断，可申请范围内调整。旧 V3/V4 仅按原冻结合同回放或显式兼容，不重算旧账。
 4. 使用 `review_packet.py` 生成统一审查包并检查 freshness；范围复审额外使用 `scoped_review.py` 绑定目标、静态依赖、配置和权威文件。未知动态依赖标为 `INCOMPLETE`，并在可读范围继续限定审查；相关指纹变化标为 `STALE` 并刷新受影响材料。范围 PASS 不等于全仓发行 PASS。使用 `review_controller.py` 记录隔离、轮次、统一预算 permit 引用、packet hash、模型档位、结果和停止状态。总成本由 `delegation-budget.py` 统一计费。审查包必须与当前 Project ID、Task ID、Git 基线和 Task Envelope 一致。
 5. Reviewer 先读摘要和统计，只展开分配范围；同一轮收齐后统一去重、根因聚类和集中修复，不边审边改。
 6. 修复后只重跑受影响验证、刷新 packet 并定向复核；相同 Reviewer/相同 packet、无新信息或已无问题通过时停止重复派发。

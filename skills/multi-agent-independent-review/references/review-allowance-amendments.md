@@ -1,6 +1,6 @@
 # 复审额度追加与恢复
 
-适用于 Codex Desktop 增强 Plugin 的 `desktop-g6-deterministic-v1`。规划单位是插件配额，不是实际 credits、Token 或费用。主 Agent 与子 Agent 的权限不由额度记录扩大。
+适用于 Codex Desktop 增强 Plugin 的 `desktop-g6-deterministic-v1` / `desktop-catalog-v2` / `desktop-catalog-v3`。规划单位是插件配额，不是实际 credits、Token 或费用。主 Agent 与子 Agent 的权限不由额度记录扩大。
 
 ## 先检查支持，再请求批准
 

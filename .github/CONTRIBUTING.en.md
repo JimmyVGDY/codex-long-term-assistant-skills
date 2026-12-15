@@ -20,7 +20,7 @@ Thank you for contributing to the Codex Cross-Project Engineering Assistant. Eve
 - Keep changes minimal and sufficient. Do not bundle unrelated refactors, dependency upgrades, or formatting.
 - Provide separate Chinese and English natural-language documents. Use clean paired Chinese/English blocks for source comments and docstrings.
 - Do not hard-code a model or reasoning effort in Reviewer TOML files.
-- Preserve `execution_authorization=NONE`, project isolation, hash-chain and privacy boundaries. Scripts select from the nine GPT-6 Luna/Sol/Astra profiles for every subagent role; models execute approved parameters and may propose bounded adjustments. Missing evidence uses a default/degraded path without disabling gates. Replay legacy roots unchanged; automatic xhigh/max/ultra remain forbidden.
+- A matching V8 Desktop enhancement uses `desktop-catalog-v3` for new tasks without an explicit project policy. Unknown work prefers GPT-6.2 Sol/medium. Keep the user's main agent selection. Reviewers, Workers and Explorers share the root budget and use only low/medium/high allowed by the bound catalog and host. Existing tasks and explicit project choices keep their policy. Keep project isolation, privacy, journal integrity and execution_authorization=NONE.
 - When adding runtime files, update the matching tests, English coverage, and release-build gates.
 
 ## Commit format

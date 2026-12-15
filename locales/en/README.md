@@ -2,7 +2,7 @@
   <a href="https://jimmyvgdy.github.io/codex-long-term-assistant-skills/zh-CN/">Chinese</a> · <strong>English</strong>
 </p>
 
-For Codex Desktop: actual gate consistency, GPT-6 controllers, and native receipt recovery. Existing roots retain their routing and accounting semantics. Internal scripts support management and validation, not a standalone CLI product.
+Codex Desktop engineering skills for everyday coding, review and long-running work. V8 adds a versioned model catalog, project inspection and paired regression checks. [Read the engineering guide](docs/V8_ENGINEERING.md).
 
 <!-- cp-fact:release.status.en -->Stable release [V7.18.1](https://github.com/JimmyVGDY/codex-long-term-assistant-skills/releases/tag/v7.18.1) was published on 2026-11-20 (UTC).<!-- /cp-fact -->
 
@@ -186,7 +186,7 @@ The installer detects an existing version, creates a bounded backup, rejects lin
 
 ## Model evidence boundary
 
-New tasks use `desktop-g6-deterministic-v1`. Scripts choose from all nine GPT-6 Luna/Sol/Astra low/medium/high profiles for Reviewers, Workers and Explorers. Ordinary or unknown work uses Sol/medium. Models retain semantic judgment and bounded adjustment proposals; actual calls use exact script-approved parameters.
+A matching V8 Desktop enhancement uses `desktop-catalog-v3` for new tasks without an explicit project policy. Unknown work prefers GPT-6.2 Sol/medium. Keep the user's main agent selection. Reviewers, Workers and Explorers share the root budget and use only low/medium/high allowed by the bound catalog and host. Existing tasks and explicit project choices keep their policy.
 
 Missing rationale, qualification cards, gain evidence, historical samples or optional material keeps gates enabled and returns a default/degraded path. Authorization, integrity and real budget constraints still restrict their affected action. Permission to continue does not establish verified success, and planning units are not actual fees or capability rankings. See [model selection and budget](docs/MODEL_ROUTING_AND_COST_POLICY.md).
 

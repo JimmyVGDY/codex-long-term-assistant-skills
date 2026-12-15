@@ -209,6 +209,19 @@ class DocumentationSiteTests(unittest.TestCase):
             encoding="utf-8")
         self.assertIn('- "manifest.json"', workflow)
 
+    def test_language_links_use_mkdocs_directory_urls(self):
+        base = "https://jimmyvgdy.github.io/codex-long-term-assistant-skills/zh-CN/docs/"
+        for folder in ("", "history/", "releases/"):
+            document = "docs/" + folder + "README"
+            for name in (document + ".en.md", "locales/en/" + document + ".md"):
+                text = (ROOT / name).read_text(encoding="utf-8")
+                self.assertIn("(" + base + folder + ")", text)
+                self.assertNotIn(base + folder + "README/", text)
+        for path in (".github/mkdocs.yml", "locales/en/.github/mkdocs.yml"):
+            config = (ROOT / path).read_text(encoding="utf-8")
+            for locale in ("zh-CN", "en"):
+                self.assertIn(locale + "/docs/V8_ENGINEERING.md", config)
+
     def test_current_english_pages_link_to_the_chinese_site(self) -> None:
         with tempfile.TemporaryDirectory(prefix="cp-docs-language-links-") as temporary:
             output = Path(temporary) / "docs-source"

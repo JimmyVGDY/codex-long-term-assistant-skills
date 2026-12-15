@@ -1,6 +1,6 @@
 # Script decisions and bounded flexibility
 
-For new Codex Desktop roots using `desktop-g6-deterministic-v1`, keep the main agent's selection. Reviewers, Workers and Explorers use the nine GPT-6 Luna/Sol/Astra low/medium/high profiles. Keep 5.6 for explicit compatibility and historical replay. Never silently change an old root's algorithm, charges or outcomes.
+A matching V8 Desktop enhancement uses `desktop-catalog-v3` for new tasks without an explicit project policy. Unknown work prefers GPT-6.2 Sol/medium. Keep the user's main agent selection. Reviewers, Workers and Explorers share the root budget and use only low/medium/high allowed by the bound catalog and host. Existing tasks and explicit project choices keep their policy.
 
 ## Execution
 
@@ -15,7 +15,7 @@ After switching, old calls, allowance approvals, child callbacks and continuatio
 3. Submit structured proposals for additional reading, scope splitting, ordering, effort or model changes. Scripts recalculate and issue a new decision. Missing lengthy rationale or gain evidence does not stop the default task.
 4. The controller atomically reserves before dispatch and records actual creation, terminal, cancelled and unknown states. Resume the same handle while it is running or its outcome is uncertain; do not create a duplicate call or claim a free recovery.
 
-Known lookup, extraction and mechanical work defaults to Luna/low; ordinary or unknown work to Sol/medium; known cross-domain adjudication may use Astra/medium. Follow the final script result. File counts, line counts, path matches and one failed check are signals, not proof of difficulty or a defect. Automatic xhigh/max/ultra remain forbidden.
+Start with Luna/low for focused lookups, GPT-6.2 Sol/medium for everyday work, GPT-6.1 Terra/medium for visual analysis and GPT-6.3 Astra/medium for cross-domain decisions. Apply the returned exact parameters. File size and a single failure cannot prove complexity.
 
 ## Missing evidence and gates
 

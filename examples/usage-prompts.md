@@ -59,7 +59,7 @@ $engineering-quality-delivery、$multi-agent-independent-review
 
 只读审查当前分支相对基线的真实 git diff。根据风险从功能业务、
 回归兼容、权限安全、性能资源、数据契约、状态并发、测试交付中选择
-必要 Reviewer，默认并行最多 3 个；测试/兼容扫描优先 Luna，业务和高风险判断按需使用 Terra，自动最高 Terra High。本轮全部返回后统一归并。
+按根任务策略选择子 Agent，遵守共享预算，收齐同一轮意见再集中修复。
 
 不要修改任何文件，不要创建提交、推送、部署、重启或写数据。
 最终输出阻塞项、非阻塞项、未验证项和建议的最小完整修复集合。
@@ -142,8 +142,8 @@ $data-middleware-infrastructure 和 $long-running-task-memory；
 ```text
 当前任务使用主 Agent 完成决策。只把相互独立、读取密集且能结构化返回的子任务委派出去。
 模型按 luna-low -> luna-medium -> terra-medium -> terra-high 逐级选择；
-搜索、提取、测试证据和兼容扫描优先 Luna，业务语义、事务、并发和安全判断再用 Terra。
-自动子 Agent 最高不得超过 Terra High，不得自动使用 Sol、xhigh、max 或 ultra。
+按根任务策略选择子 Agent，遵守共享预算，收齐同一轮意见再集中修复。
+按根任务策略选择子 Agent，遵守共享预算，收齐同一轮意见再集中修复。
 默认并行不超过 3、累计不超过 6；相同 Reviewer 不重复审查未变化的 packet。
 ```
 

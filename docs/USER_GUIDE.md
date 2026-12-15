@@ -1,10 +1,10 @@
-# Codex 跨项目长期技术助手 V7.18.0 使用说明
+# Codex 跨项目长期技术助手 V8.0.0 使用说明
 
 本版的默认/降级门禁、原生回执恢复和续跑规则见[桌面门禁与恢复](DESKTOP_GATE_RECOVERY.md)。
 
 ## 快速开始
 
-在解压后的 V7.15.3 包中，Windows 运行 `./scripts/install-base.ps1`，POSIX 运行 `./scripts/install-base.sh`，随后直接描述工程任务。基础 Plugin 加载十个 Skill，无需本包 Python runtime 或 API Key，不安装账户 Hook、Reviewer、全局规则或长期运行时状态。
+在解压后的 V8.0.0 包中，Windows 运行 `./scripts/install-base.ps1`，POSIX 运行 `./scripts/install-base.sh`，随后直接描述工程任务。基础 Plugin 加载十个 Skill，无需本包 Python runtime 或 API Key，不安装账户 Hook、Reviewer、全局规则或长期运行时状态。
 
 简单局部任务默认由主 Agent 完成；Profile、索引、全扫和预算台账不是开始任务的前提。需要时再通过 `install-user` 接入增强，详见[安装与恢复](operations/INSTALLATION_RECOVERY.md)。下方索引、Hook 与预算步骤适用于增强能力；严格预算仅在真实宿主绑定、账本和 dispatch permit 均可核验时强制执行，否则模型上限仅为策略约束。
 
@@ -56,7 +56,7 @@
 
 ## 1. 委派预算与隐私边界
 
-Reviewer、Explorer、Worker共用根任务预算。增强运行时的新默认`desktop-g6-deterministic-v1`使用GPT-6九档，信息不足使用Sol/medium，不要求统计资格。主Agent保持当前选择，旧根固定原策略和费用语义。
+V8 匹配的 Desktop 增强安装对未指定策略的新任务使用 `desktop-catalog-v3`，信息不足时首选 GPT-6.2 Sol/medium。主 Agent 保持用户选择。Reviewer、Worker、Explorer 按根任务绑定的目录、宿主能力和共享预算派发，自动强度仅限 low/medium/high。旧任务和显式项目选择保持原策略。
 
 脚本计算事实、选型、预占、必需预留和重试；模型保留语义判断及允许范围内的调整建议，执行最终批准参数。规划单位不是实际价格或能力排名。见[模型选择与预算](MODEL_ROUTING_AND_COST_POLICY.md)。缺证据默认或降级继续；预算不足则排队、调整范围或继续本地工作，不虚构调用。
 

@@ -58,7 +58,7 @@ The routing set adds:
 - strict read-only review: must load `multi-agent-independent-review` and inspect parent permissions first;
 - logically read-only review under a writable parent: must state `logical-readonly` and not treat TOML as system isolation.
 
-New defaults use script-selected GPT-6 Luna, Sol and Astra at low/medium/high: Luna/low for mechanical work and Sol/medium for ordinary or unknown work. Multiple Skills do not automatically increase effort. Historical combinations remain only for old-record replay.
+A matching V8 Desktop enhancement uses `desktop-catalog-v3` for new tasks without an explicit project policy. Unknown work prefers GPT-6.2 Sol/medium. Keep the user's main agent selection. Reviewers, Workers and Explorers share the root budget and use only low/medium/high allowed by the bound catalog and host. Existing tasks and explicit project choices keep their policy.
 
 Routing tests validate Skill, approved dispatch profile and plan selection. They do not prove sandbox isolation. Actual host model identity is not an Agent input, evidence item or acceptance target.
 

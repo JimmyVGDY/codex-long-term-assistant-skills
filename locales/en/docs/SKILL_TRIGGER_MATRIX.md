@@ -104,10 +104,10 @@ Analysis: domain or log Skill
 
 - Low risk: 0–1 Reviewer, normally `economy` and Luna.
 - Medium risk: 1–2 Reviewers, normally `balanced`.
-- High risk: 2–3 Reviewers, normally `deep`; only a critical dimension may use Terra High.
+- High risk uses targeted review under the bound strategy.
 - Do not add duplicate responsibilities to meet a count.
 - Do not modify before every first-round result returns.
-- Defaults: parallel 3, total 6, two post rounds, two repair rounds, one Terra High; budget model, people, context, and rounds together.
+- A matching V8 Desktop enhancement uses `desktop-catalog-v3` for new tasks without an explicit project policy. Unknown work prefers GPT-6.2 Sol/medium. Keep the user's main agent selection. Reviewers, Workers and Explorers share the root budget and use only low/medium/high allowed by the bound catalog and host. Existing tasks and explicit project choices keep their policy.
 
 ## 5. Long-Running Memory Trigger Tests
 

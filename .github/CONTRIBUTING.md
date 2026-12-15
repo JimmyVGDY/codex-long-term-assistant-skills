@@ -18,7 +18,7 @@ English: [CONTRIBUTING.en.md](https://github.com/JimmyVGDY/codex-long-term-assis
 - 保持最小充分改动，不夹带无关重构、依赖升级或格式化。
 - 自然语言资料提供独立中文、英文版本；代码注释与 Docstring 使用整齐的中英配对格式。
 - Reviewer TOML 不写死模型或推理强度。
-- 不削弱 `execution_authorization=NONE`、项目隔离、哈希链与隐私边界。新默认由脚本在 GPT-6 Luna/Sol/Astra 九档中为所有子 Agent 角色选型；模型只执行批准参数并可提出有界调整。缺证据走默认/降级路径，不临时关闭门禁；旧根按冻结策略回放，自动派发仍禁止 xhigh/max/ultra。
+- V8 匹配的 Desktop 增强安装对未指定策略的新任务使用 `desktop-catalog-v3`，信息不足时首选 GPT-6.2 Sol/medium。主 Agent 保持用户选择。Reviewer、Worker、Explorer 按根任务绑定的目录、宿主能力和共享预算派发，自动强度仅限 low/medium/high。旧任务和显式项目选择保持原策略。保持项目隔离、隐私、哈希链与 execution_authorization=NONE。
 - 新增运行时文件时同步更新对应测试、英文覆盖与发行构建门禁。
 
 ## 提交格式

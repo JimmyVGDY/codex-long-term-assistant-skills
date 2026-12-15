@@ -8,36 +8,11 @@ Multi-agent review independently covers important risks; it does not maximize re
 
 The coordinating agent alone dispatches, budgets, consolidates, and makes the final decision. Reviewers do not modify the workspace, maintain shared ledgers, or spawn further agents.
 
-## 2. Conservative Default Budget
+## 2. Root budget
 
-```text
-MAX_REVIEW_AGENT_DEPTH = 2
-MAX_PREIMPLEMENTATION_REVIEW_ROUNDS = 1
-MAX_PREIMPLEMENTATION_REVIEWERS = 2
-MAX_POST_REVIEW_ROUNDS = 2
-MAX_PARALLEL_REVIEWERS = 3
-MAX_TOTAL_REVIEW_AGENTS_PER_BOUNDARY = 6
-MAX_REPAIR_ROUNDS = 2
-MAX_TERRA_HIGH_REVIEWERS = 1
-```
+A matching V8 Desktop enhancement uses `desktop-catalog-v3` for new tasks without an explicit project policy. Unknown work prefers GPT-6.2 Sol/medium. Keep the user's main agent selection. Reviewers, Workers and Explorers share the root budget and use only low/medium/high allowed by the bound catalog and host. Existing tasks and explicit project choices keep their policy.
 
-Meaning:
-
-- depth 0 is the coordinator, depth 1 is a specialist reviewer, and depth 2 is reserved for blocking conflicts or targeted rereview;
-- preimplementation review has at most one round and normally one or two reviewers;
-- postimplementation review has at most two rounds by default, with up to three reviewers in round one and two in the next round;
-- one functional boundary uses at most six reviewers in total;
-- at most one `terra-high` reviewer is used by default.
-
-For exceptional critical work, the controller retains V4.1 hard ceilings: depth 3, three postimplementation rounds, six parallel reviewers, twelve total reviewers, three repair rounds, and two `terra-high` reviewers. Relaxation requires explicit configuration and a written risk reason; a prompt cannot trigger it automatically.
-
-Use a lower platform, task, or project limit whenever it exists. Do not evade budgets through equivalent split calls, renamed reviewers, or recreated ledgers.
-
-## 3. Model Budget
-
-Registered Reviewers support ten combinations: Luna Low/Medium, Terra Medium/High, and Sol/Astra Low/Medium/High. Each selection starts at Luna Low with one point, adds budget-mode and valid-evidence points, and dispatches once after calculation. Workers/Explorers retain the original four combinations. See `reviewer-model-routing.md` for scoring, acceptable sets, and transitions.
-
-Control model, reviewer count, context, and rounds together. A root task allows at most two Sol/Astra attempts, one concurrently, and one Astra High attempt; retries also count. STANDARD/STRICT may explicitly enable 72 review extension proxy units without expanding ordinary-role limits. Insufficient budget or unmet quality requirements stops dispatch without silent downgrades.
+Read the actual limits, holds and outstanding calls from the root journal. Standard and Strict tasks allow up to three concurrent calls and one Astra across versions. Earlier V3/V4 rules apply only to their original roots. See [routing](script-first-routing.md).
 
 ## 4. Runtime Isolation
 

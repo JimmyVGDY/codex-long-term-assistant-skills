@@ -13,7 +13,7 @@ from typing import Any, Dict, Mapping, Optional, Sequence
 from .capability_store import CapabilityError, bounded_read, safe_path, unique_json_object
 from .common import RuntimeContractError, verify_record, validate_identifier
 from .project import PROFILE_SCHEMA, STATE_SCHEMA, _profile_binding_sha256
-from .resume_snapshot import SnapshotBudget, SnapshotLimit, bounded_repo_snapshot
+from .resume_snapshot import SnapshotBudget, SnapshotLimit, bounded_repo_snapshot, _git
 
 MAX_CHECKPOINTS = 3
 MAX_EVIDENCE = 20
@@ -204,6 +204,36 @@ def _evidence_view(path: Path, value: Mapping[str, Any], project_id: str,
             "status": value.get("status"), "reasons": reasons}
 
 
+def _drift(repo, baseline, snapshot, deadline):
+    """中文：解释差异，不改变证据有效性。 English: Explain drift without renewing evidence."""
+    anchor, head = baseline.get("head"), snapshot.get("head")
+    unavailable = {"status": "UNKNOWN", "reason": "BASE_COMMIT_UNAVAILABLE"}
+    if not all(re.fullmatch(r"(?:[0-9a-f]{40}|[0-9a-f]{64})", str(value)) for value in (anchor, head)):
+        return unavailable, set()
+    budget = SnapshotBudget(deadline=deadline, byte_limit=512 * 1024)
+    try:
+        counts = _git(repo, ["rev-list", "--left-right", "--count", anchor + "..." + head], budget)
+        removed, added = (int(n) for n in counts.split())
+        def names(args):
+            return {p.decode("utf-8", "replace") for p in _git(repo, args, budget).split(b"\0") if p}
+        diff = ["diff", "--no-ext-diff", "--no-textconv", "--name-only", "--no-renames", "-z"]
+        committed = names([*diff, anchor, head, "--"])
+        dirty = (names([*diff, head, "--"]) | names([*diff, "--cached", head, "--"]) |
+                 names(["ls-files", "--others", "--exclude-standard", "-z"]))
+        if _git(repo, ["rev-parse", "HEAD"], budget).decode().strip() != head:
+            return {"status": "UNKNOWN", "reason": "HEAD_CHANGED"}, set()
+    except (SnapshotLimit, OSError, UnicodeError, ValueError):
+        return unavailable, set()
+    changed = committed | dirty
+    visible = sorted(p for p in changed if not re.search(
+        r"(?i)(^|/)(\.env($|\.)|.*\.(key|pem|p12|pfx)$|.*(secret|credential|token))", p)
+        and p.isprintable() and len(p) <= 180)
+    return {"status": "PARTIAL" if removed or not baseline.get("clean") else "COMPARED",
+            "prior_dirty": not baseline.get("clean"), "commits_added": added, "commits_removed": removed,
+            "committed_paths": len(committed), "worktree_paths": len(dirty), "paths": len(changed),
+            "sample": visible[:8], "omitted": len(changed) - len(visible[:8])}, changed
+
+
 def _empty_view(evidence_count: int) -> dict[str, Any]:
     return {
         "schema": "resume-view/1", "overall": "PARTIAL", "project": None,
@@ -289,6 +319,9 @@ def build_resume_view(repo_path: Path, profile_path: Optional[Path] = None,
             "head": snapshot.get("head"), "complete": bool(snapshot.get("complete")),
         }
         view["coverage"]["snapshot_complete"] = bool(snapshot.get("complete"))
+        affected = set()
+        if repository_status == "CHANGED":
+            view["repository"]["drift"], affected = _drift(repo, baseline, snapshot, budget.deadline)
         if checkpoint_dir is None and profile_path is not None:
             candidate = profile_path.parent
             if (candidate / "CURRENT_TASK.md").exists() or (candidate / "PROGRESS.md").exists():
@@ -313,7 +346,14 @@ def build_resume_view(repo_path: Path, profile_path: Optional[Path] = None,
             limitations.append("EVIDENCE_LIMIT_EXCEEDED")
         for path in evidence_paths[:MAX_EVIDENCE]:
             value = _json_record(path, budget, 1, "EVIDENCE")
-            view["evidence"].append(_evidence_view(path, value, profile["project_id"], task_id, snapshot))
+            evidence = _evidence_view(path, value, profile["project_id"], task_id, snapshot)
+            if repository_status == "CHANGED":
+                refs = value.get("scope_refs")
+                known = {item for item in refs if isinstance(item, str)} if isinstance(refs, list) else set()
+                overlap = affected.intersection(known)
+                evidence["scope_overlap"] = len(overlap) if overlap else None
+                evidence["kind"] = value.get("kind")
+            view["evidence"].append(evidence)
             view["coverage"]["evidence_checked"] += 1
         if evidence_paths:
             view["coverage"]["evidence_state"] = "CHECKED" if len(evidence_paths) == len(view["evidence"]) else "PARTIAL"
@@ -378,6 +418,14 @@ def render_resume_text(view: Mapping[str, Any]) -> str:
         ),
         "状态：{}".format(view.get("overall") or "UNKNOWN"),
     ]
+    drift = repository.get("drift")
+    if drift and drift.get("status") != "UNKNOWN":
+        lines.insert(4, "Git Δ +{} / -{} | {} paths ({} worktree) | {} | {}".format(
+            drift["commits_added"], drift["commits_removed"], drift["paths"], drift["worktree_paths"],
+            drift["status"], ", ".join(drift["sample"])))
+        linked = [str(e.get("kind")) + "/" + str(e.get("evidence_id")) for e in evidence if e.get("scope_overlap")]
+        if linked:
+            lines.insert(5, "Δ Evidence " + ", ".join(linked))
     limitations = view.get("limitations") or []
     if limitations:
         lines.append("限制：" + "；".join(str(item) for item in limitations[:5]))

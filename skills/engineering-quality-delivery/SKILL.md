@@ -37,7 +37,7 @@ description: >-
 
 主 Agent 保持当前选择。子 Agent 的型号、思考强度和预算采用[脚本决策与弹性规则](../multi-agent-independent-review/references/script-first-routing.md)；执行脚本返回的精确参数。
 
-- 新默认覆盖 GPT-6 Luna、Sol、Astra 的 low/medium/high；信息不足采用 Sol/medium，不以缺少理由、收益卡或历史样本阻止派发。
+- 使用根任务绑定的版本化目录。V8 新目录信息不足时首选 GPT-6.2 Sol/medium，自动强度限 low/medium/high，缺少可选材料不阻止派发。
 - 模型保留语义判断和调整建议；脚本在既有权限、总预算和允许调整范围内重新计算后才改变调用参数。规模或单次检查失败不直接代表难度，也不必然升档。
 - 可计算的读取、去重、计数、预留和重试交脚本。缺证据走默认/降级路径，允许继续与验证通过分开记录。
 - `STRICT` 只表示流程门禁更严格，不自动把主 Agent 或全部 Reviewer 升级到 High；证据可复用时禁止重复执行等价验证。
@@ -53,3 +53,5 @@ description: >-
 - 应用机制组合 Java、Python、`frontend-engineering` 或数据基础设施 Skill，不无条件加载全部。
 - 只读可观测性分析优先 `$log-observability-analysis`；明确转入修复后才执行本技能交付门禁。
 - 正式文档组合 `$technical-document-writing`；跨会话或多节点任务组合 `$long-running-task-memory`。
+
+立项、重大架构调整或技术选型时读取[技术决策](references/technical-decision-framing.md)。可复现缺陷按[对照验证](references/paired-regression.md)检查。简单任务维持最小读取和验证。

@@ -6,7 +6,7 @@
 
 - The main Agent continues to use the model selected by the user in Codex; this package does not override it.
 - Sub-agents without an explicit model may use the host default.
-- Automatic dispatch by this package permits only Luna Low, Luna Medium, Terra Medium, and Terra High.
+- A matching V8 Desktop enhancement uses `desktop-catalog-v3` for new tasks without an explicit project policy. Unknown work prefers GPT-6.2 Sol/medium. Keep the user's main agent selection. Reviewers, Workers and Explorers share the root budget and use only low/medium/high allowed by the bound catalog and host. Existing tasks and explicit project choices keep their policy.
 - Reviewer TOML files do not hard-code a model or reasoning effort; bounded scheduling selects them per task.
 - Exact model configuration is used only transiently by the host dispatch adapter for request validation and never enters package state or governance conclusions.
 
@@ -50,7 +50,7 @@ Keep only one `[agents]` table in the configuration file. Merge fields into an e
 [agents]
 enabled = true
 max_concurrent_threads_per_session = 3
-default_subagent_model = "gpt-5.6-luna"
+default_subagent_model = "gpt-6.2-sol"
 default_subagent_reasoning_effort = "medium"
 ```
 
@@ -67,11 +67,11 @@ ${CODEX_HOME:-$HOME/.codex}/agents/cp-review-*.toml
 Do not add a fixed setting to every file:
 
 ```toml
-model = "gpt-5.6-terra"
+model = "gpt-6.1-terra"
 model_reasoning_effort = "high"
 ```
 
-A hard-coded model overrides bounded scheduling and `[agents]` defaults, breaking the progressive Luna-to-Terra-High route.
+A role file with a fixed model or reasoning effort can override the dispatch request. Keep both fields unset for managed roles.
 
 ## 6. Plugin and Hooks
 
@@ -79,16 +79,9 @@ V7.17.1 uses a frozen registry for the Plugin, Marketplace, and PreToolUse/PostT
 
 The base Plugin registers no Hooks. The optional enhancement registers eight event types and ten account entries in account-level `hooks.json`; PreToolUse/PostToolUse separate dispatch and write matchers. Windows account registrations pin the system `cmd.exe` and the installation-time Python interpreter; review and trust updated definitions in the normal `/hooks` UI. SessionEnd keeps a three-second host budget: the Hook only constructs a capped, body-free sanitized Event V3 and dispatches a detached worker without waiting, using a command argument instead of a synchronous pipe. It neither scans nor writes the event chain. Outside the Hook budget, the worker validates stable lifecycle identity, semantically deduplicates, persists the terminal event, creates the signed job, and seals the chain. Every queue entry point rejects missing stable lifecycle IDs, and an unsealed `seal_required` chain cannot enter Evolution.
 
-## 7. Automatic model ceiling
+## 7. Automatic dispatch
 
-```text
-gpt-5.6-luna / low
-gpt-5.6-luna / medium
-gpt-5.6-terra / medium
-gpt-5.6-terra / high
-```
-
-Automatic flows fail closed for explicit Sol, `xhigh`, `max`, `ultra`, unknown models, and every configuration above Terra High. An omitted automatic model uses the Task Envelope default approved profile for accounting; after dispatch the package never reads or infers host runtime model information.
+A matching V8 Desktop enhancement uses `desktop-catalog-v3` for new tasks without an explicit project policy. Unknown work prefers GPT-6.2 Sol/medium. Keep the user's main agent selection. Reviewers, Workers and Explorers share the root budget and use only low/medium/high allowed by the bound catalog and host. Existing tasks and explicit project choices keep their policy.
 
 ## 8. Reload and verify
 

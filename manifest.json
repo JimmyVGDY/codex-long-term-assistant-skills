@@ -1,7 +1,7 @@
 {
   "package": "codex-cross-project-engineering-assistant",
-  "version": "7.18.1",
-  "release_name": "模型路由与跨平台发行",
+  "version": "8.0.0",
+  "release_name": "Desktop 模型目录、工程验证与恢复",
   "generated_for": "Codex Desktop engineering assistance with script-first GPT-6 nine-profile defaults, bounded adjustments, shared budgets, evidence-tolerant gates, and frozen legacy recovery",
   "default_locale": "zh-CN",
   "supported_locales": [
@@ -735,7 +735,8 @@
     "7.17.1",
     "7.17.2",
     "7.17.3",
-    "7.18.0"
+    "7.18.0",
+    "7.18.1"
   ],
   "release_validation": {
     "python_syntax": true,
@@ -924,9 +925,11 @@
     "installed_entry": "skills/multi-agent-independent-review/scripts/routing_v4.py"
   },
   "desktop_catalog_reader": {
-    "algorithm": "role-cost-v2",
+    "algorithm": "role-cost-v3",
+    "supported_algorithms": ["role-cost-v2", "role-cost-v3"],
+    "default_policy": "desktop-catalog-v3",
     "index": "runtime/cp_runtime/data/desktop-policy-readers.json",
-    "activation": "project-opt-in-for-new-roots"
+    "activation": "matching-desktop-install-for-new-roots"
   },
   "desktop_g6_default_v1": {
     "policy_id": "desktop-g6-deterministic-v1",

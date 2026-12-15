@@ -1,25 +1,25 @@
 {
   "schema_version": 1,
   "package": "codex-cross-project-engineering-assistant",
-  "version": "7.18.1",
+  "version": "8.0.0",
   "payload_roots": [
     ".codex-plugin",
     "skills",
     "hooks",
     "runtime"
   ],
-  "file_count": 361,
-  "payload_digest": "de4d2e5cf55d30ab099d772a01ba74d533459f9775ba3b7b1601ac30529bc3a8",
+  "file_count": 367,
+  "payload_digest": "9f366fae427b08956b0d6d9cbd13acfb3e3e07dd6506c90f1aed4332aaccb32d",
   "files": [
     {
       "path": ".codex-plugin/plugin.json",
-      "sha256": "10410596794951b084302ddb47ff0cd0c71711c0db4add63b32da32cd8c1a6d4",
-      "size": 837
+      "sha256": "e40cee79e5b6550e53c72b05df98d67afb2ec8efc6f5cd768f47ed67ef396f3a",
+      "size": 836
     },
     {
       "path": "skills/ai-engineering/SKILL.md",
-      "sha256": "04d553e31e0a421c2d2740eedc7f711b7b0a2f7cc2f09cb6de6fca1e0e7c98cd",
-      "size": 3971
+      "sha256": "5ccf6b43097d38254e6fc6086a16072d5ece880c815d7a143e5ce102fe3f23c8",
+      "size": 3983
     },
     {
       "path": "skills/ai-engineering/agents/openai.yaml",
@@ -33,8 +33,8 @@
     },
     {
       "path": "skills/ai-engineering/references/agent-tool-workflows.md",
-      "sha256": "d23bcdb9ee49f23003fbee1acf30f9274ad443e1c08f87474049147b701c4bf8",
-      "size": 1522
+      "sha256": "dc8b0a9ba55301bfeadbf73457afb785355cddf8b7809a6754a9bee352997a11",
+      "size": 1692
     },
     {
       "path": "skills/ai-engineering/references/ai-core-rules.md",
@@ -68,8 +68,8 @@
     },
     {
       "path": "skills/backend-engineering/SKILL.md",
-      "sha256": "cf45dbb7cfe23af1d7c07ce72150d409eb7e3580e64c12051ca0a710e2f97616",
-      "size": 4043
+      "sha256": "57f54127dc9c8ef6f10f010e5c4afbcafa833ec3f05157711e4ede88208d7c8a",
+      "size": 4055
     },
     {
       "path": "skills/backend-engineering/agents/openai.yaml",
@@ -158,8 +158,8 @@
     },
     {
       "path": "skills/controlled-evolution-governance/SKILL.md",
-      "sha256": "7ce3dcc2c8e700c42306bf77f5d7427f6a023e86a182f952be31e4bf16486156",
-      "size": 3310
+      "sha256": "b3780df92e541414a36af72a67e58c31590c35dfe4cc82b353446f5c8ac48b96",
+      "size": 3316
     },
     {
       "path": "skills/controlled-evolution-governance/agents/openai.yaml",
@@ -183,8 +183,8 @@
     },
     {
       "path": "skills/data-middleware-infrastructure/SKILL.md",
-      "sha256": "16441b7de4de480713c6b6fd6d0c1ce90c9929560da03ac68ce85d30d408cb1c",
-      "size": 2634
+      "sha256": "7a95c4d92eceb1f9196ea5252d08a8de8c624eb2f09bcba18ace792900dc63f2",
+      "size": 2646
     },
     {
       "path": "skills/data-middleware-infrastructure/agents/openai.yaml",
@@ -218,8 +218,8 @@
     },
     {
       "path": "skills/engineering-quality-delivery/SKILL.md",
-      "sha256": "34f67d6d595ad01c0813d3114d3d61d70afbb588adeb4c803e93631847b40e39",
-      "size": 5396
+      "sha256": "775ee4a755f853fea97a7104b1ecc889fec292a3fa35c951ad1d5b554a2b89ef",
+      "size": 5636
     },
     {
       "path": "skills/engineering-quality-delivery/agents/openai.yaml",
@@ -258,8 +258,13 @@
     },
     {
       "path": "skills/engineering-quality-delivery/references/execution-profiles-and-phases.md",
-      "sha256": "ced1a9a0759c8c38d2654c7e320bfd6c1b4da85651f7c0173ffe7869b2b59cad",
-      "size": 2938
+      "sha256": "b83eb582dab8a804efae1d772e202294dd8f522ec7d1aa44c57bc5954fb5e33d",
+      "size": 3159
+    },
+    {
+      "path": "skills/engineering-quality-delivery/references/paired-regression.md",
+      "sha256": "a8b9ec88b050b3395e92cb8d38e389f1e33041ad959b1d6fc50b25f26937b51e",
+      "size": 1153
     },
     {
       "path": "skills/engineering-quality-delivery/references/project-binding-approval-finalization.md",
@@ -273,8 +278,8 @@
     },
     {
       "path": "skills/engineering-quality-delivery/references/quality-production-operations.md",
-      "sha256": "48551bc6854a7cdf8700d8ed54febee676c09817cd4ac7e53afe6d9fd6fead49",
-      "size": 2083
+      "sha256": "43761e4e476f797696c67c5c1a74b69d7731080b78f8ab024431e3cf7922e974",
+      "size": 2298
     },
     {
       "path": "skills/engineering-quality-delivery/references/quality-review-completion.md",
@@ -293,13 +298,18 @@
     },
     {
       "path": "skills/engineering-quality-delivery/references/task-execution-envelope.md",
-      "sha256": "b1b573b4db7654c64cce206375229e66960e81248e13fcde5148fd28c4db7c9d",
-      "size": 2502
+      "sha256": "6806be8f9cf7d69067075696be6b6982df6943675f210b95739ca4d677e31cfe",
+      "size": 2393
+    },
+    {
+      "path": "skills/engineering-quality-delivery/references/technical-decision-framing.md",
+      "sha256": "09c2eadb397007e3671eb5bb61aa5b71d98fde476fe418ea0e0c54e078be1779",
+      "size": 1760
     },
     {
       "path": "skills/engineering-quality-delivery/scripts/execution_guard.py",
-      "sha256": "3275ae33756c1895f7635fe6ffcf0a22d85cf50697823b890ac6871f3fb8d16d",
-      "size": 30306
+      "sha256": "edc060adb3269957eb2ad0ac228315c9c388206c0eaf625c609db01c0c1a812c",
+      "size": 31863
     },
     {
       "path": "skills/engineering-quality-delivery/tests/test_execution_guard.py",
@@ -313,8 +323,8 @@
     },
     {
       "path": "skills/frontend-engineering/SKILL.md",
-      "sha256": "33d568272c229c5e0b04352bc687ef4d14d58dcfb620feb8416b07f6e7e15ed9",
-      "size": 7029
+      "sha256": "111f2139fd92d9e9d8a3963da9db736fea567cfc244f548816bda2bf273968cc",
+      "size": 7041
     },
     {
       "path": "skills/frontend-engineering/agents/openai.yaml",
@@ -423,8 +433,8 @@
     },
     {
       "path": "skills/log-observability-analysis/SKILL.md",
-      "sha256": "dd6a7adfdd8c8996a52ffa24abf3b33c1bba97f3feeb8d89c32e9519ad21e197",
-      "size": 2403
+      "sha256": "2bb70abd80d9ff045f8ae42376f992a45c62d4c4d0924245a2325946c3b0717c",
+      "size": 2415
     },
     {
       "path": "skills/log-observability-analysis/agents/openai.yaml",
@@ -488,8 +498,8 @@
     },
     {
       "path": "skills/long-running-task-memory/SKILL.md",
-      "sha256": "2b778d16aeece07a666e67d12d4b5a95458ccd13e3ef16741fd9ef74222aa0ed",
-      "size": 3858
+      "sha256": "8c86025b54d58d110892332a2fca47893f03b54501b4c33c53e7477a1279a745",
+      "size": 3974
     },
     {
       "path": "skills/long-running-task-memory/agents/openai.yaml",
@@ -508,8 +518,8 @@
     },
     {
       "path": "skills/long-running-task-memory/assets/templates/DECISIONS.template.md",
-      "sha256": "4c68aca23ce01d60f5f5b23256a98ee9c05b78366c3d52651e29bfd91d876d82",
-      "size": 733
+      "sha256": "d2c5497f262faabbd17a40c8bc11ccd43782cc02340a86755e17a181c3789025",
+      "size": 901
     },
     {
       "path": "skills/long-running-task-memory/assets/templates/DELIVERY_RECORD.template.md",
@@ -528,8 +538,8 @@
     },
     {
       "path": "skills/long-running-task-memory/assets/templates/PLAN.template.md",
-      "sha256": "1112dc80b4e17a40491216f5c5487e1e29d8cb294285c38c93080230e2b2d4b4",
-      "size": 1912
+      "sha256": "567e16e6baed1883392294094e5b15b8db3e0b74ecc1362fe98851768cd4da4a",
+      "size": 1926
     },
     {
       "path": "skills/long-running-task-memory/assets/templates/PROGRESS.template.md",
@@ -545,6 +555,11 @@
       "path": "skills/long-running-task-memory/assets/templates/RECOVERY_CHECKLIST.template.md",
       "sha256": "78c8a5df4a289bc6bae4f1ecbb59edfccb60fce22f875642aba1ebac86ac53c1",
       "size": 748
+    },
+    {
+      "path": "skills/long-running-task-memory/references/continuous-work.md",
+      "sha256": "04e893f6a005675e209b186a3b12d79e8714bdbf70857206ca4136d17fbead5f",
+      "size": 1094
     },
     {
       "path": "skills/long-running-task-memory/references/long-running-task-memory-rules.md",
@@ -593,8 +608,8 @@
     },
     {
       "path": "skills/multi-agent-independent-review/SKILL.md",
-      "sha256": "e8bf504fd9e270637c3c0603527b4cabfe49e05bf656b328432b7a61f19ff953",
-      "size": 5742
+      "sha256": "aa50b9409ada4109175d4dcb5906f235b62ffc653bd3cd982389142e8d9dc754",
+      "size": 5776
     },
     {
       "path": "skills/multi-agent-independent-review/agents/openai.yaml",
@@ -628,8 +643,8 @@
     },
     {
       "path": "skills/multi-agent-independent-review/assets/templates/REVIEW_LEDGER.template.md",
-      "sha256": "fdcf4a45c66efdc0588440444651e53bc9572bb3f74875252f7756f47627160e",
-      "size": 1132
+      "sha256": "6a536a8f95411e7d3ff81edd0b7de08d404949182ee2ed5b669984af4810988a",
+      "size": 1156
     },
     {
       "path": "skills/multi-agent-independent-review/assets/templates/REVIEW_PACKET_MANIFEST.template.json",
@@ -638,8 +653,8 @@
     },
     {
       "path": "skills/multi-agent-independent-review/assets/templates/REVIEW_PLAN.template.md",
-      "sha256": "a80286a33caa9be6558fff45bbb05a9205f967b1de4e5068b0976e75c5c8ff91",
-      "size": 1953
+      "sha256": "bb6aafa837e88ec50cff631d0035374ca6790615402f2db9f7746e0cc5b5492b",
+      "size": 1943
     },
     {
       "path": "skills/multi-agent-independent-review/assets/templates/REVIEW_RESULT.template.md",
@@ -648,18 +663,18 @@
     },
     {
       "path": "skills/multi-agent-independent-review/references/multi-agent-independent-review-workflow.md",
-      "sha256": "d98c22169560bad38c9dba30c79b516f5bf102f6e0feeec54aae68eb9d017c68",
-      "size": 1515
+      "sha256": "c5e766f7de18f711a11641f5ec703f1ee257af247ee0686c9cc4eeb1a91fa62c",
+      "size": 1540
     },
     {
       "path": "skills/multi-agent-independent-review/references/review-allowance-amendments.md",
-      "sha256": "64d8ea8b2d1841e0e9c3a25c800abcc1859d58f77106d8eb7c841c426a2e105c",
-      "size": 6691
+      "sha256": "29456bfcd92d99208854977324d76277042677b2c127ce6caf2a1a92ffaea071",
+      "size": 6737
     },
     {
       "path": "skills/multi-agent-independent-review/references/review-goals-limits-isolation.md",
-      "sha256": "e97e3858f21d7b68a4f3a4aa9f68a91df7aeaaa06b18a02cd90b4576039249da",
-      "size": 3008
+      "sha256": "7f5fae5f58bc10f13143af178d5603063e98030e264ce3851c42a162821bc2eb",
+      "size": 1892
     },
     {
       "path": "skills/multi-agent-independent-review/references/review-postimplementation.md",
@@ -668,8 +683,8 @@
     },
     {
       "path": "skills/multi-agent-independent-review/references/review-preimplementation-controller.md",
-      "sha256": "8ef6fb6ebe7424f3886b8e04d9e8ee2f021c9bf84292e18474cdd33ba1e65142",
-      "size": 2277
+      "sha256": "0f2e74825029b01282ce3938e164e7504d7d258dad9495a60dc4fc67598ea442",
+      "size": 2459
     },
     {
       "path": "skills/multi-agent-independent-review/references/review-stop-output-memory.md",
@@ -678,13 +693,13 @@
     },
     {
       "path": "skills/multi-agent-independent-review/references/review-triggers-reviewers.md",
-      "sha256": "edeb9f438a198857286add1128d63dd8ad291af74249b7fc9f6112396520971b",
-      "size": 2998
+      "sha256": "4473b97dbbf44f28e69f742c4221508a272950964554a1a0e4c2a036fd4dcec5",
+      "size": 3155
     },
     {
       "path": "skills/multi-agent-independent-review/references/reviewer-effort-tiers.md",
-      "sha256": "445038a2ac38004aada1e85451a9465f8fd0ebe9146aa6add3a9f64f85fcdb7c",
-      "size": 1487
+      "sha256": "4bef7d334b27b86a06264d64e20e6a1c491bf7f5f6feb4f69570503d1dc8ba35",
+      "size": 1440
     },
     {
       "path": "skills/multi-agent-independent-review/references/reviewer-model-routing-v3.md",
@@ -703,8 +718,8 @@
     },
     {
       "path": "skills/multi-agent-independent-review/references/script-first-routing.md",
-      "sha256": "fd0da12ca3c01f83fcd5403c30a5a07b01ce6b108395a2e3517fa20b70e3ce0c",
-      "size": 7040
+      "sha256": "ab0b8f637bc41de0f5592f01048e1212d2f933b4c09692ac32d314804d17347a",
+      "size": 7043
     },
     {
       "path": "skills/multi-agent-independent-review/scripts/review_controller.py",
@@ -713,8 +728,8 @@
     },
     {
       "path": "skills/multi-agent-independent-review/scripts/review_packet.py",
-      "sha256": "18e4378fc9ce81bda3e2b62227dcee8aa058293f6ead939e1c9119d6bc08b3ff",
-      "size": 36153
+      "sha256": "5f33d2272cdae85b7e4f7da93a46ad0b537acb94dd01b85231ba9918b5eaab31",
+      "size": 36203
     },
     {
       "path": "skills/multi-agent-independent-review/scripts/routing_v4.py",
@@ -738,8 +753,8 @@
     },
     {
       "path": "skills/technical-document-writing/SKILL.md",
-      "sha256": "58b3343f2119a66bc9feda6e85613f2f6dd6daea60ac3d292026ed876c9e5cd0",
-      "size": 2721
+      "sha256": "9b67e6c8d29342e5c2b13fe2781d16e84c11cf3b149d04cdcfb1bacc8c6313f5",
+      "size": 2733
     },
     {
       "path": "skills/technical-document-writing/agents/openai.yaml",
@@ -988,8 +1003,8 @@
     },
     {
       "path": "runtime/cp_runtime/cli.py",
-      "sha256": "83c6244955731f035657dda4abfecc2a9341c4f6a6455d87b8f106976a060d3e",
-      "size": 14370
+      "sha256": "56c297ba2b24e2dc2e1b71b7e0272a72b6e8aaaa4d8e34e1d1612af1a1bfa9d0",
+      "size": 15048
     },
     {
       "path": "runtime/cp_runtime/common.py",
@@ -1047,9 +1062,14 @@
       "size": 2710
     },
     {
+      "path": "runtime/cp_runtime/data/desktop-model-catalog-v3.json",
+      "sha256": "3e3343e0cb801a2d6b2c78e39ac54a4f12859a074087bad337f0f7b85cf222f7",
+      "size": 3157
+    },
+    {
       "path": "runtime/cp_runtime/data/desktop-policy-readers.json",
-      "sha256": "d47bbbc5326a2f35c34bd81c36ef11ac8287176a4e05563c91703155a3bbd617",
-      "size": 290
+      "sha256": "f0984c58f233f6c02e32646ca798ed766c50029d5040d7df8b44fc456c43d38a",
+      "size": 509
     },
     {
       "path": "runtime/cp_runtime/data/dispatch-policy-v1.json",
@@ -1247,6 +1267,11 @@
       "size": 6875
     },
     {
+      "path": "runtime/cp_runtime/fix_evidence.py",
+      "sha256": "ab2976964d61125ca4ea27e1766dfd484bd0456fe2c5ce8f591cc2531e322d51",
+      "size": 6065
+    },
+    {
       "path": "runtime/cp_runtime/g6_agent_identity.py",
       "sha256": "20c3880ec403d0a4a03dc8e7ab48aa7cafeef162e0487348b152b24e1fd69930",
       "size": 5246
@@ -1263,18 +1288,18 @@
     },
     {
       "path": "runtime/cp_runtime/g6_budget_v1.py",
-      "sha256": "19b85bab93c2b670600d278cf13ec8702930c0eb7ded05f8fecdc3e9af80581c",
-      "size": 49442
+      "sha256": "9ff711d1711971caf75d79515bd1c141800a4e480237f1fe5bf1e0d86a3886d8",
+      "size": 49448
     },
     {
       "path": "runtime/cp_runtime/g6_capability_source.py",
-      "sha256": "fb9646192517c0c8566ba2e222ef01c33166a13e4939d02a0fdf78a780449948",
-      "size": 15056
+      "sha256": "c73b0b4f8598e107295e220a7eb69b49958d4f84f1231642f24dc080883e6dcc",
+      "size": 15169
     },
     {
       "path": "runtime/cp_runtime/g6_catalog.py",
-      "sha256": "8ee658620f99f4c87d7d4376e3a7125f4e15938195acf96fc4c7bfe5b19624a6",
-      "size": 8521
+      "sha256": "f8eb7b40482b88e2784f20de5e15027ad8afe3a78501a191dc22be65a6f1cb1b",
+      "size": 9299
     },
     {
       "path": "runtime/cp_runtime/g6_continuation.py",
@@ -1283,8 +1308,8 @@
     },
     {
       "path": "runtime/cp_runtime/g6_default_activation.py",
-      "sha256": "d870751dc36587ecc9a63b758897990a0824c4338cfd7677b41656d73ccaf792",
-      "size": 2246
+      "sha256": "bdfc702931d789b9d5c72adf7824e08f0ebe37fc383ee09ad705990f08c947b3",
+      "size": 2148
     },
     {
       "path": "runtime/cp_runtime/g6_delivery_v1.py",
@@ -1298,8 +1323,8 @@
     },
     {
       "path": "runtime/cp_runtime/g6_flexible_policy.py",
-      "sha256": "260bbb277c0c2f4bf41155a998aa448ff57e20c636945faf9f82326978d24eaa",
-      "size": 22279
+      "sha256": "40b5d5e6f1463a1b8a4fe18d76ccac4598b0b7203f9c873c011ffd6795ffbb65",
+      "size": 22609
     },
     {
       "path": "runtime/cp_runtime/g6_gate_catalog.py",
@@ -1318,8 +1343,8 @@
     },
     {
       "path": "runtime/cp_runtime/g6_hook_v1.py",
-      "sha256": "b2eccbc8cbd96b551280bdcfc98a942968076c05523c9fb8046a2bf7a1b3657f",
-      "size": 41536
+      "sha256": "f736642b156b74960b51345d9d551f98f3c747e1909de569bc3ea874e878f0a7",
+      "size": 41590
     },
     {
       "path": "runtime/cp_runtime/g6_journal_capacity.py",
@@ -1348,8 +1373,8 @@
     },
     {
       "path": "runtime/cp_runtime/g6_review_controller.py",
-      "sha256": "2fb86f2e73ee41d026ba7f9a2f98455d05008d8aea97243e926a57c581c2966b",
-      "size": 35497
+      "sha256": "0eef9bcbcc8bd4c93ef31400e2b6a5b779b2a552592b77ef62e2806347db3fee",
+      "size": 35642
     },
     {
       "path": "runtime/cp_runtime/g6_review_receipt_v1.py",
@@ -1363,13 +1388,13 @@
     },
     {
       "path": "runtime/cp_runtime/g6_route_settings.py",
-      "sha256": "c91f11ad4b30b650487360045d511cf3d5892cf950b66a1a4e53c802b19a0cb6",
-      "size": 15730
+      "sha256": "fe7be795cc1cd46c3026c4c21d731e9afe27c3fb082bf97cd9e0d4dfec444212",
+      "size": 16761
     },
     {
       "path": "runtime/cp_runtime/g6_routing_study.py",
-      "sha256": "79b8252cbf134e3442cebb9d0895e9b3fd77e78a1604b63cccf3eeed3d414ba8",
-      "size": 15715
+      "sha256": "acc4db18da1fad45c18da08cac69576ab17d590eb605aac39b420e95382f1acf",
+      "size": 15899
     },
     {
       "path": "runtime/cp_runtime/g6_runtime_support.py",
@@ -1398,8 +1423,8 @@
     },
     {
       "path": "runtime/cp_runtime/g6_user_intent.py",
-      "sha256": "7099008a18fd6369b29864ad3834479d21d836b0aa85d51e9eb05de5ef19d38e",
-      "size": 5177
+      "sha256": "277d71cd25f08915967e34875b1a87de56a321072f136a9378b982164c7545d2",
+      "size": 5411
     },
     {
       "path": "runtime/cp_runtime/gate_contract.py",
@@ -1412,14 +1437,19 @@
       "size": 12888
     },
     {
+      "path": "runtime/cp_runtime/inspection.py",
+      "sha256": "aabf780007cd278b1a20db8a9aaa46bf7c952753947f5f8050af9cf59608d55a",
+      "size": 11465
+    },
+    {
       "path": "runtime/cp_runtime/integrity.py",
       "sha256": "e8582af0f0191773c731b3908e6e13c859bfa3256a67191d7b6da13e00469a04",
       "size": 16662
     },
     {
       "path": "runtime/cp_runtime/memory.py",
-      "sha256": "30446d9d44ad05cd92dd8a81a9c257324630ff41a17d7488ec4edfdaa5f21f34",
-      "size": 8102
+      "sha256": "bc0874e47deca17d4b809daf68e70a0100dca475394a9acff939772707e2db5a",
+      "size": 9078
     },
     {
       "path": "runtime/cp_runtime/native_transcript.py",
@@ -1543,8 +1573,8 @@
     },
     {
       "path": "runtime/cp_runtime/resume.py",
-      "sha256": "75285984d4916a45ed5203031499d04399ef809deb9196c9f23a54cb01e10188",
-      "size": 20455
+      "sha256": "660bc47fc26577be3ca1ef9d3183fee60cf6cccb5db089eb6795cc7d190e4fc2",
+      "size": 23563
     },
     {
       "path": "runtime/cp_runtime/resume_snapshot.py",
@@ -1788,8 +1818,8 @@
     },
     {
       "path": "runtime/tests/test_cp_runtime.py",
-      "sha256": "88919ff8411864dae890528008520a8a7b3e58200143c5cdb935309efb86afac",
-      "size": 8326
+      "sha256": "e87e4a6b2617f04eb904fc90f179cc3cd3d2299e2197425b6b415dee9ceadbcf",
+      "size": 9183
     },
     {
       "path": "runtime/tests/test_desktop_gate_repair.py",

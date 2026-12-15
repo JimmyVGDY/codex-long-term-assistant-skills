@@ -1,6 +1,6 @@
 # Model selection and budget: script defaults with bounded flexibility
 
-For new Codex Desktop roots using `desktop-g6-deterministic-v1`, keep the main agent's selection. Reviewers, Workers and Explorers use the nine GPT-6 Luna/Sol/Astra low/medium/high profiles. Keep 5.6 for explicit compatibility and historical replay. Never silently change an old root's algorithm, charges or outcomes.
+A matching V8 Desktop enhancement uses `desktop-catalog-v3` for new tasks without an explicit project policy. Unknown work prefers GPT-6.2 Sol/medium. Keep the user's main agent selection. Reviewers, Workers and Explorers share the root budget and use only low/medium/high allowed by the bound catalog and host. Existing tasks and explicit project choices keep their policy.
 
 ## Execution
 
@@ -9,7 +9,7 @@ For new Codex Desktop roots using `desktop-g6-deterministic-v1`, keep the main a
 3. Submit structured proposals for additional reading, scope splitting, ordering, effort or model changes. Scripts recalculate and issue a new decision. Missing lengthy rationale or gain evidence does not stop the default task.
 4. The controller atomically reserves before dispatch and records actual creation, terminal, cancelled and unknown states. Resume the same handle while it is running or its outcome is uncertain; do not create a duplicate call or claim a free recovery.
 
-Known lookup, extraction and mechanical work defaults to Luna/low; ordinary or unknown work to Sol/medium; known cross-domain adjudication may use Astra/medium. Follow the final script result. File counts, line counts, path matches and one failed check are signals, not proof of difficulty or a defect. Automatic xhigh/max/ultra remain forbidden.
+Start with Luna/low for focused lookups, GPT-6.2 Sol/medium for everyday work, GPT-6.1 Terra/medium for visual analysis and GPT-6.3 Astra/medium for cross-domain decisions. Apply the returned exact parameters. File size and a single failure cannot prove complexity.
 
 ## Missing evidence and gates
 
@@ -44,12 +44,12 @@ Read the root's bound policy first. Existing V3/V4 ledgers retain the [historica
 
 ## Project pilot for versioned catalogs
 
-The `desktop-catalog-v2` policy applies to new roots only after a project opts in. Other projects use the original default. Preview and apply the selection using the native daily launcher. A review packet can pin an existing root with --delegation-ledger. Existing calls, pending charges and late receipts use the policy digest on their original root.
+Existing projects can explicitly retain desktop-catalog-v2. Preview a selection before applying it. The new selection affects only future roots.
 
 ```text
 cp-assistant routing-policy show --repo-path <repo>
-cp-assistant routing-policy preview --repo-path <repo> --policy-id desktop-catalog-v2 --revision <n>
-cp-assistant routing-policy apply --repo-path <repo> --policy-id desktop-catalog-v2 --revision <n> --confirm <request_ref>
+cp-assistant routing-policy preview --repo-path <repo> --policy-id desktop-catalog-v3 --revision <n>
+cp-assistant routing-policy apply --repo-path <repo> --policy-id desktop-catalog-v3 --revision <n> --confirm <request_ref>
 cp-assistant routing-policy refresh-capabilities --repo-path <repo> --session-id <native-session>
 cp-assistant routing-policy rollback-check --repo-path <repo> --target-manifest <bundle/manifest.json>
 ```
@@ -60,4 +60,4 @@ The catalog declares exact model names, effort options, planning units, concurre
 
 A direct native user turn can include `task_kind=lookup`, `task_kind=mechanical` or `task_kind=cross_domain_adjudication`. A single request in the form `find symbol Identifier` supplies a lookup classification. An explicit choice such as `model=gpt-6.2-sol reasoning_effort=medium` selects one exact tuple. Unrecognized explicit choices have their own diagnostic. In an opted-in project an additional line `try the selected exact profile once` requests one turn-bound attempt under the existing root budget. The provider must advertise a new pilot tuple, and an explicit native exclusion still applies. The attempt itself is not evidence of support.
 
-Use `routing-policy compare --repo-path <repo> --policy-id desktop-catalog-v2` for offline comparisons, optionally with --ledger. To include quality assessments supply --project-profile and one or more --evidence files registered in the project's evidence ledger. Use parent-coordinator validation evidence with subject routing-quality/1 and references for permit, terminal, policy, root, repository, initial_baseline and role metrics. Reviewer metrics are findings, accepted and false_positive, Worker metrics are accepted and rework, and Explorer uses hit. --save-timing stores only comparable timing cohorts with enough independent roots, used to break equal-cost ties. Actual credits without a meter remain unknown. Reports never change routing weights automatically.
+Use `routing-policy compare --repo-path <repo> --policy-id desktop-catalog-v3` for offline comparisons, optionally with --ledger. To include quality assessments supply --project-profile and one or more --evidence files registered in the project's evidence ledger. Use parent-coordinator validation evidence with subject routing-quality/1 and references for permit, terminal, policy, root, repository, initial_baseline and role metrics. Reviewer metrics are findings, accepted and false_positive, Worker metrics are accepted and rework, and Explorer uses hit. --save-timing stores only comparable timing cohorts with enough independent roots, used to break equal-cost ties. Actual credits without a meter remain unknown. Reports never change routing weights automatically.
