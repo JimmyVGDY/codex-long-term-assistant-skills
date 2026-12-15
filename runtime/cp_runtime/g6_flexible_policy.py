@@ -73,7 +73,7 @@ def profile_spec(profile_id: str, policy_digest: str | None = None) -> dict[str,
             rule["family_weights"][family] * rule["effort_weights"][effort]}
 
 
-def _facts(value: Mapping[str, Any]) -> dict[str, Any]:
+def _facts(value: Mapping[str, Any], catalog: g6_catalog.Catalog | None = None) -> dict[str, Any]:
     result = exact(dict(value), FACT_FIELDS, "G6_FACT_FIELDS")
     if result["schema_version"] != "g6-task-facts/1":
         fail("G6_FACT_VERSION")
@@ -84,7 +84,7 @@ def _facts(value: Mapping[str, Any]) -> dict[str, Any]:
     if result["baseline_sha256"] is not None:
         hex_digest(result["baseline_sha256"])
     sha(result["scope_ref"])
-    if result["task_kind"] not in TASK_KINDS or result["task_kind_source"] not in TASK_SOURCES:
+    if result["task_kind"] not in (catalog.defaults if catalog else TASK_KINDS) or result["task_kind_source"] not in TASK_SOURCES:
         fail("G6_FACT_KIND")
     for key in ("source_refs", "missing_evidence"):
         values = result[key]
@@ -218,6 +218,10 @@ def is_upward_adjustment(current: str, requested: str, policy_digest: str | None
 
 def bounded_profile(name: str, catalog: g6_catalog.Catalog) -> bool:
     """中文：缺少能力材料时仅尝试原来已准的精确组合。 English: Only approved exact tuples permit bounded attempts."""
+    if catalog.algorithm == "role-cost-v3" and name in catalog.defaults.values():
+        item = catalog.profiles[name]
+        if item["family"] == "sol" and item["effort"] == "medium" and item["stage"] == "approved":
+            return True
     if name not in PROFILES:
         return False
     old = profile_spec(name)
@@ -239,7 +243,7 @@ def decide(*, facts: Mapping[str, Any], budget: Mapping[str, Any],
     catalog = g6_catalog.for_digest(policy_digest)
     profiles = profiles_for(policy_digest)
     spec = catalog.profiles.__getitem__ if catalog else profile_spec
-    facts = _facts(facts)
+    facts = _facts(facts, catalog)
     budget = _budget(budget, catalog)
     capability = _capability(capability, catalog)
     gates = _gates(gates)

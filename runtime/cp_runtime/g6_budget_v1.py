@@ -135,7 +135,7 @@ def _root(data: Mapping[str, Any]) -> dict[str, Any]:
         fail("G6_ROOT_TASK")
     sha(root["host_session_ref"])
     sha(root["authorization_ref"])
-    if catalog and (root["policy_id"] != catalog.policy_id or root["algorithm"] != "role-cost-v2"):
+    if catalog and (root["policy_id"] != catalog.policy_id or root["algorithm"] != catalog.algorithm):
         fail("G6_ROOT_POLICY")
     if not isinstance(root["repo_path"], str) or not Path(root["repo_path"]).is_absolute():
         fail("G6_ROOT_REPO")
@@ -633,7 +633,7 @@ def initialize(path: Path, *, identity_value: Mapping[str, str], host_session_id
                 "authorization_ref": authorization_ref, "required_slots": [dict(slot) for slot in (required_slots or [])],
                 "policy_digest": digest}
         if catalog:
-            root.update(policy_id=catalog.policy_id, algorithm="role-cost-v2")
+            root.update(policy_id=catalog.policy_id, algorithm=catalog.algorithm)
         _root(root)
         if state:
             if state["root"] != root:

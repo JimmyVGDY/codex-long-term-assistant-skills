@@ -530,3 +530,12 @@ docs/releases/v7.18.0/AUDIT_REPORT.md
 docs/releases/v7.18.1/RELEASE_NOTES.md
 docs/releases/v7.18.1/VALIDATION_REPORT.md
 docs/releases/v7.18.1/AUDIT_REPORT.md
+
+# V8.0.0 bilingual source coverage
+skills/engineering-quality-delivery/references/technical-decision-framing.md
+skills/engineering-quality-delivery/references/paired-regression.md
+skills/long-running-task-memory/references/continuous-work.md
+docs/V8_ENGINEERING.md
+docs/releases/v8.0.0/RELEASE_NOTES.md
+docs/releases/v8.0.0/VALIDATION_REPORT.md
+docs/releases/v8.0.0/AUDIT_REPORT.md

@@ -73,7 +73,7 @@ Status: Not started / In progress / Complete / Blocked / Cancelled / Rolled back
 - Default maximum parallel Reviewers: 3
 - Default total Reviewer ceiling: 6
 - Default maximum centralized repair rounds: 2
-- Default Terra High Reviewer ceiling: 1
+- Root policy, current holds and concurrency limits by group:
 
 ## Risks and Acceptance
 

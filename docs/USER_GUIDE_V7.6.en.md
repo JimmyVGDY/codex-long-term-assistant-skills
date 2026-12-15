@@ -4,7 +4,7 @@
 
 [Current location](USER_GUIDE.en.md)
 
-# V7.18.0 Operating Guide
+# V8.0.0 Operating Guide
 
 See [Desktop gates and recovery](DESKTOP_GATE_RECOVERY.en.md) for default/degraded decisions, native receipt recovery, and continuation rules.
 
@@ -12,7 +12,7 @@ Chinese: [Chinese documentation](https://jimmyvgdy.github.io/codex-long-term-ass
 
 ## Quick start
 
-From the extracted V7.15.3 package, run `./scripts/install-base.ps1` on Windows or `./scripts/install-base.sh` on POSIX, then describe your engineering task. The base Plugin loads ten Skills without the package Python runtime or an API key. It does not install account Hooks, Reviewers, global rules, or long-term runtime state.
+From the extracted V8.0.0 package, run `./scripts/install-base.ps1` on Windows or `./scripts/install-base.sh` on POSIX, then describe your engineering task. The base Plugin loads ten Skills without the package Python runtime or an API key. It does not install account Hooks, Reviewers, global rules, or long-term runtime state.
 
 Simple local tasks run with the main Agent by default. A Profile, index, full scan, and budget ledger are not prerequisites. Add the optional enhancement through `install-user` only when needed; see [installation and recovery](operations/INSTALLATION_RECOVERY.en.md). The index, Hook, and budget procedures below apply to that enhancement. Strict budgeting requires a verifiable host binding, ledger, and dispatch permit; otherwise the model ceiling remains a policy constraint.
 
@@ -64,7 +64,7 @@ The [capability index](CAPABILITY_INDEX.en.md) links the complete commands. The 
 
 ## 1. Dispatch budget and privacy
 
-Reviewers, Explorers and Workers share one root budget. New enhanced-runtime tasks use `desktop-g6-deterministic-v1` and the nine GPT-6 profiles, defaulting unknown work to Sol/medium without statistical qualification. Keep the main agent's selection and old roots' original policy and charges.
+A matching V8 Desktop enhancement uses `desktop-catalog-v3` for new tasks without an explicit project policy. Unknown work prefers GPT-6.2 Sol/medium. Keep the user's main agent selection. Reviewers, Workers and Explorers share the root budget and use only low/medium/high allowed by the bound catalog and host. Existing tasks and explicit project choices keep their policy.
 
 Scripts compute facts, selection, reservations, required holds and retries. Models retain semantic judgment and bounded proposals, then execute approved parameters. Planning units are not actual fees or capability rankings; see [model selection and budget](../locales/en/docs/MODEL_ROUTING_AND_COST_POLICY.md). Missing evidence uses default/degraded continuation; budget limits allow queuing, scoped alternatives or local work without invented calls.
 

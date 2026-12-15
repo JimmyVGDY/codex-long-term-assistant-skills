@@ -58,7 +58,7 @@ Codex 是否展示完整隐式 Skill 激活信息取决于当前客户端能力�
 - 严格只读复审：必须加载 `multi-agent-independent-review`，先检查父会话权限；
 - 可写父会话中的逻辑只读复审：必须明确 `logical-readonly`，不能把 TOML 声明当作系统隔离。
 
-新默认按脚本选择 GPT-6 Luna、Sol、Astra 的 low/medium/high；机械任务优先 Luna/low，普通或信息不足采用 Sol/medium，多个 Skill 不自动累加强度。历史模型组合只用于旧记录回放。
+V8 匹配的 Desktop 增强安装对未指定策略的新任务使用 `desktop-catalog-v3`，信息不足时首选 GPT-6.2 Sol/medium。主 Agent 保持用户选择。Reviewer、Worker、Explorer 按根任务绑定的目录、宿主能力和共享预算派发，自动强度仅限 low/medium/high。旧任务和显式项目选择保持原策略。
 
 路由测试只验证 Skill、批准派发档位与计划选择，不能证明沙箱权限；宿主实际模型身份不属于 Agent 的输入、证据或验收范围。
 

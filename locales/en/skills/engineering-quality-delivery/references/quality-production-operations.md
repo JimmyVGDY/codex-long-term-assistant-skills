@@ -53,3 +53,5 @@ Validate service health, logs, core APIs and pages, persisted data, messages, Re
 Record operation time, environment, target, command, file, configuration, commit or image, script, impact, validation, rollback, and residual risk.
 
 ---
+
+At release, match source revision, tested artifact digest and deployed version. Inspect the serving process or image, health response, bounded logs, scheduled work and representative business results. Document missing layers independently.

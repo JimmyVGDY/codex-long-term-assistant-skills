@@ -11,7 +11,7 @@ Task Envelope 是非简单任务的最小确定性控制对象，用于在主会
 - 修改、提交、推送、部署、重启、数据写入和功能生效的独立授权；
 - 必须门禁、停止条件、回滚条件和验收标准；
 - Git 基线、当前差异指纹、Evidence、Review Packet hash、动作读回和 Finalization 状态。
-- `reviewer_policy` 固定策略 ID 和摘要；新任务从 Luna 起算，预算模式与有效证据决定最终组合。execution-state schema 5 以前的状态固定旧四档策略，不能静默转成 V3 预算。
+- 将 `reviewer_policy` 绑定到根任务策略 ID 和摘要，历史执行状态继续按原规则解释。
 
 ## 使用规则
 

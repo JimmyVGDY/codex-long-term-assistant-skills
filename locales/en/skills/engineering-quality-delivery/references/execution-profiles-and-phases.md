@@ -42,3 +42,5 @@ Auxiliary states: `BLOCKED`, `CANCELLED`, `ROLLBACK`, `RECOVER`.
 - `VALIDATE -> REVIEW`: minimum validation has real evidence; failures and unverified items are recorded.
 - `REVIEW -> DELIVER`: explicitly qualified local results can be delivered. Publication and other external actions separately verify authorization, confirmed blockers, and evidence state.
 - Any phase may enter `BLOCKED` or return to an earlier phase when scope expands, permissions are insufficient, production risk appears, or evidence becomes stale.
+
+A copy edit in a large module stays light if it has no behavior impact. A one-line authorization or state transition change still requires strict review. Expand context on new evidence, deduplicate unchanged reads and preserve checks relevant to the changed scope.

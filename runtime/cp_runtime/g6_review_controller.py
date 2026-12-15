@@ -138,7 +138,9 @@ def _register_plan(value: dict[str, Any], plan: dict[str, Any], args: Any) -> No
         "pre_review" if plan["phase"] == "pre" else "post_review")
     if (plan["phase"] == "pre") != (stage == "pre_review"):
         raise ValueError("G6_REVIEW_STAGE_CONFLICT")
-    profile = getattr(args, "model_profile", None) or plan.get("model_profile") or "g6-sol-medium"
+    digest = g6_catalog.digest_for(value["policy_id"])
+    profile = (getattr(args, "model_profile", None) or plan.get("model_profile")
+               or g6_catalog.default_profile(digest))
     allowed = getattr(args, "allowed_path", None) or plan.get("allowed_paths") or None
     work_ids = {}
     for role in plan["reviewers"]:
@@ -379,7 +381,7 @@ def run(args: Any) -> dict[str, Any]:
                 key = ref([args.phase, packet, reviewers])[7:]
                 if getattr(args, "review_stage", None) == "task_execution":
                     key = ref([args.phase, packet, reviewers, "task_execution",
-                               args.model_profile or "g6-sol-medium", args.purpose])[7:]
+                               args.model_profile or g6_catalog.default_profile(g6_catalog.digest_for(value["policy_id"])), args.purpose])[7:]
                 value["plans"].setdefault(key, {"phase": args.phase, "packet_sha256": packet,
                     "reviewers": reviewers, "purpose": args.purpose or "Review the scoped changes.",
                     "status": "PLANNED", "packet_dir": packet_dir})

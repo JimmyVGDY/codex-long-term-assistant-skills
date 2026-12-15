@@ -19,6 +19,9 @@ LEGACY = "sha256:" + LEGACY_SHA
 DATA = Path(__file__).parent / "data"
 EFFORTS = ("low", "medium", "high")
 ROLES = {"worker", "reviewer", "explorer"}
+CURRENT_ID = "desktop-catalog-v3"
+ALGORITHMS = {"role-cost-v2", "role-cost-v3"}
+V3_KINDS = {"visual", "complex_engineering", "complex_implementation", "structured_extraction"}
 KINDS = {"lookup", "extraction", "mechanical", "ordinary", "unknown", "cross_domain_adjudication"}
 
 
@@ -40,6 +43,7 @@ def _key(value):
 @dataclass(frozen=True)
 class Catalog:
     policy_id: str
+    algorithm: str
     digest: str
     profiles: dict[str, dict]
     defaults: dict[str, str]
@@ -99,7 +103,7 @@ def _load(raw: bytes, row: dict) -> Catalog:
         data["schema_version"] != "desktop-model-catalog/1"
         or data["policy_id"] != row["policy_id"]
         or data["algorithm"] != row["algorithm"]
-        or data["algorithm"] != "role-cost-v2"
+        or data["algorithm"] not in ALGORITHMS
         or data["budget_policy_digest"] != LEGACY
         or data["efforts"] != list(EFFORTS)
     ):
@@ -166,10 +170,11 @@ def _load(raw: bytes, row: dict) -> Catalog:
                 "stage": item["stage"],
                 "priority": priority * len(EFFORTS) + EFFORTS.index(effort),
             }
-    defaults = exact(data["defaults"], KINDS, "CATALOG_DEFAULTS")
+    kinds = KINDS | V3_KINDS if data["algorithm"] == "role-cost-v3" else KINDS
+    defaults = exact(data["defaults"], kinds, "CATALOG_DEFAULTS")
     if any(p not in profiles or profiles[p]["stage"] != "approved" for p in defaults.values()):
         fail("CATALOG_DEFAULT_PROFILE")
-    return Catalog(data["policy_id"], digest, profiles, defaults, roles, ranks, limits)
+    return Catalog(data["policy_id"], data["algorithm"], digest, profiles, defaults, roles, ranks, limits)
 
 
 @lru_cache(maxsize=1)
@@ -190,7 +195,7 @@ def entries() -> tuple[dict, ...]:
         if (
             entry["policy_id"] in ids
             or entry["sha256"] in digests
-            or entry["algorithm"] != "role-cost-v2"
+            or entry["algorithm"] not in ALGORITHMS
             or not re.fullmatch(r"desktop-model-catalog-[a-z0-9-]+\.json", entry["file"])
         ):
             fail("CATALOG_DESCRIPTOR_CONFLICT")
@@ -234,3 +239,16 @@ def reader_profiles(legacy_profiles) -> list[str]:
     for row in entries():
         names.update(for_digest("sha256:" + row["sha256"]).profiles)
     return sorted(names)
+
+
+def default_profile(digest: str, kind: str = "unknown") -> str:
+    """中文：按已绑定目录读默认值。 English: Resolve the default within the bound catalog."""
+    directory = for_digest(digest)
+    if directory is None:
+        return "g6-sol-medium"
+    return directory.defaults.get(kind, directory.defaults["unknown"])
+
+
+def algorithm(digest: str) -> str:
+    directory = for_digest(digest)
+    return directory.algorithm if directory else "script-first-flexible-v1"

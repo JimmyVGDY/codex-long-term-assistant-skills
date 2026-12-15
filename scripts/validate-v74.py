@@ -87,13 +87,15 @@ def validate_package() -> dict[str, Any]:
         validation_env["PYTHONDONTWRITEBYTECODE"] = "1"
         validation_env["PYTHONPYCACHEPREFIX"] = str(temporary / "pycache")
         metadata = package_metadata(ROOT)
+        if subprocess.check_output(["git", "ls-files", "-z", "--", "sessions/"], cwd=ROOT):
+            raise RuntimeError("Local sessions cannot enter the distribution")
         for path in ROOT.rglob("*.json"):
             relative = path.relative_to(ROOT)
-            if "__pycache__" not in path.parts and (not relative.parts or relative.parts[0] not in {"project-context", ".git"}):
+            if "__pycache__" not in path.parts and (not relative.parts or relative.parts[0] not in {"project-context", ".git", "sessions"}):
                 json.loads(path.read_text(encoding="utf-8-sig"))
         for path in ROOT.rglob("*.toml"):
             relative = path.relative_to(ROOT)
-            if not relative.parts or relative.parts[0] not in {"project-context", ".git"}:
+            if not relative.parts or relative.parts[0] not in {"project-context", ".git", "sessions"}:
                 tomllib.loads(path.read_text(encoding="utf-8-sig"))
         run("compile", [sys.executable, "-m", "compileall", "-q", str(ROOT / "runtime"), str(ROOT / "scripts"), str(ROOT / "hooks")], validation_env)
         run("payload-integrity", [sys.executable, str(ROOT / "scripts" / "payload-integrity.py"), "verify", "--root", str(ROOT),

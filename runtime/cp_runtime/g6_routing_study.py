@@ -184,7 +184,8 @@ def compare(repo, target_policy, ledgers=None, *, evidence=None, profile=None, s
                         "source_ref": original_cap["source_ref"],
                     }
                 shadow = decide(
-                    facts=facts,
+                    facts=(facts if facts["task_kind"] in (target_catalog.defaults if target_catalog else catalogs.KINDS)
+                           else dict(facts, task_kind="unknown", task_kind_source="unknown")),
                     budget=fixed,
                     capability=shadow_capability,
                     gates=permit["gates"],

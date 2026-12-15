@@ -51,6 +51,10 @@ def _read_changes(path: Path, root: Path, binding: dict) -> pages.Page:
         fail("CATALOG_DEFAULT_BINDING")
     page = pages.decode(data, "changes")
     previous = catalogs.LEGACY
+    if not page.start and changes and isinstance(changes[0], dict):
+        first = changes[0].get("from")
+        if isinstance(first, str) and first != catalogs.LEGACY and catalogs.algorithm(first) == "role-cost-v3":
+            previous = first
     if page.start:
         archive = pages.read_previous(path, page.start, page.previous, 262144)
         prior = pages.decode(archive, "changes")
@@ -76,14 +80,30 @@ def _read_changes(path: Path, root: Path, binding: dict) -> pages.Page:
     return page
 
 
+def _installation_default() -> str:
+    """中文：新安装需匹配账户与插件读取器。 English: Only a matching enhanced installation opts new roots into V3."""
+    from .g6_runtime_support import installed_task_scope_support
+
+    if not (resolve_codex_home() / "cp-assistant-v6-state.json").is_file():
+        return catalogs.LEGACY
+    support = installed_task_scope_support()
+    if support.get("supported") and int(support.get("version", "0").split(".")[0]) >= 8:
+        return catalogs.digest_for(catalogs.CURRENT_ID)
+    return catalogs.LEGACY
+
+
+def _current(page: pages.Page) -> str:
+    return page.rows[-1]["to"] if page.rows else (page.baseline or _installation_default())
+
+
 def selected_digest(repo: Path, project: Mapping | None = None) -> str:
     if not (resolve_codex_home() / "cp-assistant/catalog-defaults").is_dir():
-        return catalogs.LEGACY
+        return _installation_default()
     path, root = _selection(repo)
     if not path.exists():
-        return catalogs.LEGACY
+        return _installation_default()
     page = _read_changes(path, root, dict(project) if project else _binding(root))
-    return page.rows[-1]["to"] if page.rows else (page.baseline or catalogs.LEGACY)
+    return _current(page)
 
 
 def selection(
@@ -96,7 +116,7 @@ def selection(
     path, root = _selection(repo)
     project = _binding(root)
     page = _read_changes(path, root, project)
-    previous = page.rows[-1]["to"] if page.rows else (page.baseline or catalogs.LEGACY)
+    previous = _current(page)
     base = {
         "revision": page.revision,
         "project": project,
@@ -122,7 +142,7 @@ def selection(
             )
             if prior and prior["request_ref"] == confirmation and prior["to"] == proposed:
                 return {"idempotent": True, "revision": page.revision, "active_digest": page.rows[-1]["to"]}
-            previous = page.rows[-1]["to"] if page.rows else (page.baseline or catalogs.LEGACY)
+            previous = _current(page)
             key = ref([project, worktree_key(root), revision, previous, proposed])
             if revision != page.revision or key != confirmation:
                 fail("CATALOG_SELECTION_STALE")
@@ -213,13 +233,15 @@ def reader_contract(target_manifest: Path) -> dict:
 
         digests.add("sha256:" + hashlib.sha256(bounded_read(safe_path(source), 262144)).hexdigest())
     reader = manifest.get("desktop_catalog_reader")
-    if reader and reader.get("algorithm") == "role-cost-v2":
+    if reader and reader.get("algorithm") in catalogs.ALGORITHMS:
         index = manifest_path.parent / "runtime/cp_runtime/data/desktop-policy-readers.json"
         rows = json.loads(bounded_read(safe_path(index), 262144)).get("policies", [])
         for item in rows:
             import hashlib
             import re
 
+            if item.get("algorithm") not in reader.get("supported_algorithms", [reader["algorithm"]]):
+                fail("CATALOG_ROLLBACK_ALGORITHM")
             name = item["file"]
             if not re.fullmatch(r"desktop-model-catalog-[a-z0-9-]+\.json", name):
                 fail("CATALOG_ROLLBACK_TARGET")
@@ -271,6 +293,8 @@ def check_replacement(account: Path, target: dict | None) -> None:
         usage = budget.snapshot(state, work_item_id="reader-replacement", depth=0)
         if active or usage["active_calls"] or usage["future_required_hold_units"]:
             fail("CATALOG_RETAIN_READER_FOR_ACTIVE_ROOT")
+        if target is not None:
+            fail("CATALOG_RETAIN_READER_FOR_HISTORY")
 
 
 def rollback_check(repo: Path, target_manifest: Path, ledgers: list[Path] | None = None) -> dict:

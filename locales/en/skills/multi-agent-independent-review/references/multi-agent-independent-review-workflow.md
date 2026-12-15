@@ -7,7 +7,7 @@
 | Reference | Contents | When to Read |
 |---|---|---|
 | `review-goals-limits-isolation.md` | Goals, default budgets, hard limits, and runtime isolation | Starting review or defining safety boundaries |
-| `reviewer-model-routing.md` | Four-tier Luna/Terra model routing and escalation | Planning or dispatching reviewers |
+| `script-first-routing.md` | Bound model selection. Use `reviewer-model-routing.md` for historical V4 only | Planning and dispatch |
 | `reviewer-effort-tiers.md` | Reviewer counts and context budgets for `economy/balanced/deep` | Selecting review scale |
 | `review-triggers-reviewers.md` | Triggers, risk levels, and reviewer responsibilities | Deciding whether to review and selecting roles |
 | `review-preimplementation-controller.md` | Preimplementation gates and state controller | Before high-risk implementation |

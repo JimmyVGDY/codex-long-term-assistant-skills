@@ -6,7 +6,7 @@
 
 - 主 Agent 继续使用请求方在 Codex 中选择的模型，本包不覆盖主模型；
 - 未显式指定的子 Agent 可以使用宿主默认值；
-- 本包自动派发只允许 Luna Low、Luna Medium、Terra Medium 和 Terra High；
+- V8 匹配的 Desktop 增强安装对未指定策略的新任务使用 `desktop-catalog-v3`，信息不足时首选 GPT-6.2 Sol/medium。主 Agent 保持用户选择。Reviewer、Worker、Explorer 按根任务绑定的目录、宿主能力和共享预算派发，自动强度仅限 low/medium/high。旧任务和显式项目选择保持原策略。
 - Reviewer TOML 不写死模型或推理强度，由受控调度策略按任务选择；
 - 精确模型配置只在宿主派发适配器中短暂用于请求校验，不进入本包的持久状态或治理结论。
 
@@ -50,7 +50,7 @@ path="${CODEX_HOME:-$HOME/.codex}/config.toml"
 [agents]
 enabled = true
 max_concurrent_threads_per_session = 3
-default_subagent_model = "gpt-5.6-luna"
+default_subagent_model = "gpt-6.2-sol"
 default_subagent_reasoning_effort = "medium"
 ```
 
@@ -67,11 +67,11 @@ ${CODEX_HOME:-$HOME/.codex}/agents/cp-review-*.toml
 不要统一加入：
 
 ```toml
-model = "gpt-5.6-terra"
+model = "gpt-6.1-terra"
 model_reasoning_effort = "high"
 ```
 
-写死模型会覆盖受控调度和 `[agents]` 默认值，破坏 Luna 到 Terra High 的逐级路由。
+角色文件中的固定型号或强度可能覆盖派发参数。受管角色应保留动态选择。
 
 ## 6. Plugin 与 Hook
 
@@ -79,16 +79,9 @@ V7.17.1 使用冻结注册表适配 Codex Desktop 内部组件 0.163.0 与此前
 
 基础 Plugin 不注册 Hook。可选增强在账户级 `hooks.json` 登记八类事件、十条注册项；PreToolUse/PostToolUse 均区分派发与写入 matcher。Windows 账户注册固定使用系统 `cmd.exe` 与安装时的 Python 解释器；命令更新后，在正常 `/hooks` 界面审查并信任本包定义。SessionEnd 的宿主预算保持三秒：Hook 只构造有上限且不含正文的净化 Event V3，并以命令参数无等待派发 detached worker；不再扫描或写入事件链，也不再同步写管道。Worker 在 Hook 预算外完成稳定生命周期身份校验、语义去重、终态持久化、签名入队和封印。所有入口都会拒绝缺失稳定生命周期 ID 的事件，带 `seal_required` 的未封印链不得进入 Evolution。
 
-## 7. 自动模型上限
+## 7. 自动派发
 
-```text
-gpt-5.6-luna / low
-gpt-5.6-luna / medium
-gpt-5.6-terra / medium
-gpt-5.6-terra / high
-```
-
-自动流程对显式 Sol、`xhigh`、`max`、`ultra`、未知模型和超过 Terra High 的配置失败关闭。未显式指定自动模型时使用 Task Envelope 的默认批准档位计费；派发后不读取或推断宿主实际模型信息。
+V8 匹配的 Desktop 增强安装对未指定策略的新任务使用 `desktop-catalog-v3`，信息不足时首选 GPT-6.2 Sol/medium。主 Agent 保持用户选择。Reviewer、Worker、Explorer 按根任务绑定的目录、宿主能力和共享预算派发，自动强度仅限 low/medium/high。旧任务和显式项目选择保持原策略。
 
 ## 8. 重新加载与验证
 

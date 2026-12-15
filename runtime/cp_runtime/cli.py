@@ -139,10 +139,15 @@ def cmd_memory_promote(args: argparse.Namespace) -> None:
 
 
 def cmd_knowledge_candidate(args: argparse.Namespace) -> None:
+    from .capability_store import bounded_read, safe_path, unique_json_object
+    card = (json.loads(bounded_read(safe_path(Path(args.card)), 32768).decode("utf-8-sig"),
+                       object_pairs_hook=unique_json_object) if args.card else None)
+    if args.card and not isinstance(card, dict):
+        raise ValueError("KNOWLEDGE_CARD_INCOMPLETE")
     emit(create_knowledge_candidate(
         Path(args.output), Path(args.projection), Path(args.profile),
         args.knowledge_id, args.knowledge_type, args.applicability,
-        args.limitation, args.summary,
+        args.limitation, args.summary, card=card,
     ))
 
 
@@ -202,6 +207,10 @@ def main() -> None:
     add_onboarding_commands(sub)
     from .g6_task_scope_cli import add_commands as add_task_scope_commands
     add_task_scope_commands(sub)
+    from .fix_evidence import add_commands as add_fix_commands
+    from .inspection import add_commands as add_inspection_commands
+    add_fix_commands(sub, emit)
+    add_inspection_commands(sub, emit)
 
     item = sub.add_parser("project-onboard")
     item.add_argument("--repo-path", required=True)
@@ -310,6 +319,7 @@ def main() -> None:
     item.add_argument("--profile", required=True)
     item.add_argument("--knowledge-id", required=True)
     item.add_argument("--knowledge-type", required=True)
+    item.add_argument("--card", help="Reviewed project lesson in the six-field JSON card format")
     item.add_argument("--applicability", action="append", default=[])
     item.add_argument("--limitation", action="append", default=[])
     item.add_argument("--summary", default="")
@@ -344,7 +354,7 @@ def main() -> None:
     args = parser.parse_args()
     try:
         args.func(args)
-    except (RuntimeContractError, ValueError, TimeoutError) as exc:
+    except (RuntimeContractError, ValueError, TimeoutError, OSError) as exc:
         print("[FAIL] " + str(exc), file=sys.stderr)
         raise SystemExit(1)
 

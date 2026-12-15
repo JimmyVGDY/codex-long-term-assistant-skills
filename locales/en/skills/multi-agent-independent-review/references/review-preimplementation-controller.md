@@ -16,7 +16,7 @@ Do not ask reviewers to discuss an entire system without design boundaries.
 
 Use one or two complementary reviewers by default. Critical work may need three, but the default controller budget remains two until explicitly relaxed.
 
-- New tasks use the script-selected GPT-6 nine-profile policy; unknown work defaults to Sol/medium without legacy scorecards or historical-gain prerequisites. Existing legacy policies remain explicitly pinned.
+- A matching V8 Desktop enhancement uses `desktop-catalog-v3` for new tasks without an explicit project policy. Unknown work prefers GPT-6.2 Sol/medium. Keep the user's main agent selection. Reviewers, Workers and Explorers share the root budget and use only low/medium/high allowed by the bound catalog and host. Existing tasks and explicit project choices keep their policy.
 
 Before implementation, review the design, contracts, call chains, and known facts only. Do not present hypothetical defects in code that does not yet exist as confirmed findings.
 

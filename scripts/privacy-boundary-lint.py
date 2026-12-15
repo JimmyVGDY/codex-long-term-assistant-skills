@@ -36,10 +36,10 @@ def allowed(relative: Path) -> bool:
     parts = relative.parts
     historical_release = (
         len(parts) >= 4 and parts[:2] == ("docs", "releases")
-        and parts[2].startswith("v") and parts[2] != "v7.18.1"
+        and parts[2].startswith("v") and parts[2] != "v8.0.0"
     ) or (
         len(parts) >= 6 and parts[:4] == ("locales", "en", "docs", "releases")
-        and parts[4].startswith("v") and parts[4] != "v7.18.1"
+        and parts[4].startswith("v") and parts[4] != "v8.0.0"
     )
     if historical_release:
         return True
@@ -85,7 +85,7 @@ def main() -> int:
         if not path.is_file() or path.suffix.lower() not in TEXT_SUFFIXES:
             continue
         relative = path.relative_to(ROOT)
-        if relative.parts and relative.parts[0] in {".git", "packages", "test-results", "project-context"}:
+        if relative.parts and relative.parts[0] in {".git", "packages", "test-results", "project-context", "sessions"}:
             continue
         if allowed(relative):
             continue

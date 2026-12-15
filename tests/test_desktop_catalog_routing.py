@@ -343,6 +343,9 @@ class DesktopCatalogTests(unittest.TestCase):
             )
         routing.check_replacement(self.home, routing.reader_contract(self.repo / "manifest.json"))
         budget.record_terminal(path, agent_path="/root/active", outcome="PASS", proof_ref=ref("done"))
+        with self.assertRaisesRegex(RoutingError, "CATALOG_RETAIN_READER_FOR_HISTORY"):
+            routing.check_replacement(self.home, {"policy_digests": [catalogs.LEGACY], "journal_versions": ["g6-budget-journal/1"]})
+        routing.check_replacement(self.home, routing.reader_contract(self.repo / "manifest.json"))
         routing.check_replacement(self.home, None)
 
     def test_switch_refuses_missing_installed_reader_without_consuming_request(self):

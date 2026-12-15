@@ -1,6 +1,6 @@
 # 模型选择与预算：脚本默认和有界弹性
 
-适用于 Codex Desktop 新默认 `desktop-g6-deterministic-v1`。主 Agent 保持用户当前选择；Reviewer、Worker、Explorer 使用 GPT-6 Luna、Sol、Astra 的 low/medium/high 九档。5.6仅保留显式兼容和历史回放。旧根不得静默换算法、清账或重判结果。
+V8 匹配的 Desktop 增强安装对未指定策略的新任务使用 `desktop-catalog-v3`，信息不足时首选 GPT-6.2 Sol/medium。主 Agent 保持用户选择。Reviewer、Worker、Explorer 按根任务绑定的目录、宿主能力和共享预算派发，自动强度仅限 low/medium/high。旧任务和显式项目选择保持原策略。
 
 ## 执行顺序
 
@@ -9,7 +9,7 @@
 3. 需要补读、拆分、调序、升思考档或换型时提交结构化调整建议；由脚本重新核算并返回新决策。缺长篇理由或收益证明本身不阻止默认任务继续。
 4. 派发前由控制器原子预占；结果按真实创建、终态、取消和未知状态记账。运行中或终态不明时查询同一调用，不能另开调用冒充重试或免费恢复。
 
-默认定位/提取/机械任务采用 Luna/low，一般任务或信息不足采用 Sol/medium，明确跨域裁决可采用 Astra/medium；最终以脚本结果为准。文件数、行数、路径命中与一次失败是信号，不是难度或漏洞证明。自动xhigh/max/ultra禁止。
+定位优先 Luna/low，普通任务优先 GPT-6.2 Sol/medium，视觉分析优先 GPT-6.1 Terra/medium，跨域裁决优先 GPT-6.3 Astra/medium。执行脚本返回的精确参数。文件大小或一次失败不能证明复杂度。
 
 ## 证据不足与门禁
 
@@ -44,12 +44,12 @@ Stop 从既有账本生成单根观察：按批准档位和角色统计尝试、
 
 ## 按项目试用版本化目录
 
-`desktop-catalog-v2` 只在明确选择试点的项目中用于新根。未选择的项目沿用既有策略。管理员通过当前包的统一管理入口预览和应用默认选择。审查包可传 --delegation-ledger 来绑定已存在的根。已派发调用的型号、强度、费用归属和迟到回执继续使用原根摘要。
+项目可显式保留 desktop-catalog-v2。预览并确认切换后，只有随后创建的任务使用新选择。
 
 ```text
 cp-assistant routing-policy show --repo-path <repo>
-cp-assistant routing-policy preview --repo-path <repo> --policy-id desktop-catalog-v2 --revision <n>
-cp-assistant routing-policy apply --repo-path <repo> --policy-id desktop-catalog-v2 --revision <n> --confirm <request_ref>
+cp-assistant routing-policy preview --repo-path <repo> --policy-id desktop-catalog-v3 --revision <n>
+cp-assistant routing-policy apply --repo-path <repo> --policy-id desktop-catalog-v3 --revision <n> --confirm <request_ref>
 cp-assistant routing-policy refresh-capabilities --repo-path <repo> --session-id <native-session>
 cp-assistant routing-policy rollback-check --repo-path <repo> --target-manifest <bundle/manifest.json>
 ```
@@ -60,4 +60,4 @@ cp-assistant routing-policy rollback-check --repo-path <repo> --target-manifest 
 
 支持 native 的直接分类行 `task_kind=mechanical`、`task_kind=lookup`、`task_kind=cross_domain_adjudication` 等。单独的“定位符号 名称”按直接定位处理。指定型号可写 `model=gpt-6.2-sol reasoning_effort=medium`。未知明确选型会返回具体原因。在已选择试点的项目中，可另加独立一行“试用所选精确档位一次”，明确受原生回合、项目和根预算约束的一次试选。该组合必须出现在当前可用来源中，并尊重宿主的明确排除。一次许可不代表支持已验证。实际创建回执与账户目录分别提供证据。
 
-同项目使用 `routing-policy compare --repo-path <repo> --policy-id desktop-catalog-v2` 离线对照，可用 --ledger 限定实际根。需要纳入质量判定时，通过 --project-profile 和重复的 --evidence 提供项目证据台账中已登记的父协调者 validation 记录，subject 为 routing-quality/1，source 为 parent-coordinator。引用绑定 permit、terminal、policy、root、repository、initial_baseline 及对应角色的指标。复审记录 findings、accepted、false_positive，执行记录 accepted、rework，定位记录 hit。--save-timing 仅保存同策略、同角色和任务类别下有足够独立根的耗时，用于同价打平。实际 credits 缺计量时保持未知，学习报告不会自动改权重。
+同项目使用 `routing-policy compare --repo-path <repo> --policy-id desktop-catalog-v3` 离线对照，可用 --ledger 限定实际根。需要纳入质量判定时，通过 --project-profile 和重复的 --evidence 提供项目证据台账中已登记的父协调者 validation 记录，subject 为 routing-quality/1，source 为 parent-coordinator。引用绑定 permit、terminal、policy、root、repository、initial_baseline 及对应角色的指标。复审记录 findings、accepted、false_positive，执行记录 accepted、rework，定位记录 hit。--save-timing 仅保存同策略、同角色和任务类别下有足够独立根的耗时，用于同价打平。实际 credits 缺计量时保持未知，学习报告不会自动改权重。

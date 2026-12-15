@@ -24,5 +24,5 @@
 - [ ] Chinese and English documents and runtime language are synchronized.
 - [ ] No credentials, private paths, or sensitive content were added.
 - [ ] Reviewer definitions do not hard-code a model or reasoning effort.
-- [ ] Automatic dispatch stays within Terra High and controlled evolution remains at `execution_authorization=NONE`.
+- [ ] Check the bound catalog, effort, permission and shared budget.
 - [ ] Commit messages follow `<type> | <Chinese summary>`.

@@ -9,3 +9,5 @@ Separate reads from writes, reversible from irreversible actions, local from ext
 Construct high-risk parameters deterministically or through allowlists. Do not execute model-composed Shell, SQL, paths, URLs, or access objects without validation. Validate tool results and handle partial success through explicit compensation or human review.
 
 Bound agent loops by steps, time, tokens or cost, tool count, repeated-action detection, and stop conditions. Long-term state needs an owner, version, and audit trail. Multi-agent workflows define one coordinator, one shared-state writer, disjoint tasks, input baselines, and result schemas; subagents do not inherit additional authority.
+
+For optional audio or video analysis, first verify host access and authorization for that material. Sample short intervals with timestamps and cross-check against the source. A model label alone establishes neither tool access nor acceptance.

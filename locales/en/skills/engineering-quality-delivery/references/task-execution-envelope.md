@@ -32,4 +32,4 @@ The Task Envelope is the minimum deterministic control object for a nontrivial t
 
 These objects have distinct format versions, independent of the package version. Reviewer state owns reviews, not the root-task budget.
 
-`reviewer_policy` pins the policy ID and digest. New tasks start from Luna and select after budget-mode and valid-evidence scoring. Execution states older than schema 5 pin the legacy policy and cannot silently initialize V3 budgets.
+- Bind `reviewer_policy` to the root policy ID and digest. Do not reinterpret legacy execution states.

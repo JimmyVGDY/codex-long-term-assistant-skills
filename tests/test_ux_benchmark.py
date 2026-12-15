@@ -50,6 +50,15 @@ class UxBenchmarkTests(unittest.TestCase):
             self.assertNotEqual(0, failed.returncode)
             self.assertFalse((root / "mixed.json").exists())
 
+    def test_optional_observations_preserve_missing_values(self):
+        observed = BENCHMARK._observation({"sample_id": "A", "skill_count": 2, "retry_count": 0,
+                                           "outcome": "PASS", "first_response_ms": 80})
+        result = BENCHMARK._summary([observed, {"outcome": "PASS", "repair_count": 0}])
+        self.assertEqual(result["observed_metrics"]["skill_count"]["unknown"], 1)
+        self.assertEqual(result["observed_metrics"]["retry_count"]["median"], 0)
+        self.assertIsNone(result["observed_metrics"]["repeated_read_chars"]["median"])
+        self.assertEqual(result["passed_without_repair"], 1)
+
     def test_percentile_requires_twenty_timings_and_uses_actual_sample_count(self):
         samples = [{"outcome": "PASS", "duration_ms": value} for value in range(1, 101)]
         self.assertIsNone(BENCHMARK._summary(samples[:3])["p95_duration_ms"])

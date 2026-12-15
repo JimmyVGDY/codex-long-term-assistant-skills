@@ -32,7 +32,9 @@ MAX_OBSERVATION_BYTES = 2 * 1024 * 1024
 IDENTITY_FIELDS = ("scenario_id", "fixture_digest", "os", "python_version",
                    "approved_execution_profile", "cache_condition")
 COUNTS = {"tool_count", "auxiliary_read_chars", "confirmation_count", "subagent_count", "repair_count"}
-WHITELIST = {
+COUNTS.update({"first_response_ms", "skill_count", "repeated_read_chars", "retry_count",
+               "duplicate_confirmation_count"})
+WHITELIST = COUNTS | {
     "schema", "scenario_id", "package_version", "source_sha", "fixture_digest", "os",
     "python_version", "approved_execution_profile", "cache_condition", "sample_id",
     "duration_ms", "tool_count", "auxiliary_read_chars", "confirmation_count",
@@ -161,7 +163,15 @@ def _summary(samples: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
                   if item.get("outcome") == "PASS" and type(item.get("duration_ms")) in {int, float}
                   and math.isfinite(item["duration_ms"]) and item["duration_ms"] >= 0]
     success_count = sum(item.get("outcome") == "PASS" for item in samples)
+    metrics = {}
+    for key in sorted(COUNTS):
+        values = [item[key] for item in samples if type(item.get(key)) is int]
+        metrics[key] = {"observed": len(values), "unknown": len(samples) - len(values),
+                        "median": statistics.median(values) if values else None}
     return {
+        "observed_metrics": metrics,
+        "passed_without_repair": sum(item.get("outcome") == "PASS" and item.get("repair_count") == 0
+                                     for item in samples),
         "sample_count": len(samples), "success_count": success_count,
         "failure_count": sum(item.get("outcome") in {"FAILED", "BLOCKED", "CANCELLED"} for item in samples),
         "unknown_or_partial_count": sum(item.get("outcome") in {"UNKNOWN", "PARTIAL"} for item in samples),

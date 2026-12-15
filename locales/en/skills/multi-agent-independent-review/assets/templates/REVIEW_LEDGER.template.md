@@ -41,6 +41,6 @@
 - Remaining Reviewer budget:
 - Remaining review rounds:
 - Remaining repair rounds:
-- Remaining Terra High budget:
+- Root policy, current holds and concurrency limits by group:
 - Limit reached:
 - Single next action:

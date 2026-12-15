@@ -145,6 +145,17 @@ class RuntimeContractTests(unittest.TestCase):
         )
         self.assertEqual("CANDIDATE", candidate["status"])
         self.assertFalse(candidate["activation"]["active"])
+        card = dict(symptom="old result", cause="cached response", guard="key by version",
+                    counterexample="immutable input", verification="compare both revisions",
+                    expires_when="cache invalidation changes")
+        arguments = [self.context / "card.json", projection, self.binding.profile_path, "KN-002",
+                     "regression", ["cache"], ["versioned objects"], "Avoid stale cache results"]
+        with self.assertRaisesRegex(RuntimeContractError, "KNOWLEDGE_CARD_INCOMPLETE"):
+            create_knowledge_candidate(*arguments, card=dict(card, counterexample=""))
+        result = create_knowledge_candidate(*arguments, card=card)
+        self.assertEqual(result["card"], card)
+        self.assertFalse(result["activation"]["active"])
+        self.assertEqual(result["execution_authorization"], "NONE")
 
     def test_approval_rejects_invalid_operation_expiry_and_repo_output(self) -> None:
         with self.assertRaises(RuntimeContractError):

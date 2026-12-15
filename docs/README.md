@@ -4,11 +4,12 @@ English: [README.en.md](README.en.md)
 
 本页按使用阶段组织当前包的规范文档。历版报告与构建信息按版本集中保存，历史校验路径、引用关系与可复现证据继续保留。
 
-> 版本口径：V<!-- cp-fact:package-version -->7.18.1<!-- /cp-fact --> 是当前包版本；TaskOutcomeEvent V3、组件 Manifest 和策略版本是协议或数据格式标识。旧包版本只在迁移说明和“发行与历史”中出现，不代表当前规则仍按旧版本运行。
+> 版本口径：V<!-- cp-fact:package-version -->8.0.0<!-- /cp-fact --> 是当前包版本；TaskOutcomeEvent V3、组件 Manifest 和策略版本是协议或数据格式标识。旧包版本只在迁移说明和“发行与历史”中出现，不代表当前规则仍按旧版本运行。
 
 ## 开始使用
 
-- [V7.9 使用指南](USER_GUIDE.md)
+- [V8 工程使用指南](V8_ENGINEERING.md)
+- [使用指南](USER_GUIDE.md)
 - [安装、升级、回滚与恢复](operations/INSTALLATION_RECOVERY.md)
 - [Codex 配置指南](operations/CODEX_CONFIG_GUIDE.md)
 - [项目上下文与接入](PROJECT_CONTEXT_AND_ONBOARDING.md)
@@ -16,8 +17,8 @@ English: [README.en.md](README.en.md)
 
 ## 架构与策略
 
-- [V7.9 当前系统架构](architecture/SYSTEM_ARCHITECTURE.md)
-- [V7.9 领域 Skill 架构](V7_DOMAIN_SKILL_ARCHITECTURE.md)
+- [系统架构](architecture/SYSTEM_ARCHITECTURE.md)
+- [领域 Skill 架构](V7_DOMAIN_SKILL_ARCHITECTURE.md)
 - [模型路由与成本策略](MODEL_ROUTING_AND_COST_POLICY.md)
 - [Reviewer 运行时隔离](REVIEWER_RUNTIME_ISOLATION.md)
 - [子 Agent 独立上下文](SUBAGENT_INDEPENDENT_CONTEXT.md)
@@ -32,15 +33,15 @@ English: [README.en.md](README.en.md)
 - [自演进架构](evolution/SELF_EVOLUTION_ARCHITECTURE.md)
 - [当前验证报告索引](VALIDATION_REPORT.md)
 - [桌面门禁与恢复](DESKTOP_GATE_RECOVERY.md)
-- [V7.16.0 包内验证报告](releases/v7.16.0/VALIDATION_REPORT.md)
-- [V7.16.0 审计报告](releases/v7.16.0/AUDIT_REPORT.md)
+- [V8.0.0 包内验证报告](releases/v8.0.0/VALIDATION_REPORT.md)
+- [V8.0.0 审计报告](releases/v8.0.0/AUDIT_REPORT.md)
 - [组件复用验收](COMPONENT_REUSE_ACCEPTANCE.md)
 - [文档维护与事实校验](DOCUMENTATION_MAINTENANCE.md)
 
 ## 发行与历史
 
 - [历版发行资料索引](releases/README.md)
-- [V7.16.0 发行说明](releases/v7.16.0/RELEASE_NOTES.md)
+- [V8.0.0 发行说明](releases/v8.0.0/RELEASE_NOTES.md)
 - [版本记录](../CHANGELOG.md)
 - [公开重建资料索引](history/README.md)
 - [公开重建版本索引](history/RELEASE_ARCHIVES.md)

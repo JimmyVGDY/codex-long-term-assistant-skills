@@ -1,6 +1,6 @@
 # 脚本决策与有界弹性
 
-适用于 Codex Desktop 新默认 `desktop-g6-deterministic-v1`。主 Agent 保持用户当前选择；Reviewer、Worker、Explorer 使用 GPT-6 Luna、Sol、Astra 的 low/medium/high 九档。5.6仅保留显式兼容和历史回放。旧根不得静默换算法、清账或重判结果。
+V8 匹配的 Desktop 增强安装对未指定策略的新任务使用 `desktop-catalog-v3`，信息不足时首选 GPT-6.2 Sol/medium。主 Agent 保持用户选择。Reviewer、Worker、Explorer 按根任务绑定的目录、宿主能力和共享预算派发，自动强度仅限 low/medium/high。旧任务和显式项目选择保持原策略。
 
 ## 执行顺序
 
@@ -15,7 +15,7 @@
 3. 需要补读、拆分、调序、升思考档或换型时提交结构化调整建议；由脚本重新核算并返回新决策。缺长篇理由或收益证明本身不阻止默认任务继续。
 4. 派发前由控制器原子预占；结果按真实创建、终态、取消和未知状态记账。运行中或终态不明时查询同一调用，不能另开调用冒充重试或免费恢复。
 
-默认定位/提取/机械任务采用 Luna/low，一般任务或信息不足采用 Sol/medium，明确跨域裁决可采用 Astra/medium；最终以脚本结果为准。文件数、行数、路径命中与一次失败是信号，不是难度或漏洞证明。自动xhigh/max/ultra禁止。
+定位优先 Luna/low，普通任务优先 GPT-6.2 Sol/medium，视觉分析优先 GPT-6.1 Terra/medium，跨域裁决优先 GPT-6.3 Astra/medium。执行脚本返回的精确参数。文件大小或一次失败不能证明复杂度。
 
 ## 证据不足与门禁
 

@@ -34,13 +34,13 @@
 - Default total Reviewer ceiling: 6
 - Used / remaining: 0 / 6
 - Default maximum centralized repair rounds: 2
-- Default Terra High Reviewer ceiling: 1
+- Root policy, current holds and concurrency limits by group:
 
 ## Reviewers in This Round
 
 | Reviewer | Responsibility | Scope | Non-Responsibilities | Model Tier | Status |
 |---|---|---|---|---|---|
-|  |  |  |  | computed approved_profile (ten registered combinations) | Pending |
+|  |  |  |  | computed approved_profile (bound catalog) | Pending |
 
 ## Waiting and Consolidation Rules
 

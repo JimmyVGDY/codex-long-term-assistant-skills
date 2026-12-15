@@ -40,7 +40,7 @@ The capability index is a locator aid. Partial coverage, absence, or unavailabil
 
 ## Subagents and budgets
 
-New execution envelopes and review controllers default to GPT-6 Luna, Sol, and Astra at low, medium, and high effort. Unknown work uses Sol/medium. The main agent remains unchanged. LIGHT, STANDARD, and STRICT consume the authorized root's capacity; call arguments cannot expand it.
+A matching V8 Desktop enhancement uses `desktop-catalog-v3` for new tasks without an explicit project policy. Unknown work prefers GPT-6.2 Sol/medium. Keep the user's main agent selection. Reviewers, Workers and Explorers share the root budget and use only low/medium/high allowed by the bound catalog and host. Existing tasks and explicit project choices keep their policy.
 
 An idle child's continuation obtains a new permit in the original root and work lineage. A running child is addressed through non-starting `send_message`, avoiding an unreserved turn if it becomes idle after checking. Agent IDs, short names, and canonical paths resolve only through verified identities in the same root.
 

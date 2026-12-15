@@ -343,7 +343,7 @@ def command_create(args: argparse.Namespace) -> None:
         "phase": args.phase,
         "profile": args.profile,
         "effort_tier": args.effort_tier,
-        "default_model_profile": "g6-sol-medium" if args.policy_id in g6_catalog.reader_ids() else "luna-low" if args.policy_id != LEGACY_POLICY_ID else DEFAULT_PROFILE_BY_TIER[args.effort_tier],
+        "default_model_profile": g6_catalog.default_profile(g6_catalog.digest_for(args.policy_id)) if args.policy_id in g6_catalog.reader_ids() else "luna-low" if args.policy_id != LEGACY_POLICY_ID else DEFAULT_PROFILE_BY_TIER[args.effort_tier],
         "policy_id": args.policy_id,
         "policy_digest": g6_catalog.digest_for(args.policy_id) if args.policy_id in g6_catalog.reader_ids() else policy_digest(args.policy_id),
         "base_ref": base,

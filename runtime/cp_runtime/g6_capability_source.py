@@ -359,7 +359,8 @@ def observe(
         requested = catalog.lookup(*pair)
         if (
             requested
-            and catalog.profiles[requested]["stage"] == "pilot"
+            and (catalog.profiles[requested]["stage"] == "pilot" or
+                 catalog.algorithm == "role-cost-v3" and catalog.profiles[requested]["stage"] == "approved")
             and provider is not None
             and pair in provider
             and (native is None or pair in native)

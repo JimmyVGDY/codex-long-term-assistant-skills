@@ -27,17 +27,11 @@
 
 Do not return the full parent session, complete diff, long raw logs, every file, or internal reasoning.
 
-## Dispatch Profiles
+## Dispatch profiles
 
-```text
-luna-low -> luna-medium -> terra-medium -> terra-high
-```
+A matching V8 Desktop enhancement uses `desktop-catalog-v3` for new tasks without an explicit project policy. Unknown work prefers GPT-6.2 Sol/medium. Keep the user's main agent selection. Reviewers, Workers and Explorers share the root budget and use only low/medium/high allowed by the bound catalog and host. Existing tasks and explicit project choices keep their policy.
 
-- Luna: read-intensive, bounded, repetitive, structured subtasks.
-- Terra Medium: business semantics, multi-file logic, and ordinary specialist judgment.
-- Terra High: transactions, concurrency, security, irreversible migration, core state machines, and blocking conflicts.
-- Automatic flows never exceed Terra High and never use Sol, `xhigh`, `max`, or `ultra`.
-- Exact model requests are validated only transiently before dispatch; Agents do not read, infer, or report host runtime model identity.
+[Model selection and budget](MODEL_ROUTING_AND_COST_POLICY.md)
 
 ## Harness Principle
 

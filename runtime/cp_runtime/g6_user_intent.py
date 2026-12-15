@@ -18,13 +18,17 @@ MODEL = re.compile(
     r"(?:请)?(?:使用|选择|指定|use|choose)\s+([a-z0-9][a-z0-9._-]{0,80})\s+([a-z]+)[。.]?", re.I
 )
 FIELDS = re.compile(r"model\s*=\s*([a-z0-9][a-z0-9._-]{0,80})\s+reasoning_effort\s*=\s*([a-z]+)", re.I)
-KIND = re.compile(r"(?:任务类别|task_kind)\s*=\s*([a-z_]+|定位|提取|机械|普通|跨域裁决)", re.I)
+KIND = re.compile(r"(?:任务类别|task_kind)\s*=\s*([a-z_]+|定位|提取|机械|普通|跨域裁决|视觉|复杂工程|复杂实现|结构化提取)", re.I)
 KINDS = {
     "定位": "lookup",
     "提取": "extraction",
     "机械": "mechanical",
     "普通": "ordinary",
     "跨域裁决": "cross_domain_adjudication",
+    "视觉": "visual",
+    "复杂工程": "complex_engineering",
+    "复杂实现": "complex_implementation",
+    "结构化提取": "structured_extraction",
 }
 SYMBOL = re.compile(
     r"(?:定位符号|查找符号|locate symbol|find symbol)\s+\x60?[A-Za-z_][A-Za-z0-9_.:]{0,100}\x60?[。.]?", re.I
@@ -50,7 +54,7 @@ def parse(prompt):
             if index > 2 or kind is not None:
                 return None
             kind = KINDS.get(label[1], label[1].lower())
-            if kind not in g6_catalog.KINDS or kind == "unknown":
+            if kind not in (g6_catalog.KINDS | g6_catalog.V3_KINDS) or kind == "unknown":
                 return None
         elif index == 0 and len(lines) == 1 and SYMBOL.fullmatch(line):
             kind = "lookup"

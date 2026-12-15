@@ -38,7 +38,7 @@
 
 ## 子代理与预算
 
-新执行信封与复审控制器默认使用 GPT-6 Luna、Sol、Astra 的 low、medium、high；信息不足为 Sol/medium。主 Agent 的选择保持不变。LIGHT、STANDARD、STRICT 都消费已授权根账本中的额度，不由本次工具参数扩容。
+V8 匹配的 Desktop 增强安装对未指定策略的新任务使用 `desktop-catalog-v3`，信息不足时首选 GPT-6.2 Sol/medium。主 Agent 保持用户选择。Reviewer、Worker、Explorer 按根任务绑定的目录、宿主能力和共享预算派发，自动强度仅限 low/medium/high。旧任务和显式项目选择保持原策略。
 
 空闲子代理续跑使用新许可，在原根、原工作谱系中预占和计费。运行中的子代理改走不启动回合的 `send_message`，避免检查后转为空闲时产生未预占的新回合。Agent ID、短名和规范路径只在本根验证过的身份映射中解析。
 

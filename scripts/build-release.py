@@ -21,13 +21,13 @@ from runtime_localization import RuntimeLocalizationError, load_mapping, localiz
 from release_source import MANIFEST_NAME as SOURCE_MANIFEST, SourceError, capture, relative_path
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "7.18.1"
+VERSION = "8.0.0"
 PACKAGE = "codex-cross-project-engineering-assistant"
 SUPPORTED_LOCALES = ("zh-CN", "en")
 FIXED_ZIP_TIME = (2020, 1, 1, 0, 0, 0)
 EXCLUDED_DIRS = {
     "__pycache__", ".git", ".github", ".pytest_cache", ".mypy_cache", "locales", "dist",
-    "project-context",
+    "project-context", "sessions",
 }
 EXCLUDED_SUFFIXES = {".pyc", ".pyo", ".zip"}
 EXCLUDED_NAMES = {"cp-assistant-v6.lock", SOURCE_MANIFEST}

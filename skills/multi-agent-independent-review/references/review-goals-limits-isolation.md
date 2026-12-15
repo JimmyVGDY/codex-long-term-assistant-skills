@@ -8,36 +8,11 @@
 
 主协调 Agent 负责唯一派发、预算、归并和最终裁决；Reviewer 不修改工作区、不维护共享台账、不继续派生 Agent。
 
-## 二、保守默认预算
+## 二、根任务预算
 
-```text
-MAX_REVIEW_AGENT_DEPTH = 2
-MAX_PREIMPLEMENTATION_REVIEW_ROUNDS = 1
-MAX_PREIMPLEMENTATION_REVIEWERS = 2
-MAX_POST_REVIEW_ROUNDS = 2
-MAX_PARALLEL_REVIEWERS = 3
-MAX_TOTAL_REVIEW_AGENTS_PER_BOUNDARY = 6
-MAX_REPAIR_ROUNDS = 2
-MAX_TERRA_HIGH_REVIEWERS = 1
-```
+V8 匹配的 Desktop 增强安装对未指定策略的新任务使用 `desktop-catalog-v3`，信息不足时首选 GPT-6.2 Sol/medium。主 Agent 保持用户选择。Reviewer、Worker、Explorer 按根任务绑定的目录、宿主能力和共享预算派发，自动强度仅限 low/medium/high。旧任务和显式项目选择保持原策略。
 
-含义：
-
-- 深度 0 为主协调 Agent，深度 1 为专业 Reviewer，深度 2 只用于阻塞冲突或定向复核；
-- 实施前最多 1 轮、默认 1～2 个 Reviewer；
-- 实施后默认最多 2 轮，第一轮最多 3 个、下一轮最多 2 个；
-- 单功能边界累计最多 6 个 Reviewer；
-- 默认最多 1 个 `terra-high` Reviewer。
-
-为兼容极少数关键任务，控制器保留 V4.1 硬上限：深度 3、实施后 3 轮、并行 6、累计 12、修复 3、`terra-high` 2。放宽必须显式配置并写明风险理由，不能由提示词自动触发。
-
-平台、任务或项目上限更低时采用更低值。不得通过拆分等价调用、重复命名或重建台账规避预算。
-
-## 三、模型预算
-
-登记 Reviewer 支持十组合：Luna Low/Medium、Terra Medium/High、Sol Low/Medium/High、Astra Low/Medium/High。每次从 Luna Low 的 1 分开始，按复审预算模式与有效证据加分，计算完成后一次派发。Worker/Explorer 保持原四组合。评分、可接受集合与切换条件见 `reviewer-model-routing.md`。
-
-模型、人数、上下文、轮次必须同时控制。根任务 Sol/Astra 合计最多 2 次、同时最多 1 个、Astra High 最多 1 次；重试也计次数。STANDARD/STRICT 可显式启用 72 个代理单位的复审扩展，不能扩大全部角色额度。预算不足或证据不满足质量约束时停止派发，不静默降档。
+从根账本读取实际额度、预留和在途调用。STANDARD 与 STRICT 默认并行最多 3 个，各版本 Astra 共用一个并发名额。历史 V3/V4 只解释原任务，见[派发规则](script-first-routing.md)。
 
 ## 四、运行时隔离
 

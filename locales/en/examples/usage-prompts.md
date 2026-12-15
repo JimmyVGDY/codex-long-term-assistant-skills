@@ -65,8 +65,8 @@ Review the actual git diff between the current branch and its baseline without m
 risk, choose the necessary reviewers from functional/business correctness, compatibility/regression,
 security/access, performance/resources, data/contracts, state/concurrency, and test/delivery evidence.
 Run no more than three reviewers in parallel by default. Prefer Luna for test and compatibility scans;
-use Terra only when business semantics or high-risk judgment requires it. Automated work must never
-exceed Terra High. Consolidate all findings only after the whole round returns.
+Choose subagents from the bound policy and respect the shared budget.
+Choose subagents from the bound policy and respect the shared budget.
 
 Do not modify files, create commits, push, deploy, restart, or write data. Report blocking findings,
 non-blocking findings, unverified items, and the recommended smallest complete repair set.
@@ -154,9 +154,9 @@ writes, do not modify databases, Redis, messaging, or files, and do not deploy, 
 ```text
 Use the primary agent for decisions. Delegate only independent, read-intensive subtasks that can
 return structured results. Select models progressively: luna-low -> luna-medium -> terra-medium ->
-terra-high. Prefer Luna for search, extraction, test evidence, and compatibility scans. Use Terra for
+Choose subagents from the bound policy and respect the shared budget.
 business semantics, transactions, concurrency, and security only when needed. Automated subagents must
-never exceed Terra High and must never automatically use Sol, xhigh, max, or ultra. Default to no more
+Choose subagents from the bound policy and respect the shared budget.
 than three concurrent and six cumulative subagents. Do not ask the same reviewer to inspect an unchanged
 packet again.
 ```

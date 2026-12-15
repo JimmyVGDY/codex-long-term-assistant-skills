@@ -55,3 +55,9 @@
 ## Related Task / Issue / PR / Commit / Document
 
 -
+
+## Reversibility and failure rehearsal
+
+- Smallest disconfirming experiment and rejected options
+- Failure, early signal, prevention, verification and stop condition
+- Exit cost and irreversible effects

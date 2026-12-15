@@ -10,7 +10,7 @@ max_concurrent_threads_per_session = 3
 
 # Subagents without an explicit model use the low-cost fallback.
 # These settings do not affect the main Agent model.
-default_subagent_model = "gpt-5.6-luna"
+default_subagent_model = "gpt-6-luna"
 default_subagent_reasoning_effort = "medium"
 
 # Do not override interrupt_message; retain the Codex default of true.
