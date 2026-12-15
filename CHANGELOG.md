@@ -6,6 +6,8 @@ English current-release summary: [CHANGELOG.en.md](CHANGELOG.en.md)
 
 ## V8.0.0
 
+[V8.0.0 正式版](https://github.com/JimmyVGDY/codex-long-term-assistant-skills/releases/tag/v8.0.0)已于 2026-12-15 18:04:56 UTC 公开，标签指向 [8dffcc5443d9](https://github.com/JimmyVGDY/codex-long-term-assistant-skills/commit/8dffcc5443d91b19116682e8ab34f9070a341c28)。
+
 - 匹配的 Desktop 增强安装为新任务选择版本化目录，加入 GPT-6.3 Astra，正式登记 GPT-6.2 Sol 和 Astra，保留旧账本和项目显式选择。
 - 新增有界项目体检、技术决策指南、JUnit 缺陷对照、恢复差异摘要和可选经验卡。
 - 分别统计首次响应与重复工作，保留未知指标。包检查排除本地会话记录并拒绝其进入发行来源。

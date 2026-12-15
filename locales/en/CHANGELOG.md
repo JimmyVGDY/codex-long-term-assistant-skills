@@ -6,6 +6,8 @@ Chinese full history: [`CHANGELOG.md`](https://jimmyvgdy.github.io/codex-long-te
 
 ## V8.0.0
 
+[V8.0.0](https://github.com/JimmyVGDY/codex-long-term-assistant-skills/releases/tag/v8.0.0) was published on 2026-12-15 18:04:56 UTC. The tag points to [8dffcc5443d9](https://github.com/JimmyVGDY/codex-long-term-assistant-skills/commit/8dffcc5443d91b19116682e8ab34f9070a341c28).
+
 - Bind new tasks on matching enhanced Desktop installations to a versioned catalog. Add GPT-6.3 Astra, GPT-6.2 Sol and Astra, and preserve older journals and explicit selections.
 - Add bounded project inspections, decision guidelines, paired JUnit reports, Git change summaries and optional reviewed lesson cards.
 - Track first response time and repeated work separately. Keep unknown measurements explicit and exclude local session records from package checks.
