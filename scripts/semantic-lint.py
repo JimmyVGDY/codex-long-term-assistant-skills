@@ -2,7 +2,7 @@
 from __future__ import annotations
 import json, re, sys, tomllib
 from pathlib import Path
-from codex_compatibility import load_registry
+from codex_compatibility import load_registry, canonical_digest
 from documentation import audit as audit_documentation
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'runtime'))
@@ -18,6 +18,11 @@ if manifest.get('default_locale')!='zh-CN' or manifest.get('supported_locales')!
 for previous in ('6.1.0','6.2.0','6.3.0','6.4.0','6.5.0','6.6.0','7.0.0','7.1.0','7.2.0','7.3.0','7.4.0','7.4.1','7.4.2','7.4.3','7.4.4','7.4.5','7.4.6','7.5.0','7.5.1','7.6.0','7.6.1','7.6.2','7.7.0','7.7.1','7.9.2','7.10.0','7.13.0','7.14.5','7.14.6','7.15.2','7.16.0','7.16.1','7.16.2','7.17.0','7.17.3','7.18.0','7.18.1'):
     if previous not in manifest.get('upgrade_from',[]): errors.append('缺少 %s -> V8.0.0 升级声明' % previous)
 registry=load_registry(ROOT/'config'/'codex-compatibility-v1.json','8.0.0')
+for verifier in ("release-attestation.py", "verify-release.py"):
+    source = (ROOT / "scripts" / verifier).read_text(encoding="utf-8")
+    pin = re.search(r'^COMPATIBILITY_REGISTRY_DIGEST = "([a-f0-9]{64})"$', source, re.MULTILINE)
+    if not pin or pin[1] != canonical_digest(registry):
+        errors.append("Release registry pin mismatch in " + verifier)
 registered=[item['version'] for item in registry['versions']]
 if manifest.get('codex_compatibility',{}).get('verified_versions')!=registered:
     errors.append('Manifest Codex 兼容窗口与注册表不一致')

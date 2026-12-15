@@ -74,13 +74,14 @@ nav:
   - 简体中文:
       - 项目概览: zh-CN/index.md
       - 文档中心: zh-CN/docs/README.md
+      - V8 工程指南: zh-CN/docs/V8_ENGINEERING.md
       - 开始使用:
-          - V7.18 使用指南: zh-CN/docs/USER_GUIDE.md
+          - V8.0 使用指南: zh-CN/docs/USER_GUIDE.md
           - 安装、升级与恢复: zh-CN/docs/operations/INSTALLATION_RECOVERY.md
           - Codex 配置: zh-CN/docs/operations/CODEX_CONFIG_GUIDE.md
           - 项目上下文与接入: zh-CN/docs/PROJECT_CONTEXT_AND_ONBOARDING.md
       - 架构与治理:
-          - V7.18 当前系统架构: zh-CN/docs/architecture/SYSTEM_ARCHITECTURE.md
+          - V8.0 当前系统架构: zh-CN/docs/architecture/SYSTEM_ARCHITECTURE.md
           - 领域 Skill 架构: zh-CN/docs/V7_DOMAIN_SKILL_ARCHITECTURE.md
           - 模型路由与成本: zh-CN/docs/MODEL_ROUTING_AND_COST_POLICY.md
           - Reviewer 隔离: zh-CN/docs/REVIEWER_RUNTIME_ISOLATION.md
@@ -180,13 +181,14 @@ nav:
   - English:
       - Overview: en/index.md
       - Documentation hub: en/docs/README.md
+      - V8 engineering guide: en/docs/V8_ENGINEERING.md
       - Getting started:
-          - V7.18 user guide: en/docs/USER_GUIDE.md
+          - V8.0 user guide: en/docs/USER_GUIDE.md
           - Installation and recovery: en/docs/operations/INSTALLATION_RECOVERY.md
           - Codex configuration: en/docs/operations/CODEX_CONFIG_GUIDE.md
           - Project context and onboarding: en/docs/PROJECT_CONTEXT_AND_ONBOARDING.md
       - Architecture and governance:
-          - V7.18 current system architecture: en/docs/architecture/SYSTEM_ARCHITECTURE.md
+          - V8.0 current system architecture: en/docs/architecture/SYSTEM_ARCHITECTURE.md
           - Domain Skill architecture: en/docs/V7_DOMAIN_SKILL_ARCHITECTURE.md
           - Model routing and cost: en/docs/MODEL_ROUTING_AND_COST_POLICY.md
           - Reviewer isolation: en/docs/REVIEWER_RUNTIME_ISOLATION.md
