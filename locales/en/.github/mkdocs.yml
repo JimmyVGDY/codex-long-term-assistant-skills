@@ -91,6 +91,7 @@ nav:
           - Capability index and optional gates: en/docs/CAPABILITY_INDEX.md
           - Component reuse acceptance: en/docs/COMPONENT_REUSE_ACCEPTANCE.md
       - Release and history:
+          - V8.0.2 release notes: zh-CN/docs/releases/v8.0.2/RELEASE_NOTES.md
           - V8.0.1 release notes: zh-CN/docs/releases/v8.0.1/RELEASE_NOTES.md
           - V8.0.0 release notes: zh-CN/docs/releases/v8.0.0/RELEASE_NOTES.md
           - V7.18.1 release notes: zh-CN/docs/releases/v7.18.1/RELEASE_NOTES.md
@@ -109,6 +110,7 @@ nav:
           - V7.14.0 release notes: zh-CN/docs/releases/v7.14.0/RELEASE_NOTES.md
           - V7.13.6 release notes: zh-CN/docs/releases/v7.13.6/RELEASE_NOTES.md
           - V7.13.5 release notes: zh-CN/docs/releases/v7.13.5/RELEASE_NOTES.md
+          - V8.0.2 validation report: zh-CN/docs/releases/v8.0.2/VALIDATION_REPORT.md
           - V8.0.1 validation report: zh-CN/docs/releases/v8.0.1/VALIDATION_REPORT.md
           - V8.0.0 validation report: zh-CN/docs/releases/v8.0.0/VALIDATION_REPORT.md
           - V7.18.1 validation report: zh-CN/docs/releases/v7.18.1/VALIDATION_REPORT.md
@@ -127,6 +129,7 @@ nav:
           - V7.14.0 validation report: zh-CN/docs/releases/v7.14.0/VALIDATION_REPORT.md
           - V7.13.6 validation report: zh-CN/docs/releases/v7.13.6/VALIDATION_REPORT.md
           - V7.13.5 validation report: zh-CN/docs/releases/v7.13.5/VALIDATION_REPORT.md
+          - V8.0.2 audit report: zh-CN/docs/releases/v8.0.2/AUDIT_REPORT.md
           - V8.0.1 audit report: zh-CN/docs/releases/v8.0.1/AUDIT_REPORT.md
           - V8.0.0 audit report: zh-CN/docs/releases/v8.0.0/AUDIT_REPORT.md
           - V7.18.1 audit report: zh-CN/docs/releases/v7.18.1/AUDIT_REPORT.md
@@ -201,6 +204,7 @@ nav:
           - Capability index and optional gates: en/docs/CAPABILITY_INDEX.md
           - Component reuse acceptance: en/docs/COMPONENT_REUSE_ACCEPTANCE.md
       - Release and history:
+          - V8.0.2 release notes: en/docs/releases/v8.0.2/RELEASE_NOTES.md
           - V8.0.1 release notes: en/docs/releases/v8.0.1/RELEASE_NOTES.md
           - V8.0.0 release notes: en/docs/releases/v8.0.0/RELEASE_NOTES.md
           - V7.18.1 release notes: en/docs/releases/v7.18.1/RELEASE_NOTES.md
@@ -219,6 +223,7 @@ nav:
           - V7.14.0 release notes: en/docs/releases/v7.14.0/RELEASE_NOTES.md
           - V7.13.6 release notes: en/docs/releases/v7.13.6/RELEASE_NOTES.md
           - V7.13.5 release notes: en/docs/releases/v7.13.5/RELEASE_NOTES.md
+          - V8.0.2 validation report: en/docs/releases/v8.0.2/VALIDATION_REPORT.md
           - V8.0.1 validation report: en/docs/releases/v8.0.1/VALIDATION_REPORT.md
           - V8.0.0 validation report: en/docs/releases/v8.0.0/VALIDATION_REPORT.md
           - V7.18.1 validation report: en/docs/releases/v7.18.1/VALIDATION_REPORT.md
@@ -237,6 +242,7 @@ nav:
           - V7.14.0 validation report: en/docs/releases/v7.14.0/VALIDATION_REPORT.md
           - V7.13.6 validation report: en/docs/releases/v7.13.6/VALIDATION_REPORT.md
           - V7.13.5 validation report: en/docs/releases/v7.13.5/VALIDATION_REPORT.md
+          - V8.0.2 audit report: en/docs/releases/v8.0.2/AUDIT_REPORT.md
           - V8.0.1 audit report: en/docs/releases/v8.0.1/AUDIT_REPORT.md
           - V8.0.0 audit report: en/docs/releases/v8.0.0/AUDIT_REPORT.md
           - V7.18.1 audit report: en/docs/releases/v7.18.1/AUDIT_REPORT.md

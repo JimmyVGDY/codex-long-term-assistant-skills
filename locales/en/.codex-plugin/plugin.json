@@ -1,6 +1,6 @@
 {
   "name": "codex-cross-project-engineering-assistant",
-  "version": "8.0.1",
+  "version": "8.0.2",
   "description": "Cross-project engineering assistance for Codex Desktop with recoverable installation, scoped gate settings and model selection.",
   "author": {
     "name": "Project maintainers"

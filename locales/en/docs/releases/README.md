@@ -12,6 +12,7 @@ See [Release automation and artifact provenance](RELEASE_AUTOMATION.md) for vers
 
 | Version | Release notes | Audit | Validation | Real observation | Build metadata | Package validation |
 | --- | --- | --- | --- | --- | --- | --- |
+| 8.0.2 | [Notes](v8.0.2/RELEASE_NOTES.md) | [Audit](v8.0.2/AUDIT_REPORT.md) | [Validation](v8.0.2/VALIDATION_REPORT.md) | Version-specific evidence | — | — |
 | 8.0.1 | [Notes](v8.0.1/RELEASE_NOTES.md) | [Audit](v8.0.1/AUDIT_REPORT.md) | [Validation](v8.0.1/VALIDATION_REPORT.md) | Version-specific evidence | — | — |
 | 8.0.0 | [Notes](v8.0.0/RELEASE_NOTES.md) | [Audit](v8.0.0/AUDIT_REPORT.md) | [Validation](v8.0.0/VALIDATION_REPORT.md) | Version-specific evidence | — | — |
 | 7.18.1 | [Notes](v7.18.1/RELEASE_NOTES.md) | [Audit](v7.18.1/AUDIT_REPORT.md) | [Validation](v7.18.1/VALIDATION_REPORT.md) | Version-specific evidence | — | — |

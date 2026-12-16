@@ -4,7 +4,14 @@ Chinese full history: [`CHANGELOG.md`](https://jimmyvgdy.github.io/codex-long-te
 
 ## In development
 
+## V8.0.2
+
+- Keep parent tools available on Windows while a child is still running. Check a single marker without touching its timestamp and rotate competing entries under their existing lock.
+- Keep the original reservation until an authenticated terminal event. Repeated checks settle only once.
+
 ## V8.0.1
+
+[V8.0.1 Release](https://github.com/JimmyVGDY/codex-long-term-assistant-skills/releases/tag/v8.0.1) was published on 2026-12-16 05:13:04 UTC from [15be23096fca](https://github.com/JimmyVGDY/codex-long-term-assistant-skills/commit/15be23096fcada671ab214dd0245946b77417687).
 
 - Accept Markdown hard breaks in exact model trials and recognize a paired Desktop goal without replaying user authorization.
 - Recover a missing child link on parent activity. Require the original task, receipt, transcript and turn before settlement.

@@ -68,3 +68,7 @@ try the selected exact profile once
 The host may omit the built-in tuple declaration. A recent paired `list_agent_models` call and result in the bound native parent can inform a bounded attempt when the complete account inventory also lists the exact pair. Coverage stays partial. The listing grants neither user authority nor a higher budget. A missing or changed format preserves the conservative path. A model request does not prove backend identity.
 
 A parent tool or stop can recover a created child whose callback was lost. The local Desktop index provides candidate paths only. The assistant checks the original ledger, parent, role, repository, start time and single turn against the native transcript. If the index is unavailable or evidence is ambiguous, leave the reservation in flight and reconcile the same handle. A completed call without an explicit outcome retains `UNKNOWN`. Verify the returned work separately.
+
+## Parent tool availability in V8.0.2
+
+A running child keeps its reservation. Parent tools can continue on Windows while the hook checks the pending marker. The next checks rotate competing markers under lock and settle a verified completion once.

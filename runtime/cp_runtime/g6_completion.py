@@ -13,7 +13,7 @@ from pathlib import Path
 from .atomic_io import native_path
 from . import g6_budget_v1 as budget
 from .capability_store import bounded_read, safe_path
-from .common import RuntimeContractError, atomic_write_json, resolve_codex_home, verify_record
+from .common import RuntimeContractError, atomic_write_bytes, atomic_write_json, resolve_codex_home, verify_record
 from .event_v2 import OwnerTokenLock
 from .path_identity import same_path, path_aliases, path_is_within
 from .routing_contract import _constant, _object, exact, ref
@@ -144,11 +144,14 @@ def track_created(ledger: Path, session: str, call: str) -> None:
         return
 
 
-def _check_pending(path: Path, session: str, cwd: Path) -> None:
+def _check_pending(path: Path, session: str, cwd: Path, *, rotate: bool) -> None:
     from .g6_task_scope import read
     from .g6_reconciliation import recover_bound_terminals
 
-    value = json.loads(bounded_read(safe_path(path), 4096), object_pairs_hook=_object, parse_constant=_constant)
+    raw = bounded_read(safe_path(path), 4096)
+    value = json.loads(raw, object_pairs_hook=_object, parse_constant=_constant)
+    if not isinstance(value, dict):
+        return
     verify_record(value, "pending child")
     value.pop("integrity")
     exact(value, {"schema", "permit_id", "session_ref", "task_scope", "ledger_ref"}, "PENDING_CHILD_FIELDS")
@@ -169,6 +172,10 @@ def _check_pending(path: Path, session: str, cwd: Path) -> None:
         state = budget.read_budget(ledger)
     if pid in state["terminals"]:
         native_path(safe_path(path)).unlink(missing_ok=True)
+    elif rotate:
+        # 中文：Windows 下不支持禁止跟随链接的 utime。持锁原子替换已核验的原字节，轮转到队尾。
+        # English: Windows lacks no-follow utime. Rotate under lock by replacing the verified marker verbatim.
+        atomic_write_bytes(safe_path(path), raw)
 
 
 def reconcile_parent(session: str, cwd: Path) -> None:
@@ -188,9 +195,7 @@ def reconcile_parent(session: str, cwd: Path) -> None:
                 break
             try:
                 with OwnerTokenLock(safe_path(item), timeout=0.02):
-                    _check_pending(item, session, cwd)
-                    if native_path(item).is_file():
-                        os.utime(native_path(safe_path(item)), follow_symlinks=False)
+                    _check_pending(item, session, cwd, rotate=len(rows) > 1)
             except READ_ERRORS:
                 continue
     except READ_ERRORS:

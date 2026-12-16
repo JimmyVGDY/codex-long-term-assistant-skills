@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "package": "codex-cross-project-engineering-assistant",
-  "version": "8.0.1",
+  "version": "8.0.2",
   "payload_roots": [
     ".codex-plugin",
     "skills",
@@ -9,11 +9,11 @@
     "runtime"
   ],
   "file_count": 368,
-  "payload_digest": "c9446951d5313a91c787366e1d60f07364c9e7ab36241f77bbd97bc9964d02fc",
+  "payload_digest": "18f1a627c54bd532f0c297650ec6fdadc37e8b5fa87bde2b655d85dede4c7723",
   "files": [
     {
       "path": ".codex-plugin/plugin.json",
-      "sha256": "cc57eb5de73c6f21afc7ff1cc76fc9d9e2bd2c1ae9369d5abaaff325cacbb6e0",
+      "sha256": "7b9b3297be60cd77601fe7da5c520a010f6b756bb50ab54e0efc4d5e68ed4d41",
       "size": 836
     },
     {
@@ -1303,8 +1303,8 @@
     },
     {
       "path": "runtime/cp_runtime/g6_completion.py",
-      "sha256": "337be577a95936e1b1e43dd1f2f6e353884e6458b321b8db1d13acc08c307282",
-      "size": 9083
+      "sha256": "84d0e152c65fa2eb2483d5a99d740dee993df23d2cdb022b9e37618d8d67b2f1",
+      "size": 9376
     },
     {
       "path": "runtime/cp_runtime/g6_continuation.py",
