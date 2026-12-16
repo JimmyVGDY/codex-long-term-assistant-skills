@@ -4,7 +4,7 @@
 
 面向 Codex Desktop 的工程助手，支持日常开发、独立复审与长任务恢复。V8 增加版本化模型目录、项目体检和缺陷对照验证。[查看工程使用指南](docs/V8_ENGINEERING.md)。
 
-<!-- cp-fact:release.status.zh -->正式版 [V8.0.1](https://github.com/JimmyVGDY/codex-long-term-assistant-skills/releases/tag/v8.0.1) 已于 2026-12-16（UTC）公开发布。<!-- /cp-fact -->
+<!-- cp-fact:release.status.zh -->正式版 [V8.0.2](https://github.com/JimmyVGDY/codex-long-term-assistant-skills/releases/tag/v8.0.2) 已于 2026-12-16（UTC）公开发布。<!-- /cp-fact -->
 
 # Codex 跨项目长期技术助手
 
@@ -61,14 +61,14 @@ POSIX 将上述路径替换为 `./scripts/cp-assistant.sh`。四条路径的完�
 ## 下载
 
 <!-- cp-fact:release.downloads.zh -->
-以下为已公开的 **V8.0.1** 安装包，发布日期为 **2026-12-16（UTC）**。
+以下为已公开的 **V8.0.2** 安装包，发布日期为 **2026-12-16（UTC）**。
 
 | 发行包 | 适用界面 | 下载 |
 | --- | --- | --- |
-| `Codex-Skills-V8.0.1-zh-CN.zip` | 简体中文 | [下载中文安装包](https://github.com/JimmyVGDY/codex-long-term-assistant-skills/releases/download/v8.0.1/Codex-Skills-V8.0.1-zh-CN.zip) |
-| `Codex-Skills-V8.0.1-en.zip` | English | [Download English package](https://github.com/JimmyVGDY/codex-long-term-assistant-skills/releases/download/v8.0.1/Codex-Skills-V8.0.1-en.zip) |
+| `Codex-Skills-V8.0.2-zh-CN.zip` | 简体中文 | [下载中文安装包](https://github.com/JimmyVGDY/codex-long-term-assistant-skills/releases/download/v8.0.2/Codex-Skills-V8.0.2-zh-CN.zip) |
+| `Codex-Skills-V8.0.2-en.zip` | English | [Download English package](https://github.com/JimmyVGDY/codex-long-term-assistant-skills/releases/download/v8.0.2/Codex-Skills-V8.0.2-en.zip) |
 
-[Release](https://github.com/JimmyVGDY/codex-long-term-assistant-skills/releases/tag/v8.0.1) · [SHA256SUMS.txt](https://github.com/JimmyVGDY/codex-long-term-assistant-skills/releases/download/v8.0.1/SHA256SUMS.txt)
+[Release](https://github.com/JimmyVGDY/codex-long-term-assistant-skills/releases/tag/v8.0.2) · [SHA256SUMS.txt](https://github.com/JimmyVGDY/codex-long-term-assistant-skills/releases/download/v8.0.2/SHA256SUMS.txt)
 <!-- /cp-fact -->
 
 ## 两步开始
@@ -193,7 +193,7 @@ V8 匹配的 Desktop 增强安装对未指定策略的新任务使用 `desktop-c
 - [贡献指南](.github/CONTRIBUTING.md)：分支、提交、双语覆盖与验证方式。
 - [安全策略](.github/SECURITY.md)：漏洞报告边界与敏感信息处理。
 - [行为准则](.github/CODE_OF_CONDUCT.md)：公共协作的基本边界。
-- [版本记录](CHANGELOG.md) · <!-- cp-fact:release.notes.zh -->[V8.0.1 发行说明](docs/releases/v8.0.1/RELEASE_NOTES.md)<!-- /cp-fact -->
+- [版本记录](CHANGELOG.md) · <!-- cp-fact:release.notes.zh -->[V8.0.2 发行说明](docs/releases/v8.0.2/RELEASE_NOTES.md)<!-- /cp-fact -->
 
 ## 本地验证
 
@@ -211,7 +211,7 @@ python scripts\validate-package.py
 <!-- cp-fact:release.attestation.zh -->
 ```powershell
 $repository = ([uri]"https://github.com/JimmyVGDY/codex-long-term-assistant-skills").AbsolutePath.Trim("/")
-gh attestation verify Codex-Skills-V8.0.1-zh-CN.zip --repo $repository
+gh attestation verify Codex-Skills-V8.0.2-zh-CN.zip --repo $repository
 ```
 <!-- /cp-fact -->
 
@@ -229,4 +229,4 @@ Apache-2.0 许可，见 [LICENSE](LICENSE)。
 
 复用入口：[能力索引与可选门禁](docs/CAPABILITY_INDEX.md) · [复用验收规程](docs/COMPONENT_REUSE_ACCEPTANCE.md)。
 
-<!-- cp-fact:release.validation.zh -->[当前正式版验证与已知边界](docs/releases/v8.0.1/VALIDATION_REPORT.md)<!-- /cp-fact -->
+<!-- cp-fact:release.validation.zh -->[当前正式版验证与已知边界](docs/releases/v8.0.2/VALIDATION_REPORT.md)<!-- /cp-fact -->
