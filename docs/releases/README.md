@@ -12,6 +12,7 @@ English: [README.en.md](README.en.md)
 
 | 版本 | 发行说明 | 审计报告 | 验证报告 | 真实观察 | 构建信息 | 包验证 |
 | --- | --- | --- | --- | --- | --- | --- |
+| 8.0.1 | [说明](v8.0.1/RELEASE_NOTES.md) | [审计](v8.0.1/AUDIT_REPORT.md) | [验证](v8.0.1/VALIDATION_REPORT.md) | 见该版本验收记录 | — | — |
 | 8.0.0 | [说明](v8.0.0/RELEASE_NOTES.md) | [审计](v8.0.0/AUDIT_REPORT.md) | [验证](v8.0.0/VALIDATION_REPORT.md) | 见该版本验收记录 | — | — |
 | 7.18.1 | [说明](v7.18.1/RELEASE_NOTES.md) | [审计](v7.18.1/AUDIT_REPORT.md) | [验证](v7.18.1/VALIDATION_REPORT.md) | 见该版本验收记录 | — | — |
 | 7.18.0 | [说明](v7.18.0/RELEASE_NOTES.md) | [审计](v7.18.0/AUDIT_REPORT.md) | [验证](v7.18.0/VALIDATION_REPORT.md) | 见该版本验收记录 | — | — |

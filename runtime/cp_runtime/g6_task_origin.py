@@ -437,6 +437,43 @@ def _human(record: Mapping[str, Any]) -> tuple[str, str, str] | None:
     return payload["id"], meta["turn_id"], text
 
 
+def _native_goal(records, session):
+    """中文：仅接受同一父会话内相邻的用户目标、创建事件和新回合；不授予选型或执行权限。
+    English: Require a user goal, matching creation event and started turn in the same parent. No model or execution authority.
+    """
+    if len(records) != 3:
+        return None
+    try:
+        first, update, started = records
+        message, event, turn = [x["payload"] for x in records]
+        meta = message["internal_chat_message_metadata_passthrough"]
+        goal = event["goal"]
+        objective = goal["objective"]
+        if (first["type"] != "response_item" or message["role"] != "user" or message["type"] != "message"
+                or not isinstance(message["id"], str) or not message["id"]
+                or meta["content_item_kinds"] != ["user.goal"]
+                or meta["content_item_metadata"][0]["provenance"] != {"type": "harness", "hook": False}
+                or len(meta["content_item_metadata"]) != 1
+                or update["type"] != "event_msg" or event["type"] != "thread_goal_updated"
+                or event["threadId"] != session or goal["threadId"] != session or goal["status"] != "active"
+                or type(goal["createdAt"]) is not int or goal["createdAt"] != goal["updatedAt"]
+                or goal["tokensUsed"] != 0 or goal["timeUsedSeconds"] != 0
+                or not isinstance(objective, str) or not objective.strip() or len(objective) > 65536
+                or started["type"] != "event_msg" or turn["type"] != "task_started"
+                or not isinstance(turn["turn_id"], str) or not turn["turn_id"]):
+            return None
+        wrapper = ('<codex_internal_context source="user_goal">\nUser set the goal: "' + objective +
+                   '"\nUser set goal status: "active".\n</codex_internal_context>')
+        if message["content"] != [{"type": "input_text", "text": wrapper}]:
+            return None
+        times = [parse_iso(x["timestamp"]).timestamp() for x in records]
+        if not (times[0] <= times[1] <= times[2] <= times[0] + 10 and abs(times[1] - goal["createdAt"]) <= 2):
+            return None
+        return message["id"], turn["turn_id"], objective
+    except (KeyError, TypeError, AttributeError, ValueError, IndexError, OverflowError, OSError):
+        return None
+
+
 def _kind(text: str) -> str:
     if text.strip().startswith("<send_user_message_question_reply>"):
         return "control_reply"
@@ -492,12 +529,22 @@ def prepare(session: str, cwd: Path, *, before_byte: int | None = None) -> dict:
     context_lookups, contexts_missing = 0, 0
     if workspace_proof is not None:
         from .native_workspace import observe as observe_workspace
-    for line in raw.splitlines(keepends=True):
+    lines = raw.splitlines(keepends=True)
+    for index, line in enumerate(lines):
         here, offset = offset, offset + len(line)
         if not line.endswith(b"\n") or len(line) > MAX_RECORD:
             continue
         record = json.loads(line, object_pairs_hook=_object, parse_constant=_constant)
         human = _human(record)
+        origin_source, chunk = "native-parent-message", line
+        if human is None and record.get("type") == "response_item" and index + 2 < len(lines):
+            meta = record.get("payload", {}).get("internal_chat_message_metadata_passthrough")
+            if isinstance(meta, dict) and meta.get("content_item_kinds") == ["user.goal"]:
+                chunk = b"".join(lines[index:index + 3])
+                if len(chunk) <= MAX_RECORD and chunk.endswith(b"\n"):
+                    human = _native_goal([json.loads(row, object_pairs_hook=_object, parse_constant=_constant)
+                                          for row in lines[index:index + 3]], session)
+                    origin_source = "native-parent-goal"
         if human is None:
             continue
         message_id, turn, text = human
@@ -528,10 +575,10 @@ def prepare(session: str, cwd: Path, *, before_byte: int | None = None) -> dict:
         message_ref = ref([ref(session), message_id])
         origin_ref = "TO1-" + message_ref[7:39]
         value = {"schema_version": "g6-native-task-origin/1", "origin_ref": origin_ref,
-                 "source": "native-parent-message", "session_ref": ref(session),
+                 "source": origin_source, "session_ref": ref(session),
                  "repo_path": source["repo_path"], "identity": source["identity"], "message_ref": message_ref,
                  "turn_ref": ref(turn), "native_turn_id": turn, "text_ref": ref(text),
-                 "record_ref": "sha256:" + hashlib.sha256(line).hexdigest(), "start": here, "end": offset,
+                 "record_ref": "sha256:" + hashlib.sha256(chunk).hexdigest(), "start": here, "end": here + len(chunk),
                  "submitted_at": stamp, "kind": _kind(text),
                  **{key: source[key] for key in ("transcript_path", "transcript_path_ref",
                                                "transcript_file_ref", "header_ref")}}
@@ -601,8 +648,15 @@ def read_origin(session: str, cwd: Path, origin_ref: str) -> dict:
             fail("TASK_SOURCE_REPLACED")
     if "sha256:" + hashlib.sha256(raw).hexdigest() != value["record_ref"]:
         fail("TASK_ORIGIN_CHANGED")
-    record = json.loads(raw, object_pairs_hook=_object, parse_constant=_constant)
-    human = _human(record)
+    if value["source"] == "native-parent-goal":
+        records = [json.loads(row, object_pairs_hook=_object, parse_constant=_constant) for row in raw.splitlines()]
+        human = _native_goal(records, session)
+        record = records[0]
+    elif value["source"] == "native-parent-message":
+        record = json.loads(raw, object_pairs_hook=_object, parse_constant=_constant)
+        human = _human(record)
+    else:
+        fail("TASK_ORIGIN_NOT_HUMAN")
     if human is None:
         fail("TASK_ORIGIN_NOT_HUMAN")
     message_id, turn, text = human

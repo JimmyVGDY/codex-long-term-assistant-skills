@@ -212,7 +212,7 @@ def _recover_prepared_completion(path: Path, transcript: Path, header: dict, sta
             "evidence_source": "native-parent-and-completed-child-readback"}
 
 
-def _recover_child_creation(path: Path, transcript: Path) -> dict[str, Any]:
+def _recover_child_creation(path: Path, transcript: Path, *, reserved_only: str | None = None) -> dict[str, Any]:
     # 中文：显式来源只定位候选；真实原生头、原预占与项目归属共同证明创建。
     # English: An explicit path only locates a candidate; its native header, reservation and project ownership prove creation.
     from .capability_store import safe_path
@@ -243,6 +243,9 @@ def _recover_child_creation(path: Path, transcript: Path) -> dict[str, Any]:
     matches = [pid for pid in state["reservations"]
                if "/root/" + state["permits"][pid]["task_name"] == task
                and state["permits"][pid]["agent_type"] == event["agent_type"]]
+    if reserved_only is not None and (matches != [reserved_only] or
+            state["receipts"].get(reserved_only, {}).get("agent_ref") != ref(task)):
+        raise ValueError("G6_NATIVE_CREATION_UNVERIFIED")
     if not matches:
         return _recover_prepared_completion(path, transcript, header, state)
     if len(matches) != 1 or parse_iso(header["timestamp"]) < parse_iso(state["reservations"][matches[0]]["reserved_at"]):
@@ -256,8 +259,8 @@ def _recover_child_creation(path: Path, transcript: Path) -> dict[str, Any]:
             "evidence_source": "native-child-header-readback"}
 
 
-def recover_bound_terminals(path: Path, *, limit: int = 2,
-                            child_transcripts: list[Path] | None = None) -> dict[str, Any]:
+def recover_bound_terminals(path: Path, *, limit: int = 2, parent_session: str | None = None,
+                            target_permit: str | None = None, child_transcripts: list[Path] | None = None) -> dict[str, Any]:
     """中文：原生Stop丢失时读取已绑定子任务的真实结束事件，不伪造Hook或业务PASS。
     English: Recover real terminal events of bound children when Stop is missing, without inventing a Hook or business PASS.
     """
@@ -287,10 +290,15 @@ def recover_bound_terminals(path: Path, *, limit: int = 2,
         if row["disposition"] == "created" and pid not in state["terminals"]:
             active_groups.setdefault(row["agent_ref"], []).append(pid)
     active = {key: ids[0] for key, ids in active_groups.items() if len(ids) == 1}
+    if target_permit is not None:
+        active = {key: pid for key, pid in active.items() if pid == target_permit}
     if not active:
         return {"status": "READBACK_PERFORMED" if recovered_receipts["items"] else
                 "WAIT_RECONCILE" if active_groups or creation_errors else "NO_PENDING",
                 "creations": creations, **recovered_receipts}
+    if parent_session and state["root"]["host_session_ref"] == ref(parent_session):
+        from .g6_completion import link_pending
+        link_pending(path, state, parent_session, active, limit)
     directory = safe_path(path.with_name(path.name + ".agents"))
     if not directory.is_dir():
         return {"status": "WAIT_RECONCILE", "items": [], "errors": []}

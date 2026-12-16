@@ -260,7 +260,88 @@ def _session_tools(cwd: Path, session: str):
         return None
 
 
-def project(catalog, provider, provider_complete, native, accepted, *, latency=None):
+def _observed_pairs(text):
+    """中文：只解码完整内置列表中的逐型号强度。 English: Decode per-model efforts only from a complete built-in list."""
+    if not isinstance(text, str) or not 0 < len(text) <= 32768:
+        return None
+    lines = text.splitlines()
+    if not 2 <= len(lines) <= 65 or lines[0] != "Available model overrides (optional; inherited parent model is preferred):":
+        return None
+    result, seen = set(), set()
+    for line in lines[1:]:
+        match = re.fullmatch(r"- \x60([a-zA-Z0-9._-]{1,96})\x60: [^\x60\r\n]{1,480} Reasoning efforts: ([a-z, ()]{1,180})\.", line)
+        if not match or match[1] in seen:
+            return None
+        seen.add(match[1])
+        efforts = match[2].split(", ")
+        if sum(e.endswith(" (default)") for e in efforts) != 1:
+            return None
+        names = [name.removesuffix(" (default)") for name in efforts]
+        if len(set(names)) != len(names) or not set(names) <= {"low", "medium", "high", "xhigh", "max", "ultra", "persistent"}:
+            return None
+        result.update((match[1], name) for name in names if name in catalogs.EFFORTS)
+    return result
+
+
+def _native_list_hint(cwd, session, now):
+    """中文：只读已绑定父会话的内置调用和同回合回执，不接受消息或调用方提供的清单。
+    English: A paired native list call in the bound parent can inform a bounded attempt, never authorize actions.
+    """
+    from .g6_task_origin import _read_binding, _binding_header
+    from .native_transcript import complete_window
+    from .routing_contract import _object, _constant
+    try:
+        anchor = _read_binding(session, cwd, locator=True)
+        header, binding = _binding_header(anchor, session, cwd)
+        if (ref(header) != anchor["header_ref"] or any(anchor[k] != v for k, v in binding.items())
+                or any(k in header["payload"] for k in ("builtin_tools", "dynamic_tools", "dynamicTools"))):
+            return None
+        path = Path(anchor["transcript_path"])
+        raw, _ = complete_window(path, maximum=524288)
+        call, response, current_turn = None, None, None
+        used_ids = set()
+        for line in raw.splitlines():
+            if len(line) > 131072:
+                continue
+            record = json.loads(line, object_pairs_hook=_object, parse_constant=_constant)
+            payload = record.get("payload")
+            if not isinstance(payload, dict):
+                continue
+            kind = payload.get("type")
+            if record.get("type") == "event_msg" and kind == "task_started":
+                current_turn = payload.get("turn_id")
+                call, response = None, None
+            if record.get("type") != "response_item":
+                continue
+            if kind == "function_call" and payload.get("name") == "list_agent_models":
+                call, response = None, None
+                ident = payload.get("call_id")
+                turn = payload.get("internal_chat_message_metadata_passthrough", {}).get("turn_id")
+                if (not isinstance(ident, str) or not re.fullmatch(r"call_[a-zA-Z0-9_-]{1,160}", ident)
+                        or not isinstance(turn, str) or not turn or current_turn and turn != current_turn
+                        or ident in used_ids or payload.get("namespace") is not None or payload.get("arguments") != "{}"
+                        or payload.get("status") != "completed" or not _fresh(record["timestamp"], now)):
+                    continue
+                used_ids.add(ident)
+                call = (ident, turn, record["timestamp"])
+            if kind == "function_call_output" and call and call[0] == payload.get("call_id"):
+                if (response is not None or payload.get("internal_chat_message_metadata_passthrough", {}).get("turn_id") != call[1]
+                        or not _fresh(record["timestamp"], now) or parse_iso(record["timestamp"]) < parse_iso(call[2])):
+                    return None
+                pairs = _observed_pairs(payload.get("output"))
+                if pairs is not None:
+                    response = (pairs, ref([anchor["header_ref"], call, ref(record)]))
+        if response is None:
+            return None
+        last, latest = _binding_header(anchor, session, cwd)
+        if ref(last) != anchor["header_ref"] or latest != binding:
+            return None
+        return response
+    except (OSError, ValueError, RuntimeError, TypeError, KeyError, AttributeError, RecursionError):
+        return None
+
+
+def project(catalog, provider, provider_complete, native, accepted, *, latency=None, observed=None):
     """中文：保留各完整来源的明确排除。 English: Missing sources cannot erase known exclusions."""
     from .g6_flexible_policy import bounded_profile
 
@@ -274,11 +355,15 @@ def project(catalog, provider, provider_complete, native, accepted, *, latency=N
             and pair not in provider
             or native is not None
             and pair not in native
+            or native is None and observed is not None and pair not in observed
         ):
             continue
         provider_positive = provider is not None and pair in provider
         native_positive = native is not None and pair in native or pair in accepted
-        if bounded_profile(ident, catalog) or provider_positive and native_positive:
+        bounded_observation = (native is None and provider_complete and provider_positive
+                               and observed is not None and pair in observed
+                               and catalog.algorithm == "role-cost-v3" and row["stage"] == "approved")
+        if bounded_profile(ident, catalog) or provider_positive and native_positive or bounded_observation:
             eligible.append(ident)
     coverage = (
         "COMPLETE"
@@ -351,7 +436,12 @@ def observe(
             )
         except (OSError, RuntimeError, ValueError, KeyError, TypeError):
             pass
-    result = project(catalog, provider, complete, native, accepted, latency=timing)
+    hint = (_native_list_hint(cwd, session, now) if native is None and complete
+            and catalog.algorithm == "role-cost-v3" else None)
+    observed = hint[0] if hint else None
+    if hint:
+        witness = ref([witness, hint[1]])
+    result = project(catalog, provider, complete, native, accepted, latency=timing, observed=observed)
     # 中文：用户明确选择的试点只授权一次尝试，不能充当宿主能力证明。
     # English: An explicit, native-turn-bound pilot can test one named tuple. It is not a declaration of tool support.
     if intent and intent.get("pilot_once") and intent.get("choice"):
@@ -364,6 +454,7 @@ def observe(
             and provider is not None
             and pair in provider
             and (native is None or pair in native)
+            and (observed is None or pair in observed)
             and requested not in result["available_profiles"]
         ):
             result["available_profiles"] = sorted([*result["available_profiles"], requested])

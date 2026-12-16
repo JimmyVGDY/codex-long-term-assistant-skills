@@ -61,3 +61,5 @@ cp-assistant routing-policy rollback-check --repo-path <repo> --target-manifest 
 支持 native 的直接分类行 `task_kind=mechanical`、`task_kind=lookup`、`task_kind=cross_domain_adjudication` 等。单独的“定位符号 名称”按直接定位处理。指定型号可写 `model=gpt-6.2-sol reasoning_effort=medium`。未知明确选型会返回具体原因。在已选择试点的项目中，可另加独立一行“试用所选精确档位一次”，明确受原生回合、项目和根预算约束的一次试选。该组合必须出现在当前可用来源中，并尊重宿主的明确排除。一次许可不代表支持已验证。实际创建回执与账户目录分别提供证据。
 
 同项目使用 `routing-policy compare --repo-path <repo> --policy-id desktop-catalog-v3` 离线对照，可用 --ledger 限定实际根。需要纳入质量判定时，通过 --project-profile 和重复的 --evidence 提供项目证据台账中已登记的父协调者 validation 记录，subject 为 routing-quality/1，source 为 parent-coordinator。引用绑定 permit、terminal、policy、root、repository、initial_baseline 及对应角色的指标。复审记录 findings、accepted、false_positive，执行记录 accepted、rework，定位记录 hit。--save-timing 仅保存同策略、同角色和任务类别下有足够独立根的耗时，用于同价打平。实际 credits 缺计量时保持未知，学习报告不会自动改权重。
+
+两行精确试用指令允许一个 Markdown 硬换行。使用已安装的选择器和原生回合 ID，不模拟用户提交。重试前先由已绑定的父会话核对晚到终态。宿主未提供结果时单独验证任务产物。
