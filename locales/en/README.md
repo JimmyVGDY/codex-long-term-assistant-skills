@@ -4,7 +4,7 @@
 
 Codex Desktop engineering skills for everyday coding, review and long-running work. V8 adds a versioned model catalog, project inspection and paired regression checks. [Read the engineering guide](docs/V8_ENGINEERING.md).
 
-<!-- cp-fact:release.status.en -->Stable release [V8.0.1](https://github.com/JimmyVGDY/codex-long-term-assistant-skills/releases/tag/v8.0.1) was published on 2026-12-16 (UTC).<!-- /cp-fact -->
+<!-- cp-fact:release.status.en -->Stable release [V8.0.2](https://github.com/JimmyVGDY/codex-long-term-assistant-skills/releases/tag/v8.0.2) was published on 2026-12-16 (UTC).<!-- /cp-fact -->
 
 # Codex Cross-Project Engineering Assistant
 
@@ -87,14 +87,14 @@ The development source includes `gate-settings` and `routing-policy` for scoped 
 ## Downloads
 
 <!-- cp-fact:release.downloads.en -->
-Download the public **V8.0.1** packages, published on **2026-12-16 (UTC)**.
+Download the public **V8.0.2** packages, published on **2026-12-16 (UTC)**.
 
 | Package | Interface | Download |
 | --- | --- | --- |
-| `Codex-Skills-V8.0.1-zh-CN.zip` | Chinese | [Download zh-CN package](https://github.com/JimmyVGDY/codex-long-term-assistant-skills/releases/download/v8.0.1/Codex-Skills-V8.0.1-zh-CN.zip) |
-| `Codex-Skills-V8.0.1-en.zip` | English | [Download English package](https://github.com/JimmyVGDY/codex-long-term-assistant-skills/releases/download/v8.0.1/Codex-Skills-V8.0.1-en.zip) |
+| `Codex-Skills-V8.0.2-zh-CN.zip` | Chinese | [Download zh-CN package](https://github.com/JimmyVGDY/codex-long-term-assistant-skills/releases/download/v8.0.2/Codex-Skills-V8.0.2-zh-CN.zip) |
+| `Codex-Skills-V8.0.2-en.zip` | English | [Download English package](https://github.com/JimmyVGDY/codex-long-term-assistant-skills/releases/download/v8.0.2/Codex-Skills-V8.0.2-en.zip) |
 
-[Release](https://github.com/JimmyVGDY/codex-long-term-assistant-skills/releases/tag/v8.0.1) · [SHA256SUMS.txt](https://github.com/JimmyVGDY/codex-long-term-assistant-skills/releases/download/v8.0.1/SHA256SUMS.txt)
+[Release](https://github.com/JimmyVGDY/codex-long-term-assistant-skills/releases/tag/v8.0.2) · [SHA256SUMS.txt](https://github.com/JimmyVGDY/codex-long-term-assistant-skills/releases/download/v8.0.2/SHA256SUMS.txt)
 <!-- /cp-fact -->
 
 ## Core capabilities
@@ -198,7 +198,7 @@ Requested parameters do not attest to the underlying host model, which this pack
 - [Contributing guide](.github/CONTRIBUTING.md): branches, commits, bilingual coverage, and validation.
 - [Security policy](.github/SECURITY.md): vulnerability reporting and sensitive-information handling.
 - [Code of conduct](.github/CODE_OF_CONDUCT.md): baseline boundaries for public collaboration.
-- [Changelog](CHANGELOG.md) · <!-- cp-fact:release.notes.en -->[V8.0.1 release notes](docs/releases/v8.0.1/RELEASE_NOTES.md)<!-- /cp-fact -->
+- [Changelog](CHANGELOG.md) · <!-- cp-fact:release.notes.en -->[V8.0.2 release notes](docs/releases/v8.0.2/RELEASE_NOTES.md)<!-- /cp-fact -->
 
 ## Local validation
 
@@ -216,7 +216,7 @@ The `Release Candidate and Provenance` workflow validates version tags, checks t
 <!-- cp-fact:release.attestation.en -->
 ```powershell
 $repository = ([uri]"https://github.com/JimmyVGDY/codex-long-term-assistant-skills").AbsolutePath.Trim("/")
-gh attestation verify Codex-Skills-V8.0.1-en.zip --repo $repository
+gh attestation verify Codex-Skills-V8.0.2-en.zip --repo $repository
 ```
 <!-- /cp-fact -->
 
@@ -234,4 +234,4 @@ Licensed under Apache-2.0. See [LICENSE](LICENSE).
 
 Reuse guidance: [Capability index](docs/CAPABILITY_INDEX.md) · [Acceptance protocol](docs/COMPONENT_REUSE_ACCEPTANCE.md).
 
-<!-- cp-fact:release.validation.en -->[Published-release validation and known limits](docs/releases/v8.0.1/VALIDATION_REPORT.md)<!-- /cp-fact -->
+<!-- cp-fact:release.validation.en -->[Published-release validation and known limits](docs/releases/v8.0.2/VALIDATION_REPORT.md)<!-- /cp-fact -->
