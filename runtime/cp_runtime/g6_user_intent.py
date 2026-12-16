@@ -5,6 +5,7 @@ English: Direct user choices and task categories, bound to their native turn. No
 import re
 from pathlib import Path
 
+from .atomic_io import native_path
 from . import g6_catalog
 from .capability_gate import _read, _write
 from .capability_store import safe_path
@@ -35,10 +36,20 @@ SYMBOL = re.compile(
 )
 
 
+TRIAL_LINES = {"试用所选精确档位一次", "try the selected exact profile once"}
+
+
 def parse(prompt):
     if not isinstance(prompt, str) or len(prompt.encode("utf-8")) > 65536 or NEGATION.search(prompt):
         return None
     lines = prompt.strip().splitlines()
+    # 中文：仅在两行精确试选中识别 Markdown 硬换行，不改写原消息或其他指令。
+    # English: Decode a Markdown hard break only in the two-line exact trial, never in arbitrary directives.
+    if (len(lines) == 2 and lines[0].endswith("\\") and lines[1].strip() in TRIAL_LINES
+            and re.fullmatch(r"[^\r\n]+\\\r?\n[^\r\n]+", prompt.strip())):
+        first = lines[0][:-1].rstrip()
+        if FIELDS.fullmatch(first) or MODEL.fullmatch(first):
+            lines[0] = first
     if not lines:
         return None
     choice, kind, probe = None, None, False
@@ -58,7 +69,7 @@ def parse(prompt):
                 return None
         elif index == 0 and len(lines) == 1 and SYMBOL.fullmatch(line):
             kind = "lookup"
-        elif line in {"试用所选精确档位一次", "try the selected exact profile once"}:
+        elif line in TRIAL_LINES:
             if index > 2 or probe:
                 return None
             probe = True
@@ -112,7 +123,7 @@ def observe(event):
         "intent": requested,
     }
     with OwnerTokenLock(path, timeout=2):
-        if path.exists():
+        if native_path(path).exists():
             old = _read(path, 16384)
             old.pop("integrity")
             if old != value:
@@ -125,7 +136,7 @@ def read(session, turn, cwd, task_id=None):
     if not turn:
         return None
     path = _path(session, turn)
-    if not path.exists():
+    if not native_path(path).exists():
         return None
     value = _read(path, 16384)
     if (

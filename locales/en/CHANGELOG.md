@@ -4,6 +4,12 @@ Chinese full history: [`CHANGELOG.md`](https://jimmyvgdy.github.io/codex-long-te
 
 ## In development
 
+## V8.0.1
+
+- Accept Markdown hard breaks in exact model trials and recognize a paired Desktop goal without replaying user authorization.
+- Recover a missing child link on parent activity. Require the original task, receipt, transcript and turn before settlement.
+- Match recent built-in model listings to the account inventory while preserving explicit exclusions and effort limits.
+
 ## V8.0.0
 
 [V8.0.0](https://github.com/JimmyVGDY/codex-long-term-assistant-skills/releases/tag/v8.0.0) was published on 2026-12-15 18:04:56 UTC. The tag points to [8dffcc5443d9](https://github.com/JimmyVGDY/codex-long-term-assistant-skills/commit/8dffcc5443d91b19116682e8ab34f9070a341c28).

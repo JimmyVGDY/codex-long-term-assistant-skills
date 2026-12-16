@@ -19,7 +19,7 @@ RUNTIME_FILES = (
     "g6_continuation.py", "g6_flexible_policy.py", "g6_hook_v1.py", "g6_retry_v1.py",
     "g6_review_controller.py", "g6_review_receipt_v1.py", "g6_review_requests.py", "g6_runtime_support.py",
     "g6_task_origin.py", "g6_task_scope.py", "g6_task_scope_cli.py", "g6_journal_capacity.py",
-    "g6_default_activation.py", "g6_handoff_v1.py", "g6_reconciliation.py",
+    "g6_default_activation.py", "g6_handoff_v1.py", "g6_reconciliation.py", "g6_completion.py", "g6_agent_identity.py",
     "native_transcript.py", "native_workspace.py", "routing_hook_v5.py",
     "capability_store.py", "path_identity.py",
     "g6_catalog.py", "g6_journal_versions.py", "g6_route_settings.py", "g6_capability_source.py",

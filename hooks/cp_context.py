@@ -43,6 +43,9 @@ def main():
                     record_locator_failure(native, failure)
                 except (OSError, ValueError, RuntimeError):
                     pass
+            if isinstance(native.get("session_id"), str) and isinstance(native.get("cwd"), str) and native["cwd"]:
+                from cp_runtime.g6_completion import reconcile_parent
+                reconcile_parent(native["session_id"], Path(native["cwd"]))
         # 中文：本入口只约束子任务；主任务写入和派发由各自门禁核验。
         # English: This entrypoint guards children only. Parent writes and
         # dispatches retain their dedicated guards and host permissions.

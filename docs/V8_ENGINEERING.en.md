@@ -55,3 +55,16 @@ Use `knowledge-candidate --card <card.json>` with a promoted project projection,
 ~~~
 
 Import matched observations into `scripts/ux-benchmark.py`. Compare first response, skill count, repeated reads, retries, repeat confirmations, tool use and repairs. Missing values stay unknown. Process exit alone cannot prove business results.
+
+## Exact trials and automatic settlement in V8.0.1
+
+Send these two lines in one message. A single trailing backslash before the line break is accepted as a Markdown hard break. Quoted requests, duplicates, conflicting choices and negations cannot substitute for the original instruction.
+
+~~~text
+model=gpt-6.3-astra reasoning_effort=medium
+try the selected exact profile once
+~~~
+
+The host may omit the built-in tuple declaration. A recent paired `list_agent_models` call and result in the bound native parent can inform a bounded attempt when the complete account inventory also lists the exact pair. Coverage stays partial. The listing grants neither user authority nor a higher budget. A missing or changed format preserves the conservative path. A model request does not prove backend identity.
+
+A parent tool or stop can recover a created child whose callback was lost. The local Desktop index provides candidate paths only. The assistant checks the original ledger, parent, role, repository, start time and single turn against the native transcript. If the index is unavailable or evidence is ambiguous, leave the reservation in flight and reconcile the same handle. A completed call without an explicit outcome retains `UNKNOWN`. Verify the returned work separately.

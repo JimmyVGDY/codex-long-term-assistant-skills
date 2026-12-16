@@ -475,6 +475,7 @@ def _terminal(path: Path, data: Mapping[str, Any], *, reconciling: bool = False,
     if not raw:
         return pending()
     terminal_kind = None
+    reported_outcome = "UNKNOWN"
     final_refs = []
     review_lines = []
     expected_turn = data.get("turn_id")
@@ -493,7 +494,7 @@ def _terminal(path: Path, data: Mapping[str, Any], *, reconciling: bool = False,
             if (isinstance(payload, dict) and (event.get("type") == "turn_context"
                     or event.get("type") == "event_msg" and payload.get("type") == "task_started")):
                 current_turn = payload.get("turn_id")
-                final_refs, terminal_kind = [], None
+                final_refs, terminal_kind, reported_outcome = [], None, "UNKNOWN"
                 review_lines = []
                 foreign_turn_seen = bool(expected_turn and current_turn and expected_turn != current_turn)
             if event.get("type") == "event_msg" and isinstance(payload, dict):
@@ -502,7 +503,12 @@ def _terminal(path: Path, data: Mapping[str, Any], *, reconciling: bool = False,
                     if expected_turn and event_turn and event_turn != expected_turn:
                         foreign_turn_seen = True
                     elif expected_turn and event_turn == expected_turn:
-                        terminal_kind = payload["type"]
+                        explicit = payload.get("terminal_outcome", "UNKNOWN")
+                        if not isinstance(explicit, str) or explicit not in budget.OUTCOMES:
+                            explicit = "UNKNOWN"
+                        if terminal_kind and (terminal_kind, reported_outcome) != (payload["type"], explicit):
+                            return pending()
+                        terminal_kind, reported_outcome = payload["type"], explicit
             if (event.get("type") == "response_item" and isinstance(payload, dict)
                     and payload.get("type") == "message" and payload.get("role") == "assistant"
                     and payload.get("phase") in {"final", "final_answer"}):
@@ -524,7 +530,7 @@ def _terminal(path: Path, data: Mapping[str, Any], *, reconciling: bool = False,
         if len(final_refs) != 1 or foreign_turn_seen:
             return pending()
         terminal_kind = "native_stop_with_final_answer"
-    host_outcome = "UNKNOWN" if native_readback else str(data.get("terminal_outcome") or "UNKNOWN").upper()
+    host_outcome = reported_outcome if native_readback else str(data.get("terminal_outcome") or reported_outcome).upper()
     outcome = "CANCELLED" if terminal_kind == "turn_aborted" else (
         "UNKNOWN" if terminal_kind == "native_stop_with_final_answer" else
         host_outcome if host_outcome in budget.OUTCOMES else "UNKNOWN")
@@ -633,10 +639,10 @@ def handle(data: dict[str, Any], hook_name: str) -> tuple[bool, dict[str, Any] |
             # English: Reconciliation failure does not gate the parent task;
             # dispatch still independently verifies the real budget journal.
             pass
-        if hook_name == "PreToolUse":
+        if hook_name in {"PreToolUse", "Stop"}:
             from .g6_reconciliation import recover_bound_terminals
             try:
-                recover_bound_terminals(path, limit=1)
+                recover_bound_terminals(path, limit=2, parent_session=session)
             except (OSError, ValueError, TimeoutError, RuntimeContractError, KeyError, TypeError):
                 pass
     if hook_name == "PreToolUse" and tool in {
@@ -685,7 +691,10 @@ def handle(data: dict[str, Any], hook_name: str) -> tuple[bool, dict[str, Any] |
             code = str(exc) if re.fullmatch(r"[A-Z0-9_]{1,96}", str(exc)) else "G6_DISPATCH_STATE_UNAVAILABLE"
             return True, _deny(code, next_action="reconcile_current_dispatch_state")
     if hook_name == "PostToolUse" and delegated and not data.get("agent_id"):
-        return True, _posttool(path, data, data.get("tool_input") or {})
+        response = _posttool(path, data, data.get("tool_input") or {})
+        from .g6_completion import track_created
+        track_created(path, session, data.get("tool_use_id"))
+        return True, response
     if hook_name == "PostToolUse" and tool in {"followup_task", "send_input", "resume_agent"}:
         from .g6_continuation import posttool as continue_receipt
         return True, continue_receipt(path, data)

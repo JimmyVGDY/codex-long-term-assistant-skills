@@ -4,6 +4,12 @@ English current-release summary: [CHANGELOG.en.md](CHANGELOG.en.md)
 
 ## 开发中
 
+## V8.0.1
+
+- 修复精确选型试用的 Markdown 硬换行解析，识别经宿主事件印证的用户目标。
+- 子任务关联缺失时，父会话自动根据原有任务、回执、转录和回合核对结束状态，避免重复结算。
+- 结合近期内置型号清单与账户能力识别精确组合，保留宿主明确排除与自动强度限制。
+
 ## V8.0.0
 
 [V8.0.0 正式版](https://github.com/JimmyVGDY/codex-long-term-assistant-skills/releases/tag/v8.0.0)已于 2026-12-15 18:04:56 UTC 公开，标签指向 [8dffcc5443d9](https://github.com/JimmyVGDY/codex-long-term-assistant-skills/commit/8dffcc5443d91b19116682e8ab34f9070a341c28)。

@@ -53,3 +53,5 @@ Stop 从既有账本生成单根观察：按批准档位和角色统计尝试、
 来源缺失时先读取 `task-scope-origins` 的结构化诊断。真实父工具 Hook 会登记宿主定位，origins 可从该定位自动恢复；显式 `task-scope-recover-source --session-id <native-session> --repo-path <repo>` 也必须有宿主定位。调用方文件不能建立来源资格，不要求用户重复口令。有 `next_before_byte` 时以 `--before-byte` 有界回读。身份或完整性失败不覆盖旧记录；缺 Hook 时修复安装与信任，普通工具调用即可触发定位。来源定位不冒充预算强制生效。
 
 项目启用目录试点后，通过 `routing-policy show` 读回新任务默认。已有根以自身摘要为准。带用户直接分类或精确试选的预览使用当前原生 `--turn-id`。缺可信子代理组合时保留有界默认。完整操作见[模型选择与预算](../../../docs/MODEL_ROUTING_AND_COST_POLICY.md)。
+
+两行精确试用指令允许一个 Markdown 硬换行。使用已安装的选择器和原生回合 ID，不模拟用户提交。重试前先由已绑定的父会话核对晚到终态。宿主未提供结果时单独验证任务产物。

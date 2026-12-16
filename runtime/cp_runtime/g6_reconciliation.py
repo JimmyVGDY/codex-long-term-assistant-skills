@@ -12,6 +12,7 @@ from itertools import islice
 from pathlib import Path
 from typing import Any, Callable
 
+from .atomic_io import native_path
 from . import g6_budget_v1 as budget
 from .common import RuntimeContractError, atomic_write_json, utc_now, parse_iso, verify_record
 from .capability_store import bounded_read
@@ -54,9 +55,9 @@ def enqueue_stop(path: Path, data: dict[str, Any], permit_id: str) -> None:
     if state["receipts"][permit_id]["agent_ref"] != ref(_child_task_path(event)):
         raise ValueError("G6_RECONCILIATION_CHILD")
     target = _directory(path) / (ref([permit_id, event.get("turn_id")])[7:] + ".json")
-    target.parent.mkdir(parents=True, exist_ok=True)
+    native_path(target.parent).mkdir(parents=True, exist_ok=True)
     with OwnerTokenLock(target, timeout=2):
-        if target.exists():
+        if native_path(target).exists():
             old = _read_job(target)
             if old["permit_id"] != permit_id or old["event"] != event:
                 raise ValueError("G6_RECONCILIATION_EVENT_CHANGED")
@@ -121,9 +122,9 @@ def drain(path: Path, callback: Callable[[Path, dict[str, Any]], Any], *, limit:
         raise ValueError("G6_RECONCILIATION_LIMIT")
     rows, errors = [], []
     directory = _directory(path)
-    if not directory.exists():
+    if not native_path(directory).exists():
         return {"status": "NO_PENDING", "items": rows}
-    files = sorted(islice(directory.glob("*.json"), 65))
+    files = sorted(directory / p.name for p in islice(native_path(directory).glob("*.json"), 65))
     if len(files) > 64:
         return {"status": "WAIT_RECONCILE", "reason_code": "G6_RECONCILIATION_BOUND", "items": rows}
     deadline = time.monotonic() + 0.25
@@ -212,7 +213,7 @@ def _recover_prepared_completion(path: Path, transcript: Path, header: dict, sta
             "evidence_source": "native-parent-and-completed-child-readback"}
 
 
-def _recover_child_creation(path: Path, transcript: Path) -> dict[str, Any]:
+def _recover_child_creation(path: Path, transcript: Path, *, reserved_only: str | None = None) -> dict[str, Any]:
     # 中文：显式来源只定位候选；真实原生头、原预占与项目归属共同证明创建。
     # English: An explicit path only locates a candidate; its native header, reservation and project ownership prove creation.
     from .capability_store import safe_path
@@ -243,6 +244,9 @@ def _recover_child_creation(path: Path, transcript: Path) -> dict[str, Any]:
     matches = [pid for pid in state["reservations"]
                if "/root/" + state["permits"][pid]["task_name"] == task
                and state["permits"][pid]["agent_type"] == event["agent_type"]]
+    if reserved_only is not None and (matches != [reserved_only] or
+            state["receipts"].get(reserved_only, {}).get("agent_ref") != ref(task)):
+        raise ValueError("G6_NATIVE_CREATION_UNVERIFIED")
     if not matches:
         return _recover_prepared_completion(path, transcript, header, state)
     if len(matches) != 1 or parse_iso(header["timestamp"]) < parse_iso(state["reservations"][matches[0]]["reserved_at"]):
@@ -256,8 +260,8 @@ def _recover_child_creation(path: Path, transcript: Path) -> dict[str, Any]:
             "evidence_source": "native-child-header-readback"}
 
 
-def recover_bound_terminals(path: Path, *, limit: int = 2,
-                            child_transcripts: list[Path] | None = None) -> dict[str, Any]:
+def recover_bound_terminals(path: Path, *, limit: int = 2, parent_session: str | None = None,
+                            target_permit: str | None = None, child_transcripts: list[Path] | None = None) -> dict[str, Any]:
     """中文：原生Stop丢失时读取已绑定子任务的真实结束事件，不伪造Hook或业务PASS。
     English: Recover real terminal events of bound children when Stop is missing, without inventing a Hook or business PASS.
     """
@@ -287,14 +291,19 @@ def recover_bound_terminals(path: Path, *, limit: int = 2,
         if row["disposition"] == "created" and pid not in state["terminals"]:
             active_groups.setdefault(row["agent_ref"], []).append(pid)
     active = {key: ids[0] for key, ids in active_groups.items() if len(ids) == 1}
+    if target_permit is not None:
+        active = {key: pid for key, pid in active.items() if pid == target_permit}
     if not active:
         return {"status": "READBACK_PERFORMED" if recovered_receipts["items"] else
                 "WAIT_RECONCILE" if active_groups or creation_errors else "NO_PENDING",
                 "creations": creations, **recovered_receipts}
+    if parent_session and state["root"]["host_session_ref"] == ref(parent_session):
+        from .g6_completion import link_pending
+        link_pending(path, state, parent_session, active, limit)
     directory = safe_path(path.with_name(path.name + ".agents"))
-    if not directory.is_dir():
+    if not native_path(directory).is_dir():
         return {"status": "WAIT_RECONCILE", "items": [], "errors": []}
-    files = list(islice(directory.glob("*.json"), 513))
+    files = [directory / p.name for p in islice(native_path(directory).glob("*.json"), 513)]
     if len(files) > 512:
         return {"status": "WAIT_RECONCILE", "reason_code": "NATIVE_LINK_SCAN_BOUND", "items": [], "errors": []}
     rows, errors = recovered_receipts["items"], recovered_receipts["errors"]
