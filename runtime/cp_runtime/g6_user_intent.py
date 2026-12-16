@@ -5,6 +5,7 @@ English: Direct user choices and task categories, bound to their native turn. No
 import re
 from pathlib import Path
 
+from .atomic_io import native_path
 from . import g6_catalog
 from .capability_gate import _read, _write
 from .capability_store import safe_path
@@ -122,7 +123,7 @@ def observe(event):
         "intent": requested,
     }
     with OwnerTokenLock(path, timeout=2):
-        if path.exists():
+        if native_path(path).exists():
             old = _read(path, 16384)
             old.pop("integrity")
             if old != value:
@@ -135,7 +136,7 @@ def read(session, turn, cwd, task_id=None):
     if not turn:
         return None
     path = _path(session, turn)
-    if not path.exists():
+    if not native_path(path).exists():
         return None
     value = _read(path, 16384)
     if (

@@ -10,6 +10,7 @@ import time
 from itertools import islice
 from pathlib import Path
 
+from .atomic_io import native_path
 from . import g6_budget_v1 as budget
 from .capability_store import bounded_read, safe_path
 from .common import RuntimeContractError, atomic_write_json, resolve_codex_home, verify_record
@@ -23,6 +24,27 @@ READ_ERRORS = (RuntimeContractError, OSError, ValueError, TimeoutError, KeyError
 
 def _folder(session: str) -> Path:
     return resolve_codex_home() / "cp-assistant/g6-routing/pending-children" / ref(session)[7:]
+
+
+def _bound_prefix(candidate: Path, root: Path) -> Path | None:
+    """中文：短路径只在同卷、同一目录且无内部链接时展开。
+    English: Expand only a verified short-name spelling of the same directory on the same volume.
+    """
+    if not candidate.is_absolute() or ".." in candidate.parts or any(":" in p for p in candidate.parts[1:]):
+        return None
+    for base in path_aliases(root):
+        if candidate.is_relative_to(base):
+            return root / candidate.relative_to(base)
+        if os.name != "nt" or candidate.anchor.casefold() != base.anchor.casefold():
+            continue
+        prefix = Path(*candidate.parts[:len(base.parts)])
+        if len(prefix.parts) != len(base.parts) or not any("~" in part for part in prefix.parts):
+            continue
+        if any(a.casefold() != b.casefold() and "~" not in a for a, b in zip(prefix.parts, base.parts)):
+            continue
+        if same_path(safe_path(prefix), base) and prefix.samefile(base):
+            return root.joinpath(*candidate.parts[len(base.parts):])
+    return None
 
 
 def _source(session: str, task: str, role: str, repo: Path, deadline: float) -> Path | None:
@@ -52,13 +74,10 @@ def _source(session: str, task: str, role: str, repo: Path, deadline: float) -> 
     if len(rows) != 1 or not all(isinstance(v, str) and 0 < len(v) <= 4096 for v in rows[0]):
         return None
     child, raw, cwd = rows[0]
-    if Path(cwd) not in path_aliases(repo) or not same_path(Path(cwd), repo):
+    if _bound_prefix(Path(cwd), repo) != repo or not same_path(Path(cwd), repo):
         return None
-    candidate = Path(raw)
-    if (not candidate.is_absolute() or ".." in candidate.parts or not candidate.name.endswith(child + ".jsonl")
-            or any(":" in part for part in candidate.parts[1:])):
-        return None
-    if not any(candidate.is_relative_to(folder) for folder in path_aliases(home / "sessions")):
+    candidate = _bound_prefix(Path(raw), safe_path(home / "sessions"))
+    if candidate is None or not candidate.name.endswith(child + ".jsonl"):
         return None
     file = transcript_path(candidate)
     if not path_is_within(file, safe_path(home / "sessions")):
@@ -72,7 +91,7 @@ def _source(session: str, task: str, role: str, repo: Path, deadline: float) -> 
     spawn = meta["source"]["subagent"]["thread_spawn"]
     if (header.get("type") != "session_meta" or meta["id"] != child or spawn["parent_thread_id"] != session
             or spawn["agent_path"] != task or spawn["agent_role"] != role or spawn["depth"] != 1
-            or Path(meta["cwd"]) not in path_aliases(repo) or not same_path(Path(meta["cwd"]), repo)):
+            or _bound_prefix(Path(meta["cwd"]), repo) != repo or not same_path(Path(meta["cwd"]), repo)):
         return None
     return file
 
@@ -117,9 +136,9 @@ def track_created(ledger: Path, session: str, call: str) -> None:
         record = {"schema": "pending-child/1", "permit_id": pid, "session_ref": ref(session),
                   "task_scope": binding.get("task_scope"), "ledger_ref": ref(str(ledger.resolve()))}
         target = safe_path(_folder(session) / (ref(record)[7:] + ".json"))
-        target.parent.mkdir(parents=True, exist_ok=True)
+        native_path(target.parent).mkdir(parents=True, exist_ok=True)
         with OwnerTokenLock(target, timeout=0.1):
-            if not target.exists():
+            if not native_path(target).exists():
                 atomic_write_json(target, record, seal=True)
     except READ_ERRORS:
         return
@@ -149,7 +168,7 @@ def _check_pending(path: Path, session: str, cwd: Path) -> None:
         recover_bound_terminals(ledger, limit=2, parent_session=session, target_permit=pid)
         state = budget.read_budget(ledger)
     if pid in state["terminals"]:
-        safe_path(path).unlink(missing_ok=True)
+        native_path(safe_path(path)).unlink(missing_ok=True)
 
 
 def reconcile_parent(session: str, cwd: Path) -> None:
@@ -158,20 +177,20 @@ def reconcile_parent(session: str, cwd: Path) -> None:
     """
     try:
         folder = safe_path(_folder(session))
-        if not folder.is_dir():
+        if not native_path(folder).is_dir():
             return
         deadline = time.monotonic() + 0.65
-        rows = list(islice(folder.glob("*.json"), 65))
+        rows = [folder / p.name for p in islice(native_path(folder).glob("*.json"), 65)]
         if len(rows) > 64:
             return
-        for item in sorted(rows, key=lambda p: p.lstat().st_mtime_ns)[:2]:
+        for item in sorted(rows, key=lambda p: native_path(p).lstat().st_mtime_ns)[:2]:
             if time.monotonic() >= deadline:
                 break
             try:
                 with OwnerTokenLock(safe_path(item), timeout=0.02):
                     _check_pending(item, session, cwd)
-                    if item.is_file():
-                        os.utime(safe_path(item), follow_symlinks=False)
+                    if native_path(item).is_file():
+                        os.utime(native_path(safe_path(item)), follow_symlinks=False)
             except READ_ERRORS:
                 continue
     except READ_ERRORS:

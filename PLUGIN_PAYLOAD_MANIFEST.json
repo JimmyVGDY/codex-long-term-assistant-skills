@@ -9,7 +9,7 @@
     "runtime"
   ],
   "file_count": 368,
-  "payload_digest": "67500eee48ec8b511ed745ab54141341d63142d834032a9c8f410f08b22a4248",
+  "payload_digest": "c9446951d5313a91c787366e1d60f07364c9e7ab36241f77bbd97bc9964d02fc",
   "files": [
     {
       "path": ".codex-plugin/plugin.json",
@@ -1273,8 +1273,8 @@
     },
     {
       "path": "runtime/cp_runtime/g6_agent_identity.py",
-      "sha256": "20c3880ec403d0a4a03dc8e7ab48aa7cafeef162e0487348b152b24e1fd69930",
-      "size": 5246
+      "sha256": "fa4630e6a9b25a83aad2e7c5d6ecc39a54e78ecf9eefa6069aee9d45f2bf0d6f",
+      "size": 5320
     },
     {
       "path": "runtime/cp_runtime/g6_allowance_authority.py",
@@ -1303,8 +1303,8 @@
     },
     {
       "path": "runtime/cp_runtime/g6_completion.py",
-      "sha256": "b5d60e311565df143c9025fc4b6a7fb3f734245a83b4ad09a1fad4aa75d5044d",
-      "size": 8008
+      "sha256": "337be577a95936e1b1e43dd1f2f6e353884e6458b321b8db1d13acc08c307282",
+      "size": 9083
     },
     {
       "path": "runtime/cp_runtime/g6_continuation.py",
@@ -1368,8 +1368,8 @@
     },
     {
       "path": "runtime/cp_runtime/g6_reconciliation.py",
-      "sha256": "6397474cbf2664d82699869e5e028c124b02d1ce36a1142e133074eec61395cb",
-      "size": 21886
+      "sha256": "ed9d5f4c9629845736ff8af2e8027836e75874b36ff999ef1a4603957fae6998",
+      "size": 22051
     },
     {
       "path": "runtime/cp_runtime/g6_retry_v1.py",
@@ -1428,8 +1428,8 @@
     },
     {
       "path": "runtime/cp_runtime/g6_user_intent.py",
-      "sha256": "1c2c67a809a96ff0c4293efb0ec6249e484062c61b162fd39a3e667bbb719cb7",
-      "size": 5948
+      "sha256": "ed9b84f41cc9fe4aae650608125e0e3c4e3988064121cec175ec9eb4faaaf5f5",
+      "size": 6009
     },
     {
       "path": "runtime/cp_runtime/gate_contract.py",

@@ -12,6 +12,7 @@ from itertools import islice
 from pathlib import Path
 from typing import Any, Callable
 
+from .atomic_io import native_path
 from . import g6_budget_v1 as budget
 from .common import RuntimeContractError, atomic_write_json, utc_now, parse_iso, verify_record
 from .capability_store import bounded_read
@@ -54,9 +55,9 @@ def enqueue_stop(path: Path, data: dict[str, Any], permit_id: str) -> None:
     if state["receipts"][permit_id]["agent_ref"] != ref(_child_task_path(event)):
         raise ValueError("G6_RECONCILIATION_CHILD")
     target = _directory(path) / (ref([permit_id, event.get("turn_id")])[7:] + ".json")
-    target.parent.mkdir(parents=True, exist_ok=True)
+    native_path(target.parent).mkdir(parents=True, exist_ok=True)
     with OwnerTokenLock(target, timeout=2):
-        if target.exists():
+        if native_path(target).exists():
             old = _read_job(target)
             if old["permit_id"] != permit_id or old["event"] != event:
                 raise ValueError("G6_RECONCILIATION_EVENT_CHANGED")
@@ -121,9 +122,9 @@ def drain(path: Path, callback: Callable[[Path, dict[str, Any]], Any], *, limit:
         raise ValueError("G6_RECONCILIATION_LIMIT")
     rows, errors = [], []
     directory = _directory(path)
-    if not directory.exists():
+    if not native_path(directory).exists():
         return {"status": "NO_PENDING", "items": rows}
-    files = sorted(islice(directory.glob("*.json"), 65))
+    files = sorted(directory / p.name for p in islice(native_path(directory).glob("*.json"), 65))
     if len(files) > 64:
         return {"status": "WAIT_RECONCILE", "reason_code": "G6_RECONCILIATION_BOUND", "items": rows}
     deadline = time.monotonic() + 0.25
@@ -300,9 +301,9 @@ def recover_bound_terminals(path: Path, *, limit: int = 2, parent_session: str |
         from .g6_completion import link_pending
         link_pending(path, state, parent_session, active, limit)
     directory = safe_path(path.with_name(path.name + ".agents"))
-    if not directory.is_dir():
+    if not native_path(directory).is_dir():
         return {"status": "WAIT_RECONCILE", "items": [], "errors": []}
-    files = list(islice(directory.glob("*.json"), 513))
+    files = [directory / p.name for p in islice(native_path(directory).glob("*.json"), 513)]
     if len(files) > 512:
         return {"status": "WAIT_RECONCILE", "reason_code": "NATIVE_LINK_SCAN_BOUND", "items": [], "errors": []}
     rows, errors = recovered_receipts["items"], recovered_receipts["errors"]

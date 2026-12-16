@@ -40,6 +40,7 @@ class ChildCompletionTests(unittest.TestCase):
     def setUp(self):
         self.role = self.agent_role = "explorer"
         fixtures.G6NativeContextStopRegressionTests.setUp(self)
+        self.base = self.repo.parent
         self.db = self.home / "state_5.sqlite"
         header, final = map(json.loads, self.transcript.read_bytes().splitlines())
         header["timestamp"] = "2026-10-09T10:38:38Z"
@@ -124,6 +125,22 @@ class ChildCompletionTests(unittest.TestCase):
         state = budget.read_budget(self.root)
         self.assertEqual((len(state["terminals"]), len(state["reservations"])), (1, 1))
         self.assertEqual(budget.snapshot(state, work_item_id="read", depth=0)["active_calls"], 0)
+
+    @unittest.skipUnless(os.name == "nt", "Windows short-name API")
+    def test_short_directory_alias_matches_the_same_repository_and_session(self):
+        import ctypes
+        from cp_runtime.g6_completion import _bound_prefix
+        root = self.base / "Long Directory Name For Alias Check"
+        root.mkdir()
+        buffer = ctypes.create_unicode_buffer(32768)
+        count = ctypes.windll.kernel32.GetShortPathNameW(str(root), buffer, len(buffer))
+        if not 0 < count < len(buffer) or "~" not in Path(buffer.value).name:
+            self.skipTest("Short file names not enabled on this volume")
+        short, full = Path(buffer.value), root.resolve()
+        self.assertEqual(_bound_prefix(short, full), full)
+        self.assertEqual(_bound_prefix(short / "child.jsonl", full), full / "child.jsonl")
+        self.assertIsNone(_bound_prefix(short, self.repo))
+        self.assertIsNone(_bound_prefix(short / ".." / "outside", full))
 
     def test_ambiguous_index_and_no_index_do_not_settle(self):
         db = sqlite3.connect(self.db)
@@ -229,6 +246,25 @@ class BoundInputTests(unittest.TestCase):
                 intent.observe({**event, "prompt": message.replace("medium", "low")})
         self.assertEqual(old, self.transcript.read_bytes())
         self.assertEqual(original["text_ref"], origin.ref(message))
+
+    def test_long_turn_index_path_preserves_one_time_choice(self):
+        from cp_runtime.atomic_io import native_path
+        long_home = self.base / ("long-" + "x" * 72) / "codex"
+        long_home.mkdir(parents=True)
+        event = {"hook_event_name": "UserPromptSubmit", "session_id": self.session,
+                 "turn_id": self.turn, "cwd": str(self.repo),
+                 "prompt": "model=gpt-6.3-astra reasoning_effort=medium\\\ntry the selected exact profile once"}
+        with patch.dict(os.environ, CODEX_HOME=str(long_home)), patch("cp_runtime.g6_default_activation.resolve",
+                return_value={"policy_digest": catalogs.digest_for(catalogs.CURRENT_ID)}):
+            try:
+                intent.observe(event)
+                intent.observe(event)
+                choice = intent.read(self.session, self.turn, self.repo)
+                self.assertEqual(choice["choice"], ["gpt-6.3-astra", "medium"])
+                self.assertTrue(choice["pilot_once"])
+            finally:
+                import shutil
+                shutil.rmtree(native_path(long_home))
 
     def test_incomplete_or_quoted_model_listing_never_proves_a_pair(self):
         self.bind()

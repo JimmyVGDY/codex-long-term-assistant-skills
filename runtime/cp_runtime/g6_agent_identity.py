@@ -10,6 +10,7 @@ import re
 from pathlib import Path
 from typing import Any, Mapping
 
+from .atomic_io import native_path
 from . import g6_budget_v1 as budget
 from .capability_store import bounded_read
 from .common import atomic_write_json, verify_record
@@ -48,9 +49,9 @@ def remember(ledger: Path, data: Mapping[str, Any]) -> dict[str, Any]:
              "task_path": task, "agent_type": data["agent_type"],
              "transcript_path": str(transcript), "header_ref": ref(header)}
     path = _path(ledger, data["agent_id"])
-    path.parent.mkdir(parents=True, exist_ok=True)
+    native_path(path.parent).mkdir(parents=True, exist_ok=True)
     with OwnerTokenLock(path, timeout=2):
-        if path.exists():
+        if native_path(path).exists():
             previous = json.loads(bounded_read(path, 32_768), object_pairs_hook=_object, parse_constant=_constant)
             verify_record(previous, "native agent identity")
             previous.pop("integrity")
@@ -70,7 +71,7 @@ def resolve(ledger: Path, target: str, *, session_id: str) -> str:
     if re.fullmatch(r"[a-z0-9_]{1,64}", target):
         return "/root/" + target
     path = _path(ledger, target)
-    if not path.exists():
+    if not native_path(path).exists():
         raise ValueError("G6_AGENT_ID_UNVERIFIED_USE_CANONICAL_PATH")
     with OwnerTokenLock(path, timeout=2):
         value = json.loads(bounded_read(path, 32_768), object_pairs_hook=_object, parse_constant=_constant)
