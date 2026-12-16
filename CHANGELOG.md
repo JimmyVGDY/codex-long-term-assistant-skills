@@ -4,7 +4,14 @@ English current-release summary: [CHANGELOG.en.md](CHANGELOG.en.md)
 
 ## 开发中
 
+## V8.0.2
+
+- 修复 Windows 子任务尚在执行时父工具被误拦的问题。单条待处理记录只读检查，多条记录在原有锁内轮转。
+- 子任务未结束时保留预占，核验结束事件后只结算一次。
+
 ## V8.0.1
+
+[V8.0.1 正式版](https://github.com/JimmyVGDY/codex-long-term-assistant-skills/releases/tag/v8.0.1)已于 2026-12-16 05:13:04 UTC 公开，标签指向 [15be23096fca](https://github.com/JimmyVGDY/codex-long-term-assistant-skills/commit/15be23096fcada671ab214dd0245946b77417687)。
 
 - 修复精确选型试用的 Markdown 硬换行解析，识别经宿主事件印证的用户目标。
 - 子任务关联缺失时，父会话自动根据原有任务、回执、转录和回合核对结束状态，避免重复结算。

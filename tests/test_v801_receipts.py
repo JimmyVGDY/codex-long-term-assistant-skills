@@ -153,8 +153,32 @@ class ChildCompletionTests(unittest.TestCase):
         self.assertFalse(self.db.exists())
         self.assertFalse(budget.read_budget(self.root)["terminals"])
 
-    def test_racing_parent_callbacks_release_only_completed_permit(self):
-        from concurrent.futures import ThreadPoolExecutor
+    def test_active_child_allows_parent_tool_then_settles_once(self):
+        from cp_runtime import g6_completion as completion
+        from cp_runtime.atomic_io import native_path
+
+        end = self.native.pop()
+        self.write_events()
+        with patch.dict(os.environ, CODEX_HOME=str(self.home)):
+            completion.track_created(self.root, self.session, "native-call-1")
+            folder = native_path(completion._folder(self.session))
+        pending, = folder.glob("*.json")
+        previous = pending.read_bytes()
+        parent = dict(self.parent, hook_event_name="PreToolUse")
+        for _ in range(2):
+            self.assertEqual(self.run_hook("cp_context.py", parent), {})
+            self.assertEqual(pending.read_bytes(), previous)
+            self.assertFalse(budget.read_budget(self.root)["terminals"])
+        self.native.append(end)
+        self.write_events()
+        self.assertEqual(self.run_hook("cp_context.py", parent), {})
+        self.assertFalse(pending.exists())
+        state = budget.read_budget(self.root)
+        self.assertEqual(len(state["terminals"]), 1)
+        self.assertEqual(self.run_hook("cp_context.py", parent), {})
+        self.assertEqual(state["head_hash"], budget.read_budget(self.root)["head_hash"])
+
+    def _prepare_third_child(self):
         from tests.test_g6_budget_v1 import facts, capability as available, ref
         import copy
         for number in (2, 3):
@@ -181,6 +205,38 @@ class ChildCompletionTests(unittest.TestCase):
             db.execute("INSERT INTO threads VALUES (?,?,?,?,?)",
                        (child, "/root/" + name, self.role, str(self.repo), str(last)))
         db.close()
+        return prepared, name, call_id
+
+    def test_rotation_reaches_third_child_without_following_links(self):
+        from cp_runtime import g6_completion as completion
+        from cp_runtime.atomic_io import native_path
+
+        prepared, _, _ = self._prepare_third_child()
+        self.native.pop()
+        self.write_events()
+        parent = dict(self.parent, hook_event_name="PreToolUse")
+        with patch.dict(os.environ, CODEX_HOME=str(self.home)):
+            folder = native_path(completion._folder(self.session))
+            markers = {}
+            for i, call in enumerate(("native-call-1", "native-2", "native-3")):
+                completion.track_created(self.root, self.session, call)
+                marker, = set(folder.glob("*.json")) - set(markers)
+                markers[marker] = marker.read_bytes()
+                os.utime(marker, (1700000000 + i, 1700000000 + i))
+            with patch.object(os, "utime", side_effect=NotImplementedError):
+                completion.reconcile_parent(self.session, self.repo)
+            self.assertFalse(budget.read_budget(self.root)["terminals"])
+            self.assertEqual(markers, {p: p.read_bytes() for p in folder.glob("*.json")})
+        for _ in range(3):
+            self.assertEqual(self.run_hook("cp_context.py", parent), {})
+            if budget.read_budget(self.root)["terminals"]:
+                break
+        self.assertEqual(set(budget.read_budget(self.root)["terminals"]), {prepared["permit_id"]})
+        self.assertEqual(len(list(folder.glob("*.json"))), 2)
+
+    def test_racing_parent_callbacks_release_only_completed_permit(self):
+        from concurrent.futures import ThreadPoolExecutor
+        prepared, name, call_id = self._prepare_third_child()
         post = dict(self.parent, hook_event_name="PostToolUse", tool_name="spawn_agent",
                     tool_response={"task_name": "/root/" + name}, tool_use_id=call_id,
                     tool_input={"task_name": name, "agent_type": self.role})

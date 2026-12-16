@@ -1,40 +1,40 @@
 {
   "schema_version": 1,
-  "tag_name": "v8.0.0",
+  "tag_name": "v8.0.1",
   "draft": false,
   "prerelease": false,
-  "published_at": "2026-12-15T18:04:56Z",
-  "html_url": "https://github.com/JimmyVGDY/codex-long-term-assistant-skills/releases/tag/v8.0.0",
+  "published_at": "2026-12-16T05:13:04Z",
+  "html_url": "https://github.com/JimmyVGDY/codex-long-term-assistant-skills/releases/tag/v8.0.1",
   "assets": [
     {
-      "name": "Codex-Skills-V8.0.0-en.zip",
-      "browser_download_url": "https://github.com/JimmyVGDY/codex-long-term-assistant-skills/releases/download/v8.0.0/Codex-Skills-V8.0.0-en.zip",
-      "digest": "sha256:6654182efdb3c6b9182d87652341c4b414777696f2e6cc42b318f5b0fcac8852"
+      "name": "Codex-Skills-V8.0.1-en.zip",
+      "browser_download_url": "https://github.com/JimmyVGDY/codex-long-term-assistant-skills/releases/download/v8.0.1/Codex-Skills-V8.0.1-en.zip",
+      "digest": "sha256:1084769c37d6bcca9dd71906b8ab7301934a032b518a0d4a43474694a5d5449e"
     },
     {
-      "name": "Codex-Skills-V8.0.0-provenance.json",
-      "browser_download_url": "https://github.com/JimmyVGDY/codex-long-term-assistant-skills/releases/download/v8.0.0/Codex-Skills-V8.0.0-provenance.json",
-      "digest": "sha256:630df39bb854a98be63a56ef74857fab30a054b6d04dd9bd3b9b43c47815113e"
+      "name": "Codex-Skills-V8.0.1-provenance.json",
+      "browser_download_url": "https://github.com/JimmyVGDY/codex-long-term-assistant-skills/releases/download/v8.0.1/Codex-Skills-V8.0.1-provenance.json",
+      "digest": "sha256:c5565dc37312ffad833917ede311f8f12cccda596f11db216584700d33d8e438"
     },
     {
-      "name": "Codex-Skills-V8.0.0-zh-CN.zip",
-      "browser_download_url": "https://github.com/JimmyVGDY/codex-long-term-assistant-skills/releases/download/v8.0.0/Codex-Skills-V8.0.0-zh-CN.zip",
-      "digest": "sha256:d5d85b616a778832f63a665e2d333cc4df48bd14419273eb1223690335d3feac"
+      "name": "Codex-Skills-V8.0.1-zh-CN.zip",
+      "browser_download_url": "https://github.com/JimmyVGDY/codex-long-term-assistant-skills/releases/download/v8.0.1/Codex-Skills-V8.0.1-zh-CN.zip",
+      "digest": "sha256:387b38d37e8afc3a0f6f9315953a933788228a8800bddec1f1f8b6f806011408"
     },
     {
       "name": "SHA256SUMS.txt",
-      "browser_download_url": "https://github.com/JimmyVGDY/codex-long-term-assistant-skills/releases/download/v8.0.0/SHA256SUMS.txt",
-      "digest": "sha256:1d25e91555d0e3dd2187006a797363b24f1cdffe2e8b2c40371cf8d104d9795e"
+      "browser_download_url": "https://github.com/JimmyVGDY/codex-long-term-assistant-skills/releases/download/v8.0.1/SHA256SUMS.txt",
+      "digest": "sha256:38bb12434366a2cc411ced0dc574c8f76d90dc1eb90d1611dcafeb355934338a"
     },
     {
       "name": "witness-en.json",
-      "browser_download_url": "https://github.com/JimmyVGDY/codex-long-term-assistant-skills/releases/download/v8.0.0/witness-en.json",
-      "digest": "sha256:645b36efbd178ac1b6349bdbe0a4b68124ce929f4307ea96e509869cf45f64aa"
+      "browser_download_url": "https://github.com/JimmyVGDY/codex-long-term-assistant-skills/releases/download/v8.0.1/witness-en.json",
+      "digest": "sha256:30278d8c1bbe24c56b6698959840026471d648d24891d757daf63492a09f381b"
     },
     {
       "name": "witness-zh-CN.json",
-      "browser_download_url": "https://github.com/JimmyVGDY/codex-long-term-assistant-skills/releases/download/v8.0.0/witness-zh-CN.json",
-      "digest": "sha256:0f1433d7667e6b83cce66abbf6a1b08e4fc3ea8a6b14770f64d704f2f23d82eb"
+      "browser_download_url": "https://github.com/JimmyVGDY/codex-long-term-assistant-skills/releases/download/v8.0.1/witness-zh-CN.json",
+      "digest": "sha256:e1cdd08ff84bdeceaa52cf75642068985c063800f1bc6d4308feda7e70364835"
     }
   ]
 }
